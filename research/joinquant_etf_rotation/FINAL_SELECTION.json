@@ -1,0 +1,38 @@
+{
+  "locked_at": "2026-07-17T19:25:00+08:00",
+  "variant": "v1",
+  "strategy_name": "V1单资产双动量_固定波动闸门",
+  "selection_reason": "第2轮是事前锁定的最后一次修正；研究期与验证期同时满足CAGR>0、最大回撤<=35%、Sharpe>0。停止后续参数修正。",
+  "final_period": [
+    "2023-01-03",
+    "2026-07-17"
+  ],
+  "final_test_runs_before_lock": 0,
+  "config": {
+    "momentum_days": 120,
+    "moving_average_days": 200,
+    "correlation_days": 120,
+    "correlation_cap": 0.75,
+    "rebalance_band": 0.1,
+    "volatility_days": 20,
+    "volatility_cap": 0.35,
+    "eligibility_days": 252,
+    "liquidity_days": 20,
+    "minimum_average_amount": 20000000.0,
+    "maximum_positions": 2,
+    "lot_size": 100,
+    "commission_rate": 0.0003,
+    "minimum_commission": 5.0,
+    "slippage_rate": 0.001,
+    "initial_capital": 10000.0,
+    "cash_return": 0.0,
+    "benchmark_cash_return": 0.02
+  },
+  "evidence_sha256": {
+    "RESEARCH_PROTOCOL.md": "63E8F708A837B1C6EF523335B76A8CB6A58D3CA9CDD36F37C8BDE722C3BF6415",
+    "PARAMETER_CORRECTION_LOG.md": "5B52023559853E86C67BD92A441C365226F87B1A9E2AEAD92089B6B3B525F102",
+    "development_summary.json": "965725FCECF5EFF91D09DE483BFD2D719654E82CC48D998A50D4E13081147F53",
+    "correction_round_1.json": "5516DE9AD53FFF1BB5A0C9F283977ACFAA2EC64145A8E2A58D87724830C1C8B4",
+    "correction_round_2.json": "4AC85FB2AC4EEFF4F59A48E343B645993E28D37848F8EB85C96CFF0D0C53E453"
+  }
+}

@@ -10,6 +10,7 @@ import {
   CheckCircle2,
   CircleDollarSign,
   Clock3,
+  ClipboardCheck,
   Database,
   FileWarning,
   FlaskConical,
@@ -35,6 +36,7 @@ import {
 } from 'lucide-react';
 
 import type { ResearchCatalog } from '@client/src/api/market-research';
+import { etfAuditResult } from '@client/src/features/research-workspace/etf-audit-result';
 import { formatCurrency } from '@client/src/features/starter-lab/simulation';
 import type { ExperienceMode, SandboxSettings } from '@client/src/features/starter-lab/types';
 import type {
@@ -53,6 +55,7 @@ export type WorkspaceSection =
   | 'market'
   | 'committee'
   | 'research'
+  | 'etf-audit'
   | 'portfolio'
   | 'risk'
   | 'execution'
@@ -102,6 +105,7 @@ const moduleCards: Array<{
   { section: 'market', title: '全球情报', detail: '查看真实市场价格、日期和数据来源', icon: Globe2, tone: 'cyan' },
   { section: 'committee', title: '投资委员会', detail: '围绕同一份真实结果提出支持与反对意见', icon: BrainCircuit, tone: 'violet' },
   { section: 'research', title: '策略实验室', detail: '运行十年回测、样本外考试和参数稳定性检查', icon: FlaskConical, tone: 'green' },
+  { section: 'etf-audit', title: 'ETF轮动验收', detail: '查看冻结参数的一次性最终考试与否决证据', icon: ClipboardCheck, tone: 'red' },
   { section: 'portfolio', title: '组合管理', detail: '对照单资产、黄金、现金与固定再平衡方案', icon: WalletCards, tone: 'amber' },
   { section: 'risk', title: '风险指挥中心', detail: '查看真实回撤和明确标注的假设压力情景', icon: ShieldAlert, tone: 'red' },
   { section: 'execution', title: '模拟与执行', detail: '检查交易日志、换手、手续费和滑点', icon: Activity, tone: 'blue' },
@@ -304,7 +308,7 @@ function DashboardSection(props: ResearchWorkspaceProps) {
       </section>
 
       <section className="rw-panel">
-        <header className="rw-panel-head"><div><span>OPERATING SYSTEM</span><h3>六个入口都已接入可用内容</h3><p>所有模块围绕同一份真实回测结果工作，避免各页面各说各话。</p></div><Workflow size={20} /></header>
+        <header className="rw-panel-head"><div><span>OPERATING SYSTEM</span><h3>七个入口都已接入可用内容</h3><p>所有模块围绕可追溯的真实回测或锁定审计工作，避免各页面各说各话。</p></div><Workflow size={20} /></header>
         <div className="rw-module-grid">{moduleCards.map(({ section, title, detail, icon: Icon, tone }) => <button key={section} className={tone} onClick={() => onNavigate(section)}><span><Icon size={19} /></span><div><b>{title}</b><small>{detail}</small></div><ArrowRight size={16} /></button>)}</div>
       </section>
 
@@ -396,6 +400,102 @@ function ResearchSection(props: ResearchWorkspaceProps) {
   );
 }
 
+type AuditExplanationLayer = 'simple' | 'plain' | 'professional';
+
+function EtfAuditSection({ mode }: ResearchWorkspaceProps) {
+  const [layer, setLayer] = useState<AuditExplanationLayer>(
+    mode === 'beginner' ? 'simple' : mode === 'advanced' ? 'plain' : 'professional',
+  );
+  const candidate = etfAuditResult.comparisons.find((item) => item.candidate)!;
+  const gold = etfAuditResult.comparisons.find((item) => item.name === '黄金ETF持有')!;
+  const equalWeight = etfAuditResult.comparisons.find((item) => item.name === 'ETF池等权')!;
+  const passedGates = etfAuditResult.gates.filter((gate) => gate.passed).length;
+  const comparisonMaximum = Math.max(...etfAuditResult.comparisons.map((item) => item.ending));
+  const explanation = layer === 'simple'
+    ? `结论：不采用。1万元最后约剩${Math.round(candidate.ending).toLocaleString('zh-CN')}元，而同期黄金约为${Math.round(gold.ending).toLocaleString('zh-CN')}元。`
+    : layer === 'plain'
+      ? etfAuditResult.smallConclusion
+      : `专业裁决：最终参数在查看2023—2026结果前已冻结，最终期只运行${etfAuditResult.finalTestRuns}次。CAGR -1.74%、最大回撤25.57%、Sharpe -0.12；11项预注册门禁仅4项通过，simulation_gate_passed=${String(etfAuditResult.simulationGatePassed)}。邻域参数转正不能用于事后翻盘。`;
+
+  return (
+    <div className="rw-stack rw-audit">
+      <section className="rw-audit-hero">
+        <div>
+          <span className="rw-eyebrow"><ClipboardCheck size={14} />LOCKED OUT-OF-SAMPLE AUDIT · 2026-07-17</span>
+          <h2>{etfAuditResult.title}</h2>
+          <p>{explanation}</p>
+          <div className="rw-explanation-tabs" role="group" aria-label="结果解释层级">
+            {([
+              ['simple', '一句话'],
+              ['plain', '白话解释'],
+              ['professional', '专业证据'],
+            ] as const).map(([value, label]) => (
+              <button key={value} className={layer === value ? 'active' : ''} onClick={() => setLayer(value)}>{label}</button>
+            ))}
+          </div>
+        </div>
+        <aside>
+          <span>最终门禁</span>
+          <strong>{passedGates} / {etfAuditResult.gates.length}</strong>
+          <p>未达到模拟盘最低证据标准</p>
+          <b><LockKeyhole size={15} />模拟盘与真实账户均禁止</b>
+        </aside>
+      </section>
+
+      <section className="rw-audit-privacy"><LockKeyhole size={16} /><div><b>这份研究默认仅你本人可见</b><span>没有公开分享开关；平台待核实项不包含账号、密码、验证码或会话信息。</span></div></section>
+
+      <section className="rw-audit-periods">
+        {etfAuditResult.periods.map((period, index) => (
+          <article key={period.label}><span>0{index + 1}</span><div><b>{period.label}</b><strong>{period.range}</strong><p>{period.note}</p></div></article>
+        ))}
+      </section>
+
+      <section className="rw-metric-grid">
+        <MetricCard label="锁定策略最终金额" value={formatCurrency(candidate.ending)} detail="1万元、整手交易、含最低佣金和滑点" tone="negative" />
+        <MetricCard label="锁定策略年化" value={signedPercent(candidate.cagr)} detail={`累计收益 ${signedPercent(candidate.total)}`} tone="negative" />
+        <MetricCard label="黄金最终金额" value={formatCurrency(gold.ending)} detail={`比锁定策略多 ${formatCurrency(gold.ending - candidate.ending)}`} tone="gold" />
+        <MetricCard label="ETF池等权最终金额" value={formatCurrency(equalWeight.ending)} detail={`最大回撤 ${equalWeight.drawdown.toFixed(2)}%`} tone="positive" />
+      </section>
+
+      <section className="rw-panel">
+        <header className="rw-panel-head"><div><span>FAIR 10K RESET</span><h3>同一起点的公平对照</h3><p>全部方案从1万元、同一最终区间重新开始。复杂策略不能只和自己过去比较。</p></div><Scale size={20} /></header>
+        <div className="rw-audit-bars">
+          {etfAuditResult.comparisons.map((item) => (
+            <div key={item.name} className={item.candidate ? 'candidate' : ''}>
+              <span>{item.name}</span>
+              <div><i style={{ width: `${Math.max(3, item.ending / comparisonMaximum * 100)}%` }} /></div>
+              <b className={metricTone(item.total)}>{formatCurrency(item.ending)}</b>
+              <small>{signedPercent(item.cagr)} 年化</small>
+            </div>
+          ))}
+        </div>
+        <div className="rw-table-wrap"><table className="rw-table rw-audit-table"><thead><tr><th>方案</th><th>累计收益</th><th>年化</th><th>最大回撤</th><th>Sharpe</th><th>交易摩擦</th></tr></thead><tbody>{etfAuditResult.comparisons.map((item) => <tr key={item.name} className={item.candidate ? 'selected rejected' : ''}><td>{item.name}{item.candidate ? '（锁定）' : ''}</td><td className={metricTone(item.total)}>{signedPercent(item.total)}</td><td className={metricTone(item.cagr)}>{signedPercent(item.cagr)}</td><td className="negative">-{item.drawdown.toFixed(2)}%</td><td>{item.sharpe.toFixed(2)}</td><td>{formatCurrency(item.friction)}</td></tr>)}</tbody></table></div>
+      </section>
+
+      <section className="rw-two-col rw-audit-evidence">
+        <article className="rw-panel">
+          <header className="rw-panel-head"><div><span>PRE-REGISTERED GATES</span><h3>11项模拟盘门禁</h3><p>结果出来后不能修改合格线。</p></div><ListChecks size={20} /></header>
+          <div className="rw-audit-gates">{etfAuditResult.gates.map((gate) => <div key={gate.name} className={gate.passed ? 'pass' : 'fail'}><span>{gate.passed ? <CheckCircle2 size={15} /> : <AlertOctagon size={15} />}</span><div><b>{gate.name}</b><small>{gate.evidence}</small></div><em>{gate.passed ? '通过' : '失败'}</em></div>)}</div>
+        </article>
+        <div className="rw-stack rw-audit-side">
+          <article className="rw-panel rw-parameter-trap"><header className="rw-panel-head"><div><span>PARAMETER FRAGILITY</span><h3>最危险的证据：参数悬崖</h3></div><Gauge size={20} /></header><p>90/180和150/220两个邻域年化为正，锁定的120/200却是负数。它说明结果依赖非常具体的参数点，不说明应该改用表现更好的邻域。</p><div>{etfAuditResult.stress.slice(4).map((item) => <span key={item.name} className={item.name.startsWith('锁定') ? 'locked' : ''}><b>{item.name}</b><strong className={metricTone(item.cagr)}>{signedPercent(item.cagr)}</strong><small>回撤 {item.drawdown.toFixed(2)}%</small></span>)}</div></article>
+          <article className="rw-panel"><header className="rw-panel-head"><div><span>MARKET REGIMES</span><h3>它只在什么市场有效？</h3></div><TrendingDown size={20} /></header><div className="rw-regime-grid">{etfAuditResult.regimes.map((item) => <div key={item.name}><span>{item.name}</span><b className={metricTone(item.cagr)}>{signedPercent(item.cagr)}</b><small>{item.detail}</small></div>)}</div></article>
+        </div>
+      </section>
+
+      <section className="rw-panel">
+        <header className="rw-panel-head"><div><span>COST & DELAY STRESS</span><h3>成本增加和晚一天成交</h3><p>只要现实摩擦变差，亏损就继续扩大。</p></div><Activity size={20} /></header>
+        <div className="rw-audit-stress">{etfAuditResult.stress.slice(0, 4).map((item) => <article key={item.name}><span>{item.name}</span><strong className={metricTone(item.cagr)}>{signedPercent(item.cagr)}</strong><small>CAGR</small><p>最大回撤 {item.drawdown.toFixed(2)}%</p></article>)}</div>
+      </section>
+
+      <section className="rw-two-col">
+        <article className="rw-panel"><header className="rw-panel-head"><div><span>ELIGIBLE UNIVERSE</span><h3>1万元可交易ETF池</h3><p>一手成本按最终日附近价格估算。</p></div><Database size={20} /></header><div className="rw-pool-list">{etfAuditResult.pool.map((item) => <div key={item.code}><b>{item.code}</b><span>{item.name}</span><small>{item.assetClass}</small><strong>约 {item.lotCost}元/手</strong></div>)}</div></article>
+        <article className="rw-panel rw-open-items"><header className="rw-panel-head"><div><span>PLATFORM VERIFICATION</span><h3>聚宽仍待核实，不冒充完成</h3></div><FileWarning size={20} /></header><ul>{etfAuditResult.blockers.map((item) => <li key={item}>{item}</li>)}</ul><div><ShieldCheck size={16} /><p>无论平台复核结果如何，独立最终门禁失败已经足以禁止创建模拟盘。</p></div></article>
+      </section>
+    </div>
+  );
+}
+
 function CommitteeSection({ result, loading, error, onRun }: ResearchWorkspaceProps) {
   if (!result) return <EmptyResearch loading={loading} error={error} onRun={() => void onRun()} />;
   return (
@@ -466,6 +566,7 @@ export default function ResearchWorkspace(props: ResearchWorkspaceProps) {
   if (props.section === 'market') return <MarketSection {...props} />;
   if (props.section === 'committee') return <CommitteeSection {...props} />;
   if (props.section === 'research') return <ResearchSection {...props} />;
+  if (props.section === 'etf-audit') return <EtfAuditSection {...props} />;
   if (props.section === 'portfolio') return <PortfolioSection {...props} />;
   if (props.section === 'risk') return <RiskSection {...props} />;
   if (props.section === 'execution') return <ExecutionSection {...props} />;

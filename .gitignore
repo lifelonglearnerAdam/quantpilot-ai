@@ -59,6 +59,9 @@ pnpm-lock.yaml
 # Cache files
 .eslintcache
 *.tsbuildinfo
+__pycache__/
+*.pyc
+research/joinquant_etf_rotation/data/
 
 # swc wasm
 .swc
