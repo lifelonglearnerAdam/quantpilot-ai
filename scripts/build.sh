@@ -21,7 +21,11 @@ print_time() {
 # ==================== 步骤 0 ====================
 echo "🗑️  [0/5] 安装插件"
 STEP_START=$(node -e "console.log(Date.now())")
-npx fullstack-cli action-plugin init
+if node -e "const p=require('./package.json'); process.exit(p.actionPlugins && Object.keys(p.actionPlugins).length ? 0 : 1)"; then
+  npx -y @lark-apaas/fullstack-cli@latest action-plugin init
+else
+  echo "   No action plugins declared; skipping plugin initialization."
+fi
 print_time $STEP_START
 echo ""
 
@@ -88,6 +92,7 @@ cp "$ROOT_DIR/dist/client/"*.html "$OUT_DIR/dist/client/" || true
 
 # 拷贝 run.sh 文件
 cp "$ROOT_DIR/scripts/run.sh" "$OUT_DIR/"
+chmod +x "$OUT_DIR/run.sh"
 
 # 清理无用文件
 rm -rf "$ROOT_DIR/dist/scripts"

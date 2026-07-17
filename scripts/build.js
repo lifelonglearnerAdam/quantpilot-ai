@@ -64,7 +64,7 @@ async function main() {
   await run(process.execPath, ['-e', "console.log('UNSUPPORTED, SKIP')"]);
 
   console.log('[build] Cleaning dist...');
-  fs.rmSync(dist, { recursive: true, force: true });
+  fs.rmSync(dist, { recursive: true, force: true, maxRetries: 8, retryDelay: 250 });
 
   console.log('[build] Building server and client...');
   const nestCli = require.resolve('@nestjs/cli/bin/nest.js');

@@ -47,8 +47,10 @@ http://localhost:8080/app/<app_id>/
 ```bash
 npm run type:check
 npm run lint
-npm run build
+npm run build:local
 ```
+
+`npm run build:local` 是 Windows、macOS、Linux 通用的本地产物检查；妙搭云端发布使用官方 Linux 构建入口 `npm run build`。
 
 云端部署必须提交并推送 `sprint/default` 分支，再由妙搭发布流程生成正式链接。禁止直接推送或强制推送 `main`。
 
