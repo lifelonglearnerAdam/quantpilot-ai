@@ -7,6 +7,7 @@
 .starter-mode-heading > span { display: flex; align-items: center; gap: 6px; color: var(--os-text); font-size: 10px; font-weight: 700; }
 .starter-mode-heading svg { color: var(--os-lime); }
 .starter-mode-heading small { color: var(--os-muted); font-size: 8px; }
+.starter-inline-privacy { display: flex; align-items: center; gap: 4px; margin-top: 2px; color: var(--os-cyan); font-size: 7px; font-weight: 700; }
 .starter-mode-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .starter-mode-options > button { min-width: 0; display: flex; align-items: center; gap: 8px; padding: 9px; border: 1px solid transparent; border-radius: 10px; color: var(--os-muted); background: rgba(7,18,15,.72); cursor: pointer; text-align: left; }
 .starter-mode-options > button > span { min-width: 0; display: grid; gap: 2px; }
@@ -30,8 +31,9 @@
 .starter-eyebrow { display: flex; align-items: center; gap: 6px; color: var(--os-lime); font-size: 8px; font-weight: 700; letter-spacing: .08em; }
 .starter-lab-head h2 { margin: 7px 0 4px; font-size: 20px; }
 .starter-lab-head p { margin: 0; color: var(--os-muted); font-size: 9px; }
-.starter-head-actions { display: flex; align-items: center; gap: 8px; }
+.starter-head-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; }
 .starter-virtual-badge { display: inline-flex; align-items: center; gap: 5px; padding: 6px 9px; border: 1px solid rgba(82,217,202,.25); border-radius: 99px; color: var(--os-cyan); background: rgba(82,217,202,.07); font-size: 8px; font-weight: 700; }
+.starter-private-badge { display: inline-flex; align-items: center; gap: 5px; padding: 6px 9px; border: 1px solid rgba(168,255,120,.25); border-radius: 99px; color: var(--os-lime); background: rgba(168,255,120,.065); font-size: 8px; font-weight: 700; }
 .starter-head-actions button { display: flex; align-items: center; gap: 5px; padding: 8px 10px; border: 1px solid var(--os-line); border-radius: 9px; color: var(--os-muted); background: #091713; font-size: 8px; cursor: pointer; }
 .starter-summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
 .starter-summary-grid article { display: grid; gap: 5px; min-height: 102px; padding: 15px; border: 1px solid var(--os-line); border-radius: 14px; background: rgba(12,25,21,.9); }

@@ -1,4 +1,4 @@
-import { BarChart3, BookOpenCheck, GraduationCap, HelpCircle, Settings2, Sparkles } from 'lucide-react';
+import { BarChart3, BookOpenCheck, GraduationCap, HelpCircle, LockKeyhole, Settings2, Sparkles } from 'lucide-react';
 
 import type { ExperienceMode } from './types';
 
@@ -33,6 +33,7 @@ export default function ExperienceBar({
       <div className="starter-mode-heading">
         <span><Sparkles size={15} />按你的熟悉程度显示</span>
         <small>随时切换，研究数据不会丢失</small>
+        <b className="starter-inline-privacy"><LockKeyhole size={12} />个人研究默认私有</b>
       </div>
       <div className="starter-mode-options" role="group" aria-label="使用模式">
         {modes.map(({ value, label, detail, icon: Icon }) => (

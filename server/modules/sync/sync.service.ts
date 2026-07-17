@@ -32,6 +32,7 @@ import {
   type SyncDocumentType,
   type SyncEventDto,
 } from '@shared/sync.interface';
+import { enforcePrivateResearchPayload } from './sync-privacy';
 
 type WorkspaceAccess = {
   id: string;
@@ -255,7 +256,8 @@ export class SyncService {
     requestId?: string,
   ): Promise<{ document: SyncDocumentDto; cursor: number }> {
     this.assertDocumentIdentity(documentType, documentKey);
-    this.assertPayloadSize(input.payload);
+    const privatePayload = enforcePrivateResearchPayload(documentType, input.payload);
+    this.assertPayloadSize(privatePayload);
     const access = await this.getWorkspaceAccess(userId, workspaceId);
     this.assertCanWrite(access);
 
@@ -284,7 +286,7 @@ export class SyncService {
             ownerId: access.ownerId,
             documentType,
             documentKey,
-            payload: input.payload,
+            payload: privatePayload,
             version: 1,
             checksum: input.checksum,
             lastDeviceId: input.deviceId,
@@ -300,7 +302,7 @@ export class SyncService {
           operation: 'create',
           version: 1,
           deviceId: input.deviceId,
-          changedFields: input.changedFields ?? Object.keys(input.payload),
+          changedFields: input.changedFields ?? Object.keys(privatePayload),
         }).returning({ eventId: syncEvents.eventId });
         await tx.insert(auditLogs).values({
           ownerId: access.ownerId,
@@ -328,7 +330,7 @@ export class SyncService {
       const [updated] = await tx
         .update(syncDocuments)
         .set({
-          payload: input.payload,
+          payload: privatePayload,
           version: nextVersion,
           checksum: input.checksum,
           lastDeviceId: input.deviceId,
@@ -347,7 +349,7 @@ export class SyncService {
         operation,
         version: nextVersion,
         deviceId: input.deviceId,
-        changedFields: input.changedFields ?? Object.keys(input.payload),
+        changedFields: input.changedFields ?? Object.keys(privatePayload),
       }).returning({ eventId: syncEvents.eventId });
       await tx.insert(auditLogs).values({
         ownerId: access.ownerId,

@@ -11,6 +11,7 @@ import {
   FlaskConical,
   Gauge,
   HeartPulse,
+  LockKeyhole,
   PauseCircle,
   PlayCircle,
   RotateCcw,
@@ -115,7 +116,7 @@ export default function StarterLab({
     <section className={`starter-lab starter-mode-${mode}`}>
       <header className="starter-lab-head" data-tour="first-backtest">
         <div><span className="starter-eyebrow"><BookOpenCheck size={14} />零基础教学实验室</span><h2>{result.title}</h2><p>{result.marketLabel} · 透明合成数据 · 不构成投资建议</p></div>
-        <div className="starter-head-actions"><span className="starter-virtual-badge"><ShieldCheck size={14} />仅虚拟资金</span><button onClick={onRunAgain}><RotateCcw size={15} />重新运行</button></div>
+        <div className="starter-head-actions"><span className="starter-private-badge"><LockKeyhole size={14} />研究仅自己可见</span><span className="starter-virtual-badge"><ShieldCheck size={14} />仅虚拟资金</span><button onClick={onRunAgain}><RotateCcw size={15} />重新运行</button></div>
       </header>
 
       <div className="starter-summary-grid">
@@ -166,7 +167,7 @@ export default function StarterLab({
       </div>
 
       <article className={`starter-card starter-sandbox ${sandbox.emergencyPaused ? 'paused' : ''}`} data-tour="safety-sandbox">
-        <div className="starter-card-head"><div><span>SAFETY SANDBOX</span><h3>安全沙盒</h3><p>当前只能使用虚拟资金，真实交易功能在代码和界面中均保持关闭。</p></div><span className="starter-virtual-badge"><ShieldCheck size={14} />模拟数据</span></div>
+        <div className="starter-card-head"><div><span>SAFETY SANDBOX</span><h3>安全沙盒</h3><p>当前只能使用虚拟资金；个人研究默认私有，公开分享功能保持关闭。</p></div><span className="starter-virtual-badge"><ShieldCheck size={14} />模拟数据</span></div>
         <div className="starter-sandbox-grid">
           <div><Activity size={17} /><span>运行状态</span><b>{sandbox.emergencyPaused ? '已暂停' : '仅模拟运行'}</b></div>
           <div><CircleDollarSign size={17} /><span>虚拟资金</span><b>{formatCurrency(sandbox.virtualCapital)}</b></div>
