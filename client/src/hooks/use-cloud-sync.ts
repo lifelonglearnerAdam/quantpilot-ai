@@ -222,8 +222,14 @@ export function useCloudSync() {
           deviceId,
           deviceName: detectDeviceName(),
           platform: detectPlatform(),
-          appVersion: '0.2.0',
-          capabilities: { offlineQueue: true, optimisticLocking: true },
+          appVersion: '0.3.0',
+          capabilities: {
+            offlineQueue: true,
+            optimisticLocking: true,
+            experienceModes: true,
+            guidedOnboarding: true,
+            safetySandbox: true,
+          },
         });
         const legacy = loadJson<Record<string, unknown> | null>(LEGACY_KEY, null);
         const legacyId = documentId('app-preferences', 'legacy-workspace');

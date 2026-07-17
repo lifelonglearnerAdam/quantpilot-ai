@@ -54,7 +54,9 @@ body { margin: 0; background: var(--os-bg); }
 .os-metric-grid strong { display: block; margin: 9px 0 3px; font-size: 20px; }
 .os-metric-grid small { color: #5c746a; font-size: 8px; }
 .os-content-grid { display: grid; grid-template-columns: 1.45fr .55fr; gap: 12px; margin-top: 12px; }
+.os-content-grid.single { grid-template-columns: 1fr; }
 .os-content-grid.lower { grid-template-columns: 1fr 1fr; }
+.starter-lab + .os-answer-grid { margin-top: 12px; }
 .os-panel { padding: 19px; background: linear-gradient(145deg, rgba(14,29,24,.97), rgba(9,20,17,.97)); border: 1px solid var(--os-line); border-radius: 16px; }
 .os-panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .os-panel-head h2 { margin: 5px 0 0; font-size: 15px; }
