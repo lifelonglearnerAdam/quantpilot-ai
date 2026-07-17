@@ -10,21 +10,21 @@ const tourSteps = [
   },
   {
     target: 'first-backtest',
-    title: '从一次教学模拟开始',
-    detail: '系统会根据五个简单答案生成演示参数，并跑一段透明的合成数据。',
-    simple: '先用假钱练习。这里不会连接银行卡，也不会下真实订单。',
+    title: '从一次真实历史回测开始',
+    detail: '选择标的、固定规则和十年区间。系统从公开行情源取数据，不会生成一条好看的假曲线。',
+    simple: '这里用真实历史价格算结果，但仍然只是假钱研究，不会下单。',
   },
   {
     target: 'result-explanation',
-    title: '同一个结果有三种说法',
-    detail: '一句话适合快速判断，小白解释换算成真实金额，专业数据保留完整指标。',
-    simple: '看不懂 Sharpe 没关系，先看“10 万元最难受时可能剩多少”。',
+    title: '先找样本外分界线',
+    detail: '图中虚线右侧是最后 30% 的样本外考试。研究参数不能根据右侧结果回头修改。',
+    simple: '右边像考试卷：做题前不能先偷看答案。',
   },
   {
-    target: 'risk-translator',
-    title: '把百分比翻译成钱',
-    detail: '移动资金滑块，就能看到同样的回撤对 1 万、10 万或 100 万意味着什么。',
-    simple: '回撤就是“曾经从高点往下掉了多少”，不等于最后一定亏这么多。',
+    target: 'benchmark-comparison',
+    title: '必须和黄金及简单持有比较',
+    detail: '复杂策略如果跑不过标的持有、黄金或现金，系统会直接显示差距，不调参掩盖。',
+    simple: '方法再复杂，跑不过简单办法也要老实说。',
   },
   {
     target: 'strategy-health',
@@ -33,10 +33,10 @@ const tourSteps = [
     simple: '收益高不代表靠谱。这里专门负责找它可能骗人的地方。',
   },
   {
-    target: 'safety-sandbox',
-    title: '默认只允许虚拟资金',
-    detail: '真实交易永久默认关闭，暂停按钮、单笔上限和单日亏损线始终可见。',
-    simple: '现在所有钱都是演示数字。点“立即暂停”也只会暂停模拟。',
+    target: 'execution-audit',
+    title: '最后检查成交假设',
+    detail: '手续费、滑点、信号延迟和执行日期都写入方法说明，避免回测偷偷用到当日收盘后的信息。',
+    simple: '买卖不是免费的，而且今天看到的信号不能假装昨天就知道。',
   },
 ];
 
@@ -77,7 +77,7 @@ export default function GuidedTour({ open, onClose, onChooseDemo }: GuidedTourPr
       <div className="starter-tour-quick">
         <button onClick={() => setSimple(true)}>没听懂</button>
         <button onClick={() => setSimple(true)}>再简单一点</button>
-        <button onClick={onChooseDemo}><Sparkles size={13} />帮我选演示参数</button>
+        <button onClick={onChooseDemo}><Sparkles size={13} />帮我选固定参数</button>
       </div>
       <footer>
         <button disabled={step === 0} onClick={() => { setStep((value) => value - 1); setSimple(false); }}><ArrowLeft size={15} />上一步</button>

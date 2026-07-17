@@ -1,0 +1,34 @@
+import { Body, Controller, Get, Post, Query } from '@nestjs/common';
+
+import { BacktestBody } from './dto/backtest.dto';
+import { MarketResearchService } from './market-research.service';
+
+@Controller('api/market-research')
+export class MarketResearchController {
+  constructor(private readonly research: MarketResearchService) {}
+
+  @Get('catalog')
+  catalog() {
+    return this.research.catalog();
+  }
+
+  @Get('overview')
+  overview() {
+    return this.research.overview();
+  }
+
+  @Get('history')
+  history(
+    @Query('symbol') symbol = 'CSI300',
+    @Query('startDate') startDate = '2016-01-01',
+    @Query('endDate') endDate = new Date().toISOString().slice(0, 10),
+  ) {
+    return this.research.history(symbol, startDate, endDate);
+  }
+
+  @Post('backtest')
+  backtest(@Body() body: BacktestBody) {
+    return this.research.backtest(body);
+  }
+}
+

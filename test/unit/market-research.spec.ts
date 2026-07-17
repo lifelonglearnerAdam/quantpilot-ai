@@ -1,0 +1,129 @@
+import { runBacktestEngine } from '../../server/modules/market-research/backtest-engine';
+import { parseEastmoneyKlines } from '../../server/modules/market-research/market-data.service';
+import type {
+  BacktestRequest,
+  DataSourceInfo,
+  PriceBar,
+} from '../../shared/market-research.interface';
+
+function tradingDates(count: number) {
+  const dates: string[] = [];
+  const date = new Date('2016-01-04T00:00:00Z');
+  while (dates.length < count) {
+    const day = date.getUTCDay();
+    if (day !== 0 && day !== 6) dates.push(date.toISOString().slice(0, 10));
+    date.setUTCDate(date.getUTCDate() + 1);
+  }
+  return dates;
+}
+
+function makeBars(count: number, dailyDrift: number, wave = 0.012): PriceBar[] {
+  let close = 100;
+  return tradingDates(count).map((date, index) => {
+    const dailyReturn = dailyDrift + Math.sin(index / 19) * wave + (index % 310 === 0 && index > 0 ? -0.12 : 0);
+    const open = close;
+    close = Math.max(8, close * (1 + dailyReturn));
+    return {
+      date,
+      open,
+      high: Math.max(open, close) * 1.006,
+      low: Math.min(open, close) * 0.994,
+      close,
+      volume: 1_000_000 + index,
+      amount: 100_000_000 + index,
+    };
+  });
+}
+
+const source: DataSourceInfo = {
+  provider: 'eastmoney',
+  providerLabel: '东方财富公开行情',
+  fetchedAt: '2026-07-17T00:00:00.000Z',
+  adjusted: true,
+  timezone: 'Asia/Shanghai',
+  sourceUrl: 'https://example.test/public-data',
+  usageNote: 'test',
+};
+
+const request: BacktestRequest = {
+  symbol: 'CSI300',
+  strategy: 'sma_20_60',
+  startDate: '2016-01-01',
+  endDate: '2026-07-17',
+  initialCapital: 100_000,
+  feeBps: 10,
+  slippageBps: 5,
+  cashYieldPercent: 2,
+};
+
+describe('market research engine', () => {
+  const assetBars = makeBars(1_200, 0.00015);
+  const goldBars = makeBars(1_200, 0.0025, 0);
+
+  it('parses Eastmoney daily rows into auditable OHLCV bars', () => {
+    const bars = parseEastmoneyKlines([
+      '2026-07-17,4661.62,4529.10,4663.53,4492.09,302629886,920822412822.00,3.65,-3.60,-169.33,0.90',
+      'invalid,row',
+    ]);
+    expect(bars).toEqual([{
+      date: '2026-07-17',
+      open: 4661.62,
+      close: 4529.1,
+      high: 4663.53,
+      low: 4492.09,
+      volume: 302629886,
+      amount: 920822412822,
+    }]);
+  });
+
+  it('delays SMA executions and reserves the final 30% for out-of-sample testing', () => {
+    const result = runBacktestEngine({ request, assetBars, goldBars, assetSource: source, goldSource: source });
+    const nonInitialTrades = result.trades.filter((trade) => trade.signalDate !== trade.date);
+    expect(nonInitialTrades.length).toBeGreaterThan(0);
+    expect(nonInitialTrades.every((trade) => trade.signalDate < trade.date)).toBe(true);
+    expect(result.data.outOfSampleDays / result.data.tradingDays).toBeGreaterThan(0.29);
+    expect(result.data.outOfSampleDays / result.data.tradingDays).toBeLessThan(0.31);
+    expect(result.validation.find((check) => check.name === '未来数据隔离')?.status).toBe('pass');
+    expect(result.sensitivity).toHaveLength(3);
+  });
+
+  it('keeps the gold comparison honest when the strategy underperforms', () => {
+    const result = runBacktestEngine({ request, assetBars, goldBars, assetSource: source, goldSource: source });
+    expect(result.comparison.versusGoldOosCagrPercent).toBeLessThan(0);
+    expect(result.comparison.honestConclusion).toContain('黄金');
+    expect(result.verdict.realMoneyAllowed).toBe(false);
+  });
+
+  it('transaction costs reduce a buy-and-hold result', () => {
+    const zeroCost = runBacktestEngine({
+      request: { ...request, strategy: 'buy_hold', feeBps: 0, slippageBps: 0 },
+      assetBars,
+      goldBars,
+      assetSource: source,
+      goldSource: source,
+    });
+    const withCost = runBacktestEngine({
+      request: { ...request, strategy: 'buy_hold', feeBps: 50, slippageBps: 50 },
+      assetBars,
+      goldBars,
+      assetSource: source,
+      goldSource: source,
+    });
+    expect(withCost.metrics.full.totalReturnPercent).toBeLessThan(zeroCost.metrics.full.totalReturnPercent);
+    expect(withCost.execution.estimatedTotalCost).toBeGreaterThan(0);
+  });
+
+  it('runs a real multi-asset monthly rebalance ledger without non-finite values', () => {
+    const result = runBacktestEngine({
+      request: { ...request, strategy: 'monthly_50_30_20' },
+      assetBars,
+      goldBars,
+      assetSource: source,
+      goldSource: source,
+    });
+    expect(result.trades.length).toBeGreaterThan(30);
+    expect(result.trades.every((trade) => trade.action === 'rebalance')).toBe(true);
+    expect(JSON.stringify(result)).not.toMatch(/NaN|Infinity/);
+    expect(result.curve.at(-1)?.strategyValue).toBeGreaterThan(0);
+  });
+});

@@ -31,12 +31,12 @@ interface OnboardingWizardProps {
 }
 
 const steps = [
-  { title: '你想研究什么市场？', hint: '先选一个教学范围，以后随时可以改。', icon: Globe2 },
+  { title: '你想优先研究什么市场？', hint: '偏好会同步；第一批真实回测先开放中国宽基与黄金。', icon: Globe2 },
   { title: '准备模拟多少资金？', hint: '只影响金额展示，不会连接或扣除真实资金。', icon: CircleDollarSign },
   { title: '你更在意什么？', hint: '没有正确答案，只用于选择更合适的教学风险。', icon: Target },
   { title: '预计持有多久？', hint: '持有时间会影响演示长度和波动感受。', icon: Clock3 },
   { title: '能接受暂时下跌多少？', hint: '例如 20% 表示 10 万元可能暂时只剩 8 万元。', icon: ShieldAlert },
-  { title: '确认你的教学方案', hint: '系统将生成第一次透明的合成数据模拟。', icon: Sparkles },
+  { title: '确认你的研究方案', hint: '系统将保存偏好，并运行第一轮真实历史回测。', icon: Sparkles },
 ];
 
 export default function OnboardingWizard({
@@ -102,7 +102,7 @@ export default function OnboardingWizard({
               <div><span>主要偏好</span><b>{priorityLabels[answers.priority]}</b></div>
               <div><span>持有时间</span><b>{horizonLabels[answers.horizon]}</b></div>
               <div><span>最大承受下跌</span><b>{answers.maxDrawdown}%</b></div>
-              <p><ShieldAlert size={15} />这是教学研究模板，不是投资推荐；生成结果只能用于学习界面和风险概念。</p>
+              <p><ShieldAlert size={15} />这是研究模板，不是投资推荐；若所选海外市场尚未接入，会先用沪深300完成真实回测流程并明确标注。</p>
             </div>
           )}
         </div>
@@ -112,7 +112,7 @@ export default function OnboardingWizard({
           {step < steps.length - 1 ? (
             <button className="primary" onClick={() => setStep((current) => current + 1)}>下一步<ArrowRight size={16} /></button>
           ) : (
-            <button className="primary" disabled={saving} onClick={() => onComplete(answers)}>{saving ? <LoaderCircle size={16} className="spin" /> : <Sparkles size={16} />}生成第一次教学模拟</button>
+            <button className="primary" disabled={saving} onClick={() => onComplete(answers)}>{saving ? <LoaderCircle size={16} className="spin" /> : <Sparkles size={16} />}保存并运行真实回测</button>
           )}
         </footer>
       </section>

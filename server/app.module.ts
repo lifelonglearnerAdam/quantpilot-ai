@@ -5,6 +5,7 @@ import { PlatformModule } from '@lark-apaas/fullstack-nestjs-core';
 import { GlobalExceptionFilter } from './common/filters/exception.filter';
 import { ViewModule } from './modules/view/view.module';
 import { SyncModule } from './modules/sync/sync.module';
+import { MarketResearchModule } from './modules/market-research/market-research.module';
 
 @Module({
   imports: [
@@ -12,6 +13,7 @@ import { SyncModule } from './modules/sync/sync.module';
     PlatformModule.forRoot(),
     // ====== @route-section: business-modules START ======
     SyncModule,
+    MarketResearchModule,
     // ====== @route-section: business-modules END ======
 
     // ⚠️ @route-order: last

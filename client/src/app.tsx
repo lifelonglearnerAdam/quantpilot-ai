@@ -9,6 +9,7 @@ const RoutesComponent = () => {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<CommandCenter />} />
+        <Route path=":section" element={<CommandCenter />} />
       </Route>
       <Route path="*" element={<NotFound />} />
     </Routes>

@@ -1,0 +1,40 @@
+import { axiosForBackend } from '@lark-apaas/client-toolkit/utils/getAxiosForBackend';
+
+import type {
+  AssetDefinition,
+  BacktestRequest,
+  BacktestResult,
+  MarketOverview,
+  StrategyId,
+} from '@shared/market-research.interface';
+
+export interface ResearchCatalog {
+  assets: Array<Omit<AssetDefinition, 'eastmoneySecId' | 'yahooSymbol'>>;
+  strategies: Array<{
+    id: StrategyId;
+    name: string;
+    description: string;
+    parameters: Record<string, number | string>;
+  }>;
+  defaults: Omit<BacktestRequest, 'endDate'>;
+}
+
+export async function getResearchCatalog(): Promise<ResearchCatalog> {
+  const response = await axiosForBackend({ url: '/api/market-research/catalog', method: 'GET' });
+  return response.data;
+}
+
+export async function getMarketOverview(): Promise<MarketOverview> {
+  const response = await axiosForBackend({ url: '/api/market-research/overview', method: 'GET' });
+  return response.data;
+}
+
+export async function runMarketBacktest(request: BacktestRequest): Promise<BacktestResult> {
+  const response = await axiosForBackend({
+    url: '/api/market-research/backtest',
+    method: 'POST',
+    data: request,
+  });
+  return response.data;
+}
+

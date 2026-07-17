@@ -89,10 +89,10 @@ export const defaultSandboxSettings: SandboxSettings = {
 };
 
 export const marketLabels: Record<ResearchMarket, string> = {
-  cn: '中国股票（沪深300教学基准）',
-  hk: '港股（恒生指数教学基准）',
-  us: '美股（标普500教学基准）',
-  global: '全球多资产教学组合',
+  cn: '中国股票（真实行情已接入）',
+  hk: '港股（真实行情待接入）',
+  us: '美股（真实行情待接入）',
+  global: '全球多资产（分阶段接入）',
 };
 
 export const priorityLabels: Record<InvestmentPriority, string> = {
