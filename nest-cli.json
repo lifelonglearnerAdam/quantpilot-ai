@@ -10,6 +10,11 @@
         "include": "capabilities/**/*.json",
         "outDir": "dist/server",
         "watchAssets": true
+      },
+      {
+        "include": "modules/market-research/snapshots/**/*",
+        "outDir": "dist/server",
+        "watchAssets": true
       }
     ],
     "plugins": [

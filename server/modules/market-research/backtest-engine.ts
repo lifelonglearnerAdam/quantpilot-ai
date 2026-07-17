@@ -599,6 +599,8 @@ export function runBacktestEngine(input: EngineInput): BacktestResult {
       qualityWarnings: [
         ...(assetSource.provider === 'yahoo' ? ['目标资产使用了故障回退数据源。'] : []),
         ...(goldSource.provider === 'yahoo' ? ['黄金基准使用了故障回退数据源。'] : []),
+        ...(assetSource.provider === 'snapshot' ? ['目标资产使用带校验的历史快照，最新日期可能早于今天。'] : []),
+        ...(goldSource.provider === 'snapshot' ? ['黄金基准使用带校验的历史快照，最新日期可能早于今天。'] : []),
         '当前使用指数或 ETF 自身价格，不能据此验证成份股选择中的生存偏差。',
         '日线回测无法还原盘中排队、涨跌停和部分成交。',
       ],

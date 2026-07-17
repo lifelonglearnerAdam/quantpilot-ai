@@ -1,5 +1,9 @@
 import { runBacktestEngine } from '../../server/modules/market-research/backtest-engine';
-import { parseEastmoneyKlines } from '../../server/modules/market-research/market-data.service';
+import {
+  MarketDataService,
+  parseEastmoneyKlines,
+  parseSnapshotCsv,
+} from '../../server/modules/market-research/market-data.service';
 import type {
   BacktestRequest,
   DataSourceInfo,
@@ -74,6 +78,35 @@ describe('market research engine', () => {
       volume: 302629886,
       amount: 920822412822,
     }]);
+  });
+
+  it('rejects malformed snapshot headers and parses the locked CSV shape', () => {
+    expect(parseSnapshotCsv('bad,header\n2026-07-17,1,1,1,1,1,1\n')).toEqual([]);
+    expect(parseSnapshotCsv('date,open,close,high,low,volume,amount\n2026-07-17,1,2,3,0.5,100,200\n')).toEqual([{
+      date: '2026-07-17',
+      open: 1,
+      close: 2,
+      high: 3,
+      low: 0.5,
+      volume: 100,
+      amount: 200,
+    }]);
+  });
+
+  it('falls back to a hash-verified public snapshot when cloud egress is unavailable', async () => {
+    const originalFetch = global.fetch;
+    global.fetch = jest.fn().mockRejectedValue(new Error('network blocked'));
+    try {
+      const series = await new MarketDataService().history('CSI300', '2016-01-01', '2026-07-17');
+      expect(series.source.provider).toBe('snapshot');
+      expect(series.source.providerLabel).toContain('快照');
+      expect(series.source.usageNote).toContain('不代表实时价格');
+      expect(series.bars.length).toBeGreaterThan(2_000);
+      expect(series.bars[0].date >= '2016-01-01').toBe(true);
+      expect(series.bars.at(-1)?.date).toBe('2026-07-17');
+    } finally {
+      global.fetch = originalFetch;
+    }
   });
 
   it('delays SMA executions and reserves the final 30% for out-of-sample testing', () => {

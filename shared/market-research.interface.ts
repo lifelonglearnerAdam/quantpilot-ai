@@ -30,7 +30,7 @@ export interface PriceBar {
 }
 
 export interface DataSourceInfo {
-  provider: 'eastmoney' | 'yahoo';
+  provider: 'eastmoney' | 'yahoo' | 'snapshot';
   providerLabel: string;
   fetchedAt: string;
   adjusted: boolean;
@@ -206,4 +206,3 @@ export interface BacktestResult {
   methodology: string[];
   disclosures: string[];
 }
-

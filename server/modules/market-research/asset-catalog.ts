@@ -3,13 +3,13 @@ import type { AssetDefinition, MarketSymbol, StrategyId } from '@shared/market-r
 export const ASSET_CATALOG: Record<MarketSymbol, AssetDefinition> = {
   CSI300: {
     symbol: 'CSI300',
-    name: '沪深300',
-    market: '中国 A 股',
-    assetType: 'index',
+    name: '沪深300 ETF（510300）',
+    market: '上海证券交易所',
+    assetType: 'etf',
     currency: 'CNY',
-    eastmoneySecId: '1.000300',
-    yahooSymbol: '000300.SS',
-    description: '沪深两市规模大、流动性较好的 300 只证券组成的宽基指数。',
+    eastmoneySecId: '1.510300',
+    yahooSymbol: '510300.SS',
+    description: '跟踪沪深300指数的可交易ETF，用于替代不可直接交易的指数曲线。',
   },
   GOLD_ETF: {
     symbol: 'GOLD_ETF',
@@ -23,23 +23,23 @@ export const ASSET_CATALOG: Record<MarketSymbol, AssetDefinition> = {
   },
   CSI500: {
     symbol: 'CSI500',
-    name: '中证500',
-    market: '中国 A 股',
-    assetType: 'index',
+    name: '中证500 ETF（510500）',
+    market: '上海证券交易所',
+    assetType: 'etf',
     currency: 'CNY',
-    eastmoneySecId: '1.000905',
-    yahooSymbol: '000905.SS',
-    description: '剔除沪深300成份后规模较大、流动性较好的 500 只证券。',
+    eastmoneySecId: '1.510500',
+    yahooSymbol: '510500.SS',
+    description: '跟踪中证500指数的可交易ETF，代表A股中盘风格。',
   },
   SSE50: {
     symbol: 'SSE50',
-    name: '上证50',
+    name: '上证50 ETF（510050）',
     market: '上海证券交易所',
-    assetType: 'index',
+    assetType: 'etf',
     currency: 'CNY',
-    eastmoneySecId: '1.000016',
-    yahooSymbol: '000016.SS',
-    description: '上海证券市场规模大、流动性好的 50 只代表性证券。',
+    eastmoneySecId: '1.510050',
+    yahooSymbol: '510050.SS',
+    description: '跟踪上证50指数的可交易ETF，代表大盘蓝筹风格。',
   },
 };
 
@@ -73,4 +73,3 @@ export const STRATEGIES: Record<StrategyId, {
 export function isMarketSymbol(value: string): value is MarketSymbol {
   return Object.prototype.hasOwnProperty.call(ASSET_CATALOG, value);
 }
-

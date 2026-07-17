@@ -1,4 +1,7 @@
 import { BadGatewayException, BadRequestException, Injectable } from '@nestjs/common';
+import { createHash } from 'crypto';
+import { readFileSync } from 'fs';
+import { join } from 'path';
 
 import type {
   DataSourceInfo,
@@ -18,6 +21,18 @@ interface HistoricalSeries {
 interface CacheEntry {
   expiresAt: number;
   value: HistoricalSeries;
+}
+
+interface SnapshotManifest {
+  generatedAt: string;
+  symbols: Record<MarketSymbol, {
+    file: string;
+    firstDate: string;
+    lastDate: string;
+    rows: number;
+    sha256: string;
+    sourceUrl: string;
+  }>;
 }
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
@@ -66,6 +81,12 @@ export function parseEastmoneyKlines(rows: unknown): PriceBar[] {
   });
 }
 
+export function parseSnapshotCsv(csv: string): PriceBar[] {
+  const rows = csv.trim().split(/\r?\n/);
+  if (rows.shift()?.trim() !== 'date,open,close,high,low,volume,amount') return [];
+  return parseEastmoneyKlines(rows);
+}
+
 function percentChange(current: number, previous: number | undefined) {
   if (!previous || previous === 0) return null;
   return Number((((current / previous) - 1) * 100).toFixed(2));
@@ -74,6 +95,7 @@ function percentChange(current: number, previous: number | undefined) {
 @Injectable()
 export class MarketDataService {
   private readonly cache = new Map<string, CacheEntry>();
+  private snapshotManifest: SnapshotManifest | null = null;
 
   catalog() {
     return Object.values(ASSET_CATALOG).map(({ eastmoneySecId: _eastmoney, yahooSymbol: _yahoo, ...asset }) => asset);
@@ -98,6 +120,13 @@ export class MarketDataService {
         value = await this.fetchYahoo(symbolValue, startDate, endDate);
       } catch (error) {
         errors.push(`Yahoo Finance：${(error as Error).message}`);
+      }
+    }
+    if (!value) {
+      try {
+        value = this.readSnapshot(symbolValue, startDate, endDate);
+      } catch (error) {
+        errors.push(`审计快照：${(error as Error).message}`);
       }
     }
     if (!value || value.bars.length < 2) {
@@ -252,7 +281,35 @@ export class MarketDataService {
       },
     };
   }
+
+  private readSnapshot(symbol: MarketSymbol, startDate: string, endDate: string): HistoricalSeries {
+    const snapshotDirectory = join(__dirname, 'snapshots');
+    if (!this.snapshotManifest) {
+      this.snapshotManifest = JSON.parse(
+        readFileSync(join(snapshotDirectory, 'manifest.json'), 'utf8'),
+      ) as SnapshotManifest;
+    }
+    const metadata = this.snapshotManifest.symbols[symbol];
+    if (!metadata) throw new Error('该标的没有快照');
+    const content = readFileSync(join(snapshotDirectory, metadata.file), 'utf8');
+    const actualHash = createHash('sha256').update(content).digest('hex');
+    if (actualHash !== metadata.sha256) throw new Error('文件校验失败');
+    const bars = parseSnapshotCsv(content).filter((bar) => bar.date >= startDate && bar.date <= endDate);
+    if (bars.length < 2) throw new Error(`请求区间不在快照覆盖范围 ${metadata.firstDate}—${metadata.lastDate}`);
+    return {
+      symbol,
+      bars,
+      source: {
+        provider: 'snapshot',
+        providerLabel: `东方财富公开行情快照（截至${metadata.lastDate}）`,
+        fetchedAt: this.snapshotManifest.generatedAt,
+        adjusted: true,
+        timezone: 'Asia/Shanghai',
+        sourceUrl: metadata.sourceUrl,
+        usageNote: '云端无法访问在线行情时使用的只读前复权快照；文件带SHA-256校验，不代表实时价格。',
+      },
+    };
+  }
 }
 
 export type { HistoricalSeries };
-

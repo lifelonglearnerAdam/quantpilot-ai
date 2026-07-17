@@ -15,6 +15,7 @@
     "dev:client": "NODE_ENV=development vite --config vite.config.ts",
     "gen:db-schema": "npx -y @lark-apaas/db-schema-sync@latest --output server/database/schema.ts --export-custom-types",
     "gen:openapi": "echo 'UNSUPPORTED, SKIP'",
+    "update:market-snapshots": "node ./scripts/update-market-snapshots.mjs",
     "build": "./scripts/build.sh",
     "build:local": "node ./scripts/build.js",
     "build:prod": "npm run build:server && npm run build:client",

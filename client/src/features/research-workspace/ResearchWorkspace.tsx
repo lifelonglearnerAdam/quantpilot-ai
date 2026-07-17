@@ -82,10 +82,10 @@ interface ResearchWorkspaceProps {
 }
 
 const fallbackAssets: ResearchCatalog['assets'] = [
-  { symbol: 'CSI300', name: '沪深300', market: '中国 A 股', assetType: 'index', currency: 'CNY', description: '中国大盘宽基指数。' },
+  { symbol: 'CSI300', name: '沪深300 ETF（510300）', market: '上海证券交易所', assetType: 'etf', currency: 'CNY', description: '可交易的大盘宽基ETF。' },
   { symbol: 'GOLD_ETF', name: '黄金 ETF（518880）', market: '上海证券交易所', assetType: 'etf', currency: 'CNY', description: '人民币黄金公开基准。' },
-  { symbol: 'CSI500', name: '中证500', market: '中国 A 股', assetType: 'index', currency: 'CNY', description: '中国中盘宽基指数。' },
-  { symbol: 'SSE50', name: '上证50', market: '上海证券交易所', assetType: 'index', currency: 'CNY', description: '中国大盘蓝筹指数。' },
+  { symbol: 'CSI500', name: '中证500 ETF（510500）', market: '上海证券交易所', assetType: 'etf', currency: 'CNY', description: '可交易的中盘宽基ETF。' },
+  { symbol: 'SSE50', name: '上证50 ETF（510050）', market: '上海证券交易所', assetType: 'etf', currency: 'CNY', description: '可交易的大盘蓝筹ETF。' },
 ];
 
 const fallbackStrategies: ResearchCatalog['strategies'] = [
@@ -343,7 +343,7 @@ function MarketSection({ overview, overviewLoading, onRefreshOverview }: Researc
         <article className="rw-panel rw-disclosure"><ShieldCheck size={19} /><div><h3>数据边界</h3><p>{overview.disclosure}</p><small>本页生成时间：{new Date(overview.generatedAt).toLocaleString('zh-CN')}</small></div></article>
       </> : <EmptyResearch loading={overviewLoading} error={null} onRun={() => void onRefreshOverview()} />}
       <section className="rw-two-col">
-        <article className="rw-panel"><header className="rw-panel-head"><div><span>已接入</span><h3>首批公开市场</h3></div><Database size={20} /></header><ul className="rw-checklist"><li><CheckCircle2 />沪深300、中证500、上证50日线</li><li><CheckCircle2 />华安黄金 ETF 前复权日线</li><li><CheckCircle2 />主数据源失败时切换 Yahoo Finance</li><li><CheckCircle2 />每条结果记录抓取时间和数据源</li></ul></article>
+        <article className="rw-panel"><header className="rw-panel-head"><div><span>已接入</span><h3>首批公开市场</h3></div><Database size={20} /></header><ul className="rw-checklist"><li><CheckCircle2 />沪深300、中证500、上证50可交易ETF日线</li><li><CheckCircle2 />华安黄金 ETF 前复权日线</li><li><CheckCircle2 />在线源失败时使用带SHA-256校验的公开行情快照</li><li><CheckCircle2 />每条结果记录抓取时间、来源和快照截止日</li></ul></article>
         <article className="rw-panel"><header className="rw-panel-head"><div><span>尚未伪装完成</span><h3>需要合规授权后再做</h3></div><FileWarning size={20} /></header><ul className="rw-checklist muted"><li><AlertTriangle />实时 Level-2 与逐笔成交</li><li><AlertTriangle />付费研报、电话会议全文与新闻版权</li><li><AlertTriangle />卫星、航运和供应链另类数据</li><li><AlertTriangle />机构订单流与券商专有数据</li></ul></article>
       </section>
     </div>
