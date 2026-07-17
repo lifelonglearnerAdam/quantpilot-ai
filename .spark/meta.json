@@ -1,4 +1,5 @@
 {
-  "app_id": "app_17a9rhvbek7",
-  "app_type": "full_stack"
+  "stack": "nestjs-react-fullstack",
+  "version": "0.1.16",
+  "archType": 1
 }

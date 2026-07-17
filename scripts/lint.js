@@ -15,7 +15,7 @@ function runCommand(command, args) {
     const child = spawn(command, args, {
       cwd,
       stdio: 'inherit',
-      shell: process.platform === 'win32',
+      shell: false,
     });
 
     child.on('close', (code) => resolve(code || 0));
@@ -64,12 +64,13 @@ function isStylelintTarget(filePath) {
 }
 
 async function runDefaultLint() {
-  const codes = await Promise.all([
-    runCommand(getBinName('npm'), ['run', 'eslint']),
-    runCommand(getBinName('npm'), ['run', 'type:check']),
-    runCommand(getBinName('npm'), ['run', 'stylelint']),
+  const code = await runCommand(getBinName('npx'), [
+    'concurrently',
+    'npm run eslint',
+    'npm run type:check',
+    'npm run stylelint',
   ]);
-  process.exit(codes.some(code => code !== 0) ? 1 : 0);
+  process.exit(code);
 }
 
 async function runSelectiveLint(inputFiles) {

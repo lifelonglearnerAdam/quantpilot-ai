@@ -106,7 +106,7 @@ Dialog 默认提供了右上角的close能力，同时也提供了自定义关�
 **Props**：支持原生 `<img>` 标签所有属性。
 
 ```typescript
-interface ImageProps extends React.ImgHTMLAttributes<HTMLImageElement>
+interface ImageProps extends React.ImgHTMLAttributes<HTMLImageElement> 
 ```
 
 **使用规范**：
