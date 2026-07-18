@@ -1,0 +1,416 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-07-18T15:37:55.867870+08:00",
+  "input_directory": "C:\\Users\\23195\\AppData\\Local\\Temp\\tmpxav6zmgk",
+  "files": [],
+  "valid_snapshot_count": 0,
+  "expected_snapshot_count": 552,
+  "coverage": 0.0,
+  "required_coverage": 0.8,
+  "errors": [],
+  "missing_sample": [
+    {
+      "index_id": "000015.XSHG",
+      "month": "2015-01"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2015-02"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2015-03"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2015-04"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2015-05"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2015-06"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2015-07"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2015-08"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2015-09"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2015-10"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2015-11"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2015-12"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2016-01"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2016-02"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2016-03"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2016-04"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2016-05"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2016-06"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2016-07"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2016-08"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2016-09"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2016-10"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2016-11"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2016-12"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2017-01"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2017-02"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2017-03"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2017-04"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2017-05"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2017-06"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2017-07"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2017-08"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2017-09"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2017-10"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2017-11"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2017-12"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2018-01"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2018-02"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2018-03"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2018-04"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2018-05"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2018-06"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2018-07"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2018-08"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2018-09"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2018-10"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2018-11"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2018-12"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2019-01"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2019-02"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2019-03"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2019-04"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2019-05"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2019-06"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2019-07"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2019-08"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2019-09"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2019-10"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2019-11"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2019-12"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2020-01"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2020-02"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2020-03"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2020-04"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2020-05"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2020-06"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2020-07"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2020-08"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2020-09"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2020-10"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2020-11"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2020-12"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2021-01"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2021-02"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2021-03"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2021-04"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2021-05"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2021-06"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2021-07"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2021-08"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2021-09"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2021-10"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2021-11"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2021-12"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2022-01"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2022-02"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2022-03"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2022-04"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2022-05"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2022-06"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2022-07"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2022-08"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2022-09"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2022-10"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2022-11"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2022-12"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2023-01"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2023-02"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2023-03"
+    },
+    {
+      "index_id": "000015.XSHG",
+      "month": "2023-04"
+    }
+  ],
+  "historical_index_weight_gate_passed": false,
+  "historical_value_backtest_authorized": false,
+  "decision": "index weights alone never authorize value backtesting; point-in-time financial coverage must also pass"
+}

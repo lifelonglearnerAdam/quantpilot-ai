@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "recorded_at": "2026-07-17T20:41:33.5888825+08:00",
+  "source_commit": "d06fa5a",
+  "policy": "The listed legacy momentum research files are immutable inputs. The value-fundamental generation must not rewrite, delete, rerun, or reinterpret their locked final test as unseen data.",
+  "known_fact": {
+    "locked_final_period": "2023-01-03/2026-07-17",
+    "locked_final_total_return_percent": -5.16,
+    "capital_reset_10k_total_return_percent": -5.79,
+    "capital_reset_10k_cagr_percent": -1.74,
+    "capital_reset_10k_max_drawdown_percent": 25.57,
+    "capital_reset_10k_sharpe": -0.12,
+    "simulation_gate_passed": false
+  },
+  "files": [
+    {
+      "path": "research/joinquant_etf_rotation/FINAL_SELECTION.json",
+      "sha256": "d1c5900a2552f1e8ca1987b5f9f1527ced1ee9ac2e2cca4ef23fdf8110e63888"
+    },
+    {
+      "path": "research/joinquant_etf_rotation/results/final_summary.json",
+      "sha256": "d41ca09fab7363d4323667427f268d8a5049dc67265b210764377d4a4613297b"
+    },
+    {
+      "path": "research/joinquant_etf_rotation/results/capital_reset_10k_audit.json",
+      "sha256": "3a8c067bbb3eb0170b0c0b70d65e357bbd3d36dbc689802464dd7ae6a98821d2"
+    },
+    {
+      "path": "research/joinquant_etf_rotation/results/capital_reset_10k_stress.json",
+      "sha256": "f18425801738f7933cce92794a51c93d73cce683c78526c3a39d7042a5313447"
+    },
+    {
+      "path": "research/joinquant_etf_rotation/PARAMETER_CORRECTION_LOG.md",
+      "sha256": "5b52023559853e86c67bd92a441c365226f87b1a9e2aead92089b6b3b525f102"
+    },
+    {
+      "path": "research/joinquant_etf_rotation/RESEARCH_PROTOCOL.md",
+      "sha256": "63ab99432f664c57d0275d28c58769e03040a058ef4abf148c718931542df77a"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "output": "data/normalized/current_official_chinext_snapshot.json",
+  "sha256": "7591aa74296c5aad0c981080a9fcc717e3383f4d28b30e7a8ff25af94f839b82",
+  "constituent_count": 100,
+  "numeric_weight_count": 10,
+  "historical_signal_eligible": false
+}

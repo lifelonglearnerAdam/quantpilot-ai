@@ -1,0 +1,246 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-07-18T15:33:18.208217+08:00",
+  "as_of": "2026-07-17",
+  "research_lock": {
+    "passed": true,
+    "lock_sha256": "02376ebad7ef386424ea5bd051f1d12e8d21b60cb09488cfe694ccf001508151",
+    "legacy_files_checked": 6,
+    "locked_files_checked": 5,
+    "errors": []
+  },
+  "market_data": {
+    "passed": true,
+    "critical_findings": 0,
+    "warning_findings": 0,
+    "snapshots": [
+      {
+        "symbol": "CSI300",
+        "security_code": "510300",
+        "rows": 3436,
+        "first_date": "2012-05-28",
+        "last_date": "2026-07-17",
+        "sha256": "16e9803dae1577333a12599520b5a7be10319654ce667aa777ad08feba1e3799",
+        "hash_matches": true,
+        "critical_findings": 0,
+        "warning_findings": 0,
+        "zero_volume_rows": 0
+      },
+      {
+        "symbol": "GOLD_ETF",
+        "security_code": "518880",
+        "rows": 3153,
+        "first_date": "2013-07-29",
+        "last_date": "2026-07-17",
+        "sha256": "d65b2a5ba1c5caf87a50c984c2b85a010cbb382f326ea332c2a689416edf3d26",
+        "hash_matches": true,
+        "critical_findings": 0,
+        "warning_findings": 0,
+        "zero_volume_rows": 0
+      },
+      {
+        "symbol": "CSI500",
+        "security_code": "510500",
+        "rows": 3239,
+        "first_date": "2013-03-15",
+        "last_date": "2026-07-17",
+        "sha256": "017a0a15f61434f34129f7bc44466688bc2e3e6becfb1642acbfe7f540b23b6d",
+        "hash_matches": true,
+        "critical_findings": 0,
+        "warning_findings": 0,
+        "zero_volume_rows": 0
+      },
+      {
+        "symbol": "SSE50",
+        "security_code": "510050",
+        "rows": 3529,
+        "first_date": "2012-01-04",
+        "last_date": "2026-07-17",
+        "sha256": "106235593389f32387b3cc1114aba7c2ed80197abad9316f19f8ebda797fa008",
+        "hash_matches": true,
+        "critical_findings": 0,
+        "warning_findings": 0,
+        "zero_volume_rows": 0
+      }
+    ],
+    "cross_source_checks": [
+      {
+        "symbol": "510500",
+        "common_dates": 3236,
+        "sample_count": 10,
+        "sample_max_absolute_difference_percent": 19.418867,
+        "all_dates_median_absolute_difference_percent": 1.275369,
+        "interpretation": "material adjusted-price disagreement; do not mix sources without explaining adjustment history",
+        "samples": [
+          {
+            "date": "2013-03-15",
+            "primary_close": 2.632,
+            "secondary_close": 3.266273260116577,
+            "difference_percent": -19.418867
+          },
+          {
+            "date": "2014-09-04",
+            "primary_close": 3.675,
+            "secondary_close": 3.836923360824585,
+            "difference_percent": -4.220135
+          },
+          {
+            "date": "2016-03-04",
+            "primary_close": 4.648,
+            "secondary_close": 4.754826545715332,
+            "difference_percent": -2.246697
+          },
+          {
+            "date": "2017-08-21",
+            "primary_close": 5.502,
+            "secondary_close": 5.56089973449707,
+            "difference_percent": -1.059176
+          },
+          {
+            "date": "2019-02-15",
+            "primary_close": 3.816,
+            "secondary_close": 3.9693615436553955,
+            "difference_percent": -3.863633
+          },
+          {
+            "date": "2020-08-07",
+            "primary_close": 6.028,
+            "secondary_close": 6.057895183563232,
+            "difference_percent": -0.493491
+          },
+          {
+            "date": "2022-01-28",
+            "primary_close": 6.055,
+            "secondary_close": 6.083441734313965,
+            "difference_percent": -0.467527
+          },
+          {
+            "date": "2023-07-26",
+            "primary_close": 5.718,
+            "secondary_close": 5.765216827392578,
+            "difference_percent": -0.818995
+          },
+          {
+            "date": "2025-01-17",
+            "primary_close": 5.37,
+            "secondary_close": 5.441397190093994,
+            "difference_percent": -1.312111
+          },
+          {
+            "date": "2026-07-17",
+            "primary_close": 7.505,
+            "secondary_close": 7.505000114440918,
+            "difference_percent": -2e-06
+          }
+        ]
+      },
+      {
+        "symbol": "518880",
+        "common_dates": 3150,
+        "sample_count": 10,
+        "sample_max_absolute_difference_percent": 5e-06,
+        "all_dates_median_absolute_difference_percent": 2e-06,
+        "interpretation": "sample closes agree within 5%",
+        "samples": [
+          {
+            "date": "2013-07-29",
+            "primary_close": 2.626,
+            "secondary_close": 2.625999927520752,
+            "difference_percent": 3e-06
+          },
+          {
+            "date": "2015-01-05",
+            "primary_close": 2.414,
+            "secondary_close": 2.4140000343322754,
+            "difference_percent": -1e-06
+          },
+          {
+            "date": "2016-06-13",
+            "primary_close": 2.724,
+            "secondary_close": 2.7239999771118164,
+            "difference_percent": 1e-06
+          },
+          {
+            "date": "2017-11-16",
+            "primary_close": 2.719,
+            "secondary_close": 2.7190001010894775,
+            "difference_percent": -4e-06
+          },
+          {
+            "date": "2019-04-25",
+            "primary_close": 2.767,
+            "secondary_close": 2.7669999599456787,
+            "difference_percent": 1e-06
+          },
+          {
+            "date": "2020-09-30",
+            "primary_close": 3.974,
+            "secondary_close": 3.9739999771118164,
+            "difference_percent": 1e-06
+          },
+          {
+            "date": "2022-03-16",
+            "primary_close": 3.796,
+            "secondary_close": 3.7960000038146973,
+            "difference_percent": -0.0
+          },
+          {
+            "date": "2023-08-22",
+            "primary_close": 4.431,
+            "secondary_close": 4.431000232696533,
+            "difference_percent": -5e-06
+          },
+          {
+            "date": "2025-02-07",
+            "primary_close": 6.42,
+            "secondary_close": 6.420000076293945,
+            "difference_percent": -1e-06
+          },
+          {
+            "date": "2026-07-17",
+            "primary_close": 8.311,
+            "secondary_close": 8.310999870300293,
+            "difference_percent": 2e-06
+          }
+        ]
+      }
+    ]
+  },
+  "fundamental_data": {
+    "historical_constituent_snapshots": 0,
+    "current_complete_chinext_month_end_snapshots": 1,
+    "current_chinext_month_end_date": "2026-06-30",
+    "current_chinext_month_end_weight_sum": 0.9999,
+    "current_chinext_month_end_top_ten_weight": 0.5696,
+    "point_in_time_financial_observations": 0,
+    "official_manual_samples_completed": 30,
+    "required_manual_samples": 30,
+    "official_manual_sample_visual_review_complete": true,
+    "official_manual_sample_passed": true,
+    "weight_coverage": 0.0,
+    "required_weight_coverage": 0.8,
+    "fund_and_index_audit_completed": true,
+    "fund_and_index_audit_passed": false,
+    "index_snapshot_hash_matches_manifest": false,
+    "joinquant_documented_historical_index_weights": true,
+    "joinquant_documentation_sha256": "081359b0293e26a87c28e83f1f65457e606658129f410627ad5be7e9b53a5cfa",
+    "joinquant_platform_data_execution_verified": false,
+    "rebalance_announcement_manifest_complete": false,
+    "rebalance_announcement_halt_reason": "provider detail API failed 5 consecutive times; stopped to avoid treating rate limiting as missing evidence",
+    "rebalance_announcement_detail_failures": 5,
+    "passed": false
+  },
+  "blocking_findings": [
+    "2015—2026逐期历史指数成分和有效权重未注册",
+    "按首次公告日对齐且可区分修订版本的成分股财务数据未注册",
+    "中证当前权重规范化文件的实际SHA-256与旁车清单声明不一致",
+    "创业板指数仅登记2026-06-30单期完整权重，尚无2015—2026历史月度序列",
+    "中证调样公告详情接口连续5次返回403，附件采集已失败关闭且清单未完成",
+    "基金历史净值、IOPV与折溢价序列尚未形成时间点正确快照",
+    "聚宽历史成分、月度权重和财务版本字段仅由公开文档确认，尚未在登录会话中执行数据探针",
+    "聚宽官方文档确认get_fundamentals通常采用修订后最新值，必须改用报告期表按pub_date筛选版本"
+  ],
+  "historical_value_backtest_authorized": false,
+  "overall_passed": false,
+  "decision": "fail_closed_until_point_in_time_constituents_and_fundamentals_pass"
+}

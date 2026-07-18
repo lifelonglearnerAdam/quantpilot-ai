@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "retrieved_at": "2026-07-18T14:50:53.460866+08:00",
+  "provider": "聚宽 JoinQuant 官方公开 API 文档",
+  "help_page": "https://www.joinquant.com/help/api/help?name=JQData",
+  "content_api": "https://www.joinquant.com/help/api/getContent?name=JQData",
+  "raw_snapshot": "data/raw/joinquant_public_docs/JQData.html",
+  "raw_bytes": 1026963,
+  "raw_sha256": "081359b0293e26a87c28e83f1f65457e606658129f410627ad5be7e9b53a5cfa",
+  "credentials_or_session_saved": false,
+  "capabilities": {
+    "get_index_stocks": {
+      "historical_date_parameter_documented": true,
+      "excerpt": "get_index_stocks 指数成份股 get_index_stocks(index_symbol, date=None) 获取一个指数给定日期在平台可交易的成分股列表，请点击[指数列表](/indexData)查看指数信息 **参数** - index_symbol: 指数代码 - date: 查询日期, 一个字符串(格式类似'2015-10-15')或者[datetime.date]/[datetime.datetime]对象, 可以是None, **返回** 返回股票代码的list **示例** # 获取所有沪深300的股票 stocks = get_index_stocks('000300.XSHG') print(stocks[:5]) # 输出 ['000001.XSHE', '000002.XSHE', '000063.XSHE', '000066.XSHE', '000069.XSHE']"
+    },
+    "get_index_weights": {
+      "historical_date_parameter_documented": true,
+      "frequency": "monthly",
+      "documented_coverage": "2005-present",
+      "nearest_date_fallback_documented": true,
+      "required_guard": "reject any returned date later than the requested date and disclose the actual snapshot date",
+      "excerpt": "get_index_weights 指数成份股权重（月度） get_index_weights(index_id, date=None) 获取指数成份股给定日期的权重数据，每月的月底或者月初更新一次，请点击[指数列表](https://www.joinquant.com/help/api/help?name=index#%E6%B2%AA%E6%B7%B1%E6%8C%87%E6%95%B0%E5%88%97%E8%A1%A8)查看指数信息 **参数** - index_id: 代表指数的标准形式代码， 形式：指数代码.交易所代码，例如\"000001.XSHG\"。 - date: 查询权重信息的日期，形式：\"%Y-%m-%d\"，例如\"2018-05-03\"； **返回** - 查询到对应日期，且有权重数据，返回 pandas.DataFrame， code(股票代码)，display_name(股票名称), date(日期), weight(权重)； - 查询到对应日期，且无权重数据， 返回距离查询日期最近日期的权重信息； - 找不到对应日期的权重信息， 返回距离查询日期最近日期的权重信息； **示例** #获取2018年5月9日这天的上证指数的成份股权重 df = get_index_weights(index_id=\"000001.XSHG\", date=\"2018-05-09\") print(df) ＃输出 code display_name date weight 603648.XSHG 畅联股份 2018-05-09 0.023 603139.XSHG 康惠制药 2018-05-09 0.007 603138.XSHG 海量数据 2018-05-09 0.015 603136.XSHG 天目湖 2018-05-09 0.009 603131.XSHG 上海沪工 2018-05-09 0.011 ... ... ... 603005.XSHG 晶方科技 2018-05-09 0.023 603007.XSHG 花王股份 2018-05-09 0.013 603006.XSHG 联明股份 2018-05-09 0.008 603009.XSHG 北特科技 2018-05-09 0.014 603008.XSHG 喜临门 2018-05-09 0.022"
+    },
+    "get_history_fundamentals": {
+      "watch_date_documented": true,
+      "watch_date_semantics": "reports published on or before the observation date",
+      "excerpt": "⭐ get_history_fundamentals 获取多个季度/年度的历史财务数据 获取多个季度/年度的三大财务报表和财务指标数据. 可指定单季度数据, 也可以指定年度数据。可以指定观察日期, 也可以指定最后一个报告期的结束日期 get_history_fundamentals(security, fields, watch_date=None, stat_date=None, count=1, interval='1q', stat_by_year=False) ##### **参数** - security：股票代码或者股票代码列表。 - fields：要查询的财务数据的列表, 季度数据和年度数据可选择的列不同。示例： [balance.cash_equivalents, cash_flow.net_deposit_increase, income.total_operating_revenue] - watch_date：观察日期, 如果指定, 将返回 watch_date 日期前(包含该日期)发布的报表数据 - stat_date：统计日期, 可以是 '2019'/'2019q1'/'2018q4' 格式, 如果指定, 将返回 stat_date 对应报告期及之前的历史报告期的报表数据 - watch_date 和 stat_date 只能指定一个, 而且必须指定一个 - 如果没有 stat_date 指定报告期的数据, 则该数据会缺失一行. - count：查询历史的多个报告期时, 指定的报告期数量. 如果股票历史报告期的数量小于 count, 则该股票返回的数据行数将小于 count - interval：查询多个报告期数据时, 指定报告期间隔, 可选值: '1q'/'1y', 表示间隔一季度或者一年, 举例说明: - stat_date='2019q1', interval='1q', count=4, 将返回 2018q2,2018q3,2018q4,2019q1 的数据 - stat_date='2019q1', interval='1y', count=4, 将返回 2016q1,2017q1,2018q1,2019q1 的数据 - stat_by_year=True, stat_date='2018', interval='1y', count=4 将返回 2015/2016/2017/2018 年度的年报数据 - stat_by_year：bool, 是否返回年度数据. 默认返回的按季度统计的数据(比如income表中只有单个季度的利润). - 如果是True： - interval必须是 '1y' - 如果指定了 stat_date 的话, stat_date 必须是一个代表年份整数、字符串, 表明统计的年份，比如2019, \"2019\"。但不能是\"20191q\"这种格式。 - fields 可以选择 balance/income/cash_flow/indicator/bank_indicator/security_indicator/insurance_indicator 表中的列 - 如果是False： fields只能选择balance/income/cash_flow/indicator 表中的列 ##### **返回值** pandas.DataFrame, 数据库查询结果. 数据格式同 get_fundamentals. 每个股票每个报告期(一季度或者一年)的数据占用一行. ##### **注意** - 不支持valuation市值表 - 推荐用户对结果使用pandas的[groupby](https://pandas.pydata.org/pandas-docs/version/0.22/generated/pandas.DataFrame.groupby.html)方法来进行分组分析数据 - 每次最多返回50000条数据，更多数据需要根据标的或者时间分多次获取 ##### **示例** from jqdatasdk import * security = ['000001.XSHE', '600000.XSHG'] df = get_history_fundamentals(security, fields=[balance.cash_equivalents, cash_flow.net_deposit_increase, income.total_operating_revenue], watch_date=None, stat_date='2019q1', count=5, interval='1q', stat_by_year=False) print(df) print(df.groupby('code').mean())"
+    },
+    "financial_revision_identity": {
+      "get_fundamentals_fully_point_in_time": false,
+      "bias": "official documentation says revised quarterly data are generally stored as the latest update, with some older exceptions",
+      "report_period_tables_offer_version_fields": [
+        "pub_date",
+        "source_id",
+        "end_date",
+        "report_type"
+      ],
+      "required_guard": "query report-period tables, retain all versions, and select only rows whose pub_date is on or before the decision date",
+      "excerpt": "上市公司的财报如果后来有修改（修正），请问是怎么处理的？get_fundamentals是怎么处理有修改的财务数据。有的使用修复前的，有的使用修改后的？** A:（1）上市公司财报更新前和更新后的数据，为了避免未来函数（当前时间取到未来数据），理论上要保留同一报告期的所有版本，目前受数据源的限制，这块处理规则是按最新更新的（部分比较久远的数据可能会用第一个版本）； （2）公司新发布一期财报，一般同时会给出上一年度同期的调整财报，对于这种情况相隔时间较久的情况（半年以上），我们单季度数据一般不再对老的财报进行更新；而有时候，公司会在短期内（半年内或者1个月内）对前段时间更新的财报进行修正， 这种情况我们单季度数据也会采用修正后的财报； （3）上面的规则主要是针对单季度财务数据的，报告期财务数据中,如果公司是在之后的某一季度修正的财报,那么数据都是有的 **5. 某公司公布相关财报后，聚宽什么时候将其更新到线上？** A:单季度财务数据目前每个交易日盘后更新,数据中的pubDate对应公告日期,一般在公告日期当晚可以拿到,最晚第二天凌晨 报告期数据一般在公告日期当天就可以拿到,略快于单季度数据 ,不同数据源更新进度可能不一致 , 选择合适的进行查询就可以了 **6. 单季度数据中上市之前的财报为什么没有？** A:上市之前的财报(不包括上市公告书等)，不受证监会的监督约束，无法保证数据正确，而且对股票市场的股价影响波动很小，而上市公告书中只披露年度数据, 无法计算出完整的单季度数据 。 所以单季度只提供公司上市后发布的财务报表。公司上市时会同时披露前两到三年的年度数据,所以在报告期数据中可以查找到。 **7. 单季度数据中,个别标的有些指标有,有些指标没有?** A:和公司披露的财报有关,属于自然缺失如果根据公司已披露的财务数据无法计算出该项指标时,那么此项指标为Nan,比如在2019-07-24时,获取不到688001的roe,但是可以获取到688388的roe(这两个标的都是同一天上市的新股) 如 688388 ,有披露前四个季度的\"归属于母公司所有者的净利润\" ,所以roe有数据 http://stockpage.10jqka.com.cn/688388/finance/#finance 如 688001 缺少 2018q4的 \"归属于母公司所有者的净利润\" ,所以没roe数据http://stockpage.10jqka.com.cn/688001/finance/#finance **8. 为什么一些股票查询不到财务数据?** A: 检查一下标的在查询的日期是否处于上市状态,单季度数据只维护上市后披露的 另外对于股票代码变更的原因 ,因数据源原因可能需要使用变更后的代码进行查询,参考 \"行情数据 - 一些股票行情开始时间和其他软件不一样? \" **9. 使用get_fundamentals的date参数或者 get_fundamentals_continuously 查询单季度数据时,会出现从某个季度直接跳到下下一个季度的情况 ?** A: 上述方法查询的是某天所能看到的最新一期的财报,如上市公司在同一天披露了两份报表,如600507在2017-04-22同时披露了2016年报和2017年第一季度报 ,在2017-04-21看到的最新一期2016q3的数据,在2017-04-22看到的最新一期报表是2017q1 , 2016q4的数据不是缺失,而是应该通过get_fundamentals的statDate参数去查询。 **10. STK_XR_XD 分红送股数据是怎么更新的?** A : STK_XR_XD 表以报告期为维度,每个报告期为一条数据(特别分红等可以看作额外的报告期),其中report_date和bonus_type对应, 一般为中期分红和年度分红;也存在季度分红,特别分红等。 分红送股信息的流程一般为 : 董事会预案-->股东大会预案-->实施方案公告 , 进度对应的字段会随着对应进度的公告数据及时更新 , 进度未产生时对应的字段为空 , 如果在某一进度取消分红,bonus_cancel_pub_date及plan_progress等会有相关更新进行说明。 如果要获取最新的,已确认进行实施分红的可以根据除权除息日(a_xr_date)进行排序筛选,而不是report_date。 如 from jqdata import finance finance.run_query(query(finance.STK_XR_XD).filter( finance.STK_XR_XD.a_xr_date< =\"2019-10-23\" ).order_by( finance.STK_XR_XD.a_xr_date.desc())) 指数/行业成分股 指数的常见问题 **1. 为什么000001上证指数和000002A股指数的成分股完全相同?** A: 000001是上证指数，包含上交所注册的A股和B股，000002是A股指数，只包含上交所A股,理论上000002+所有上交所B股的数量应该等于000001的成分股数量,但目前我们未提供B股数据,所以成分股完全一致。[点击可以查看中证官网A股指数编制方案](http://www.csindex.com.cn/zh-CN/indices/index-detail/000002) **2. 为什么有些证监会行业概念的成分股为0？** 有可能出现这种现象，可以到 http://www.csrc.gov.cn/pub/newsite/scb/ssgshyfljg/ 证监会官网上去确认一下。 **3. 为什么有些股票查不到一些日期的指数/行业/概念成分股划分 ?** 一般和股票更换代码有关 , 参考 \"行情数据 - 一些股票行情开始时间和其他软件不一样? \" 此类数据因数据源关系, 许多变更代码的标的都是用新代码直接覆盖原代码的,因此需要使用新代码做适当处理 **4. 为什么有些申万行业代码没有成分股?** A:申万的行业代码在14年2月21有一次比较大改动,新增了11个行业代码:['801710','801720','801730','801740','801750','801760','801770','801780','801790','801880','801890'],弃用了6个行业代码:['801060','801070','801090','801100','801190','801220'] 所以新增行业代码在2014-02-21之前没有成分股,弃用的行业代码在2014-02-21之后没有成分股。 其他代码具体查看[行业数据页面](https://www.joinquant.com/help/api/help?name=plateData#%E7%94%B3%E4%B8%87%E8%A1%8C%E4%B8%9A) 其他数据问题 融资融券、期货、因子等处理规则 **1. 为什么周六还查询周五的融资融券数据还查不到？** A:我们提供的融资融券数据来自于上交所和深交所官网，其数据来自于每个交易日后各家券商向交易所汇报的数据。上交所的融资融券数据当日收盘后会更新，深交所的融资融券的数据会在下一个交易日的10点更新，这样一来深交所周五的融资融券数据在周一上午10点才能获取到。 **2. 为什么某期货合约日行情数据的总成交量会小于中金所披露的持仓会员前20名的成交量?** A: 2020年后期货成交量是单边计算的,因为多空成交相同,而持仓机构的"
+    }
+  },
+  "platform_data_execution_verified": false,
+  "decision": "documented_capability_only_until_a_logged_in_platform_probe_verifies_returned_dates_fields_and_coverage"
+}

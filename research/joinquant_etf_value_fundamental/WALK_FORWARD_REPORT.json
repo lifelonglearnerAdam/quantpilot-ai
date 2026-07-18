@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-07-18T15:37:25.578057+08:00",
+  "historical_period": "2015-01-01/2026-07-17",
+  "historical_period_is_retrospective_only": true,
+  "performance_results_generated": false,
+  "data_gate": {
+    "historical_value_backtest_authorized": false,
+    "weight_coverage": 0.0,
+    "required_weight_coverage": 0.8,
+    "point_in_time_financial_observations": 0,
+    "blocking_findings": [
+      "2015—2026逐期历史指数成分和有效权重未注册",
+      "按首次公告日对齐且可区分修订版本的成分股财务数据未注册",
+      "中证当前权重规范化文件的实际SHA-256与旁车清单声明不一致",
+      "创业板指数仅登记2026-06-30单期完整权重，尚无2015—2026历史月度序列",
+      "中证调样公告详情接口连续5次返回403，附件采集已失败关闭且清单未完成",
+      "基金历史净值、IOPV与折溢价序列尚未形成时间点正确快照",
+      "聚宽历史成分、月度权重和财务版本字段仅由公开文档确认，尚未在登录会话中执行数据探针",
+      "聚宽官方文档确认get_fundamentals通常采用修订后最新值，必须改用报告期表按pub_date筛选版本"
+    ]
+  },
+  "structures": {
+    "F1": {
+      "status": "not_executed_data_gate_failed",
+      "performance_metrics": null,
+      "orders": null,
+      "reason": "历史成分权重或按公告日对齐的财务覆盖低于锁定的80%门槛"
+    },
+    "F2": {
+      "status": "not_executed_data_gate_failed",
+      "performance_metrics": null,
+      "orders": null,
+      "reason": "历史成分权重或按公告日对齐的财务覆盖低于锁定的80%门槛"
+    },
+    "F3": {
+      "status": "not_executed_data_gate_failed",
+      "performance_metrics": null,
+      "orders": null,
+      "reason": "历史成分权重或按公告日对齐的财务覆盖低于锁定的80%门槛"
+    }
+  },
+  "benchmarks": {
+    "现金": {
+      "status": "not_executed",
+      "performance_metrics": null
+    },
+    "510300买入持有": {
+      "status": "not_executed",
+      "performance_metrics": null
+    },
+    "ETF池等权低频再平衡": {
+      "status": "not_executed",
+      "performance_metrics": null
+    },
+    "旧失败动量V1": {
+      "status": "not_executed",
+      "performance_metrics": null
+    }
+  },
+  "rolling_windows": [],
+  "perturbations": {
+    "财报再延迟一个交易日": {
+      "status": "not_executed",
+      "result": null
+    },
+    "成交再延迟一天": {
+      "status": "not_executed",
+      "result": null
+    },
+    "成本2倍": {
+      "status": "not_executed",
+      "result": null
+    },
+    "成本3倍": {
+      "status": "not_executed",
+      "result": null
+    },
+    "趋势180日": {
+      "status": "not_executed",
+      "result": null
+    },
+    "趋势220日": {
+      "status": "not_executed",
+      "result": null
+    },
+    "动量189日": {
+      "status": "not_executed",
+      "result": null
+    },
+    "动量315日": {
+      "status": "not_executed",
+      "result": null
+    },
+    "删除最佳年份": {
+      "status": "not_executed",
+      "result": null
+    },
+    "删除贡献最佳ETF": {
+      "status": "not_executed",
+      "result": null
+    },
+    "替换同类ETF": {
+      "status": "not_executed",
+      "result": null
+    },
+    "第二来源抽样复算": {
+      "status": "not_executed",
+      "result": null
+    }
+  },
+  "capital_10k_stress": {
+    "status": "not_executed",
+    "continuous_account_metrics": null,
+    "reset_each_window_metrics": null,
+    "idle_cash_metrics": null
+  },
+  "forward_gate_passed": false,
+  "forward_observation_authorized": false,
+  "real_money_allowed": false,
+  "decision": "数据证据不足，禁止生成价值收益回测，F1/F2/F3均不得进入未来模拟观察"
+}

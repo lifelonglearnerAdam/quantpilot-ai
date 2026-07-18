@@ -1,0 +1,30 @@
+{
+  "output": "data/normalized/current_official_index_weights.json",
+  "sha256": "5d5c96c4f4f93acf574bc0580dc0df517e105b2008ba984555d47c8006a14b0c",
+  "indices": {
+    "000300": {
+      "constituent_snapshot_date": "20260717",
+      "weight_effective_date": "20260630",
+      "constituent_count": 300,
+      "weight_count": 300,
+      "weight_sum": 1.00008,
+      "constituent_weight_set_match": true
+    },
+    "000905": {
+      "constituent_snapshot_date": "20260717",
+      "weight_effective_date": "20260630",
+      "constituent_count": 500,
+      "weight_count": 500,
+      "weight_sum": 0.99991,
+      "constituent_weight_set_match": true
+    },
+    "000015": {
+      "constituent_snapshot_date": "20260717",
+      "weight_effective_date": "20260630",
+      "constituent_count": 50,
+      "weight_count": 50,
+      "weight_sum": 1.00001,
+      "constituent_weight_set_match": true
+    }
+  }
+}

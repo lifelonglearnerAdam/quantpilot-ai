@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.1",
+  "provider": "中证指数有限公司官网公告",
+  "retrieved_at": "2026-07-18T14:56:42.885155+08:00",
+  "start_date": "2015-01-01",
+  "run_complete": false,
+  "halt_reason": "provider detail API failed 5 consecutive times; stopped to avoid treating rate limiting as missing evidence",
+  "search_counts": {
+    "csi300": 128,
+    "csi500": 36,
+    "dividend": 29,
+    "chinext": 0
+  },
+  "unique_announcements": 5,
+  "announcement_detail_failure_count": 5,
+  "attachment_count": 0,
+  "downloaded_attachment_count": 0,
+  "failed_attachment_count": 0,
+  "announcements": [
+    {
+      "id": 6271,
+      "title": "关于调整沪深300等指数样本股的公告",
+      "publish_date": "2015-01-22",
+      "theme": "指数调样",
+      "matched_searches": [
+        "csi300"
+      ],
+      "content_text": "",
+      "content_source": null,
+      "detail_api": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=6271",
+      "detail_download_error": "403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=6271",
+      "attachments": []
+    },
+    {
+      "id": 6802,
+      "title": "关于调整沪深300和中证香港300等指数样本股的公告",
+      "publish_date": "2015-05-14",
+      "theme": "指数调样",
+      "matched_searches": [
+        "csi300"
+      ],
+      "content_text": "",
+      "content_source": null,
+      "detail_api": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=6802",
+      "detail_download_error": "403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=6802",
+      "attachments": []
+    },
+    {
+      "id": 4084,
+      "title": "关于调整沪深300和中证香港100等指数样本股的公告",
+      "publish_date": "2015-06-01",
+      "theme": "指数调样",
+      "matched_searches": [
+        "csi300"
+      ],
+      "content_text": "",
+      "content_source": null,
+      "detail_api": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=4084",
+      "detail_download_error": "403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=4084",
+      "attachments": []
+    },
+    {
+      "id": 4261,
+      "title": "沪深300精明指数每月股份类别转换结果",
+      "publish_date": "2015-11-12",
+      "theme": "指数调样",
+      "matched_searches": [
+        "csi300"
+      ],
+      "content_text": "",
+      "content_source": null,
+      "detail_api": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=4261",
+      "detail_download_error": "403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=4261",
+      "attachments": []
+    },
+    {
+      "id": 4272,
+      "title": "关于调整沪深300和中证香港100等指数样本股的公告",
+      "publish_date": "2015-11-30",
+      "theme": "指数调样",
+      "matched_searches": [
+        "csi300",
+        "dividend"
+      ],
+      "content_text": "",
+      "content_source": null,
+      "detail_api": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=4272",
+      "detail_download_error": "403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=4272",
+      "attachments": []
+    }
+  ],
+  "historical_weight_coverage": false,
+  "limitation": "announcements may reconstruct membership changes, but do not provide a complete daily historical weight series"
+}

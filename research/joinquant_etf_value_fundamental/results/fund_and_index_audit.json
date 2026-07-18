@@ -1,0 +1,427 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-07-18T15:32:47.080574+08:00",
+  "as_of": "2026-07-17",
+  "funds": [
+    {
+      "fund_code": "510300",
+      "asset_class": "equity",
+      "exchange": "XSHG",
+      "fund_name": "沪深300ETF华泰柏瑞",
+      "manager": "华泰柏瑞基金管理有限公司",
+      "trustee": "中国工商银行股份有限公司",
+      "listing_date": "20120528",
+      "tracking_index_code": "000300",
+      "tracking_index_name": "沪深300指数",
+      "official_identity_url": "https://query.sse.com.cn/commonSoaQuery.do?isPagination=false&sqlId=FUND_LIST&fundType=&fundCode=510300",
+      "official_scale": {
+        "date": "2026-07-17",
+        "shares": 21716587700.0,
+        "source_url": "https://query.sse.com.cn/commonQuery.do?isPagination=false&sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_SEARCH_L&SEC_CODE=510300&STAT_DATE=2026-07-17"
+      },
+      "official_quote": {
+        "date": "20260717",
+        "last": 4.589,
+        "amount_cny": 14648790580.0,
+        "volume_units": 3164775715.0,
+        "source_url": "https://yunhq.sse.com.cn:32042/v1/sh1/snap/510300?select=name%2Clast%2Cchg_rate%2Cchange%2Camount%2Cvolume%2Copen%2Cprev_close%2Cask%2Cbid%2Chigh%2Clow%2Ctradephase%2Cfp_volume%2Cfp_amount%2Cfp_phase%2Ccpxxsubtype"
+      },
+      "estimated_market_value_cny": 99657420955.3,
+      "management_fee_percent": 0.15,
+      "custody_fee_percent": 0.05,
+      "tracking_error_percent": null,
+      "tracking_error_evidence": {
+        "page": 5,
+        "excerpt": "上市日期 2012年5月28日 | 2.2 基金产品说明 | 投资目标 紧密跟踪标的指数表现，追求跟踪偏离度和跟踪误差的最小化。 | 投资策略 本基金主要采取完全复制法，即完全按照标的指数的成份股组成 | 及其权重构建基金股票投资组合，并根据标的指数成份股及其权 | 重的变动进行相应调整。但在因特殊情况（如流动性不足）导致 | 无法获得足够数量的股票时，基金管理人将运用其他合理的投资"
+      },
+      "dividend_policy_evidence": null,
+      "latest_dividend_announcement": {
+        "title": "华泰柏瑞沪深300交易型开放式指数证券投资基金分红公告",
+        "date": "2026-01-12",
+        "source_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-01-12/510300_20260112_VTCZ.pdf"
+      },
+      "liquidity": {
+        "source_file": "research/joinquant_etf_rotation/data/510300_20260717.csv",
+        "source_sha256": "9ec4dc51bde9e4ba2220d303a91f9858070cb3a9a0494a0ca9516154d3f0fc93",
+        "source_level": "registered third-party market snapshot",
+        "last_close_pre_adjusted": 4.589,
+        "average_amount_20d_cny": 7607095907.9,
+        "average_amount_60d_cny": 5828776717.5,
+        "zero_amount_days_60d": 0
+      },
+      "announcement_query_url": "https://query.sse.com.cn/commonQuery.do?isPagination=true&pageHelp.pageSize=200&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&type=inParams&sqlId=COMMON_PL_JJXX_JJGG_L&TITLE=&SECURITY_CODE=510300&ORG_BULLETIN_TYPE=&OTHER_TYPE=&START_DATE=2024-01-01&END_DATE=2026-07-17",
+      "documents": [
+        {
+          "kind": "annual_report",
+          "source_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-03-31/510300_20260331_W6CZ.pdf",
+          "local_path": "data/raw/fund_carrier/510300_annual_report.pdf",
+          "bytes": 2653317,
+          "sha256": "9790cc85c6ee6611d52e653f4154632eff35d588185d1269cadc77082f5fb4c4",
+          "title": "华泰柏瑞沪深300交易型开放式指数证券投资基金2025年年度报告",
+          "announcement_date": "2026-03-31"
+        },
+        {
+          "kind": "product_summary",
+          "source_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-11-24/510300_20251124_9WR7.pdf",
+          "local_path": "data/raw/fund_carrier/510300_product_summary.pdf",
+          "bytes": 261145,
+          "sha256": "c00ceaf200a405a0e15459deff9d2ef5e1f12e8e0c88ba492169ca5f08f7b676",
+          "title": "华泰柏瑞沪深300交易型开放式指数证券投资基金基金产品资料概要更新",
+          "announcement_date": "2025-11-24"
+        }
+      ],
+      "historical_premium_discount_eligible": false,
+      "premium_discount_percent": null
+    },
+    {
+      "fund_code": "510500",
+      "asset_class": "equity",
+      "exchange": "XSHG",
+      "fund_name": "中证500ETF南方",
+      "manager": "南方基金管理股份有限公司",
+      "trustee": "中国农业银行股份有限公司",
+      "listing_date": "20130315",
+      "tracking_index_code": "000905",
+      "tracking_index_name": "中证小盘500指数",
+      "official_identity_url": "https://query.sse.com.cn/commonSoaQuery.do?isPagination=false&sqlId=FUND_LIST&fundType=&fundCode=510500",
+      "official_scale": {
+        "date": "2026-07-17",
+        "shares": 5923768600.0,
+        "source_url": "https://query.sse.com.cn/commonQuery.do?isPagination=false&sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_SEARCH_L&SEC_CODE=510500&STAT_DATE=2026-07-17"
+      },
+      "official_quote": {
+        "date": "20260717",
+        "last": 7.505,
+        "amount_cny": 5754369790.0,
+        "volume_units": 749802929.0,
+        "source_url": "https://yunhq.sse.com.cn:32042/v1/sh1/snap/510500?select=name%2Clast%2Cchg_rate%2Cchange%2Camount%2Cvolume%2Copen%2Cprev_close%2Cask%2Cbid%2Chigh%2Clow%2Ctradephase%2Cfp_volume%2Cfp_amount%2Cfp_phase%2Ccpxxsubtype"
+      },
+      "estimated_market_value_cny": 44457883343.0,
+      "management_fee_percent": 0.15,
+      "custody_fee_percent": 0.05,
+      "tracking_error_percent": null,
+      "tracking_error_evidence": {
+        "page": 5,
+        "excerpt": "上市日期 2013年3月15日 | 2.2 基金产品说明 | 投资目标 紧密跟踪标的指数，追求跟踪偏离度和跟踪误差最小化。 | 本基金为被动式指数基金，采用完全复制法，按照成份股在标的指数中 | 投资策略 的基准权重构建指数化投资组合，并根据标的指数成份股及其权重的变 | 化进行相应调整。 | 业绩比较基准 本基金的业绩比较基准为标的指数。本基金标的指数为中证500指数。"
+      },
+      "dividend_policy_evidence": null,
+      "latest_dividend_announcement": {
+        "title": "中证500交易型开放式指数证券投资基金分红公告",
+        "date": "2026-07-08",
+        "source_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-07-08/510500_20260708_0561.pdf"
+      },
+      "liquidity": {
+        "source_file": "research/joinquant_etf_rotation/data/510500_20260717.csv",
+        "source_sha256": "cf1d64c4c537791341f131ed3c57be891a57b1b3162c79c5edcedfcc8f0b16b8",
+        "source_level": "registered third-party market snapshot",
+        "last_close_pre_adjusted": 7.505000114440918,
+        "average_amount_20d_cny": 3658609532.2760644,
+        "average_amount_60d_cny": 4354869746.828628,
+        "zero_amount_days_60d": 0
+      },
+      "announcement_query_url": "https://query.sse.com.cn/commonQuery.do?isPagination=true&pageHelp.pageSize=200&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&type=inParams&sqlId=COMMON_PL_JJXX_JJGG_L&TITLE=&SECURITY_CODE=510500&ORG_BULLETIN_TYPE=&OTHER_TYPE=&START_DATE=2024-01-01&END_DATE=2026-07-17",
+      "documents": [
+        {
+          "kind": "annual_report",
+          "source_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-03-31/510500_20260331_Q394.pdf",
+          "local_path": "data/raw/fund_carrier/510500_annual_report.pdf",
+          "bytes": 2649700,
+          "sha256": "d5767c4c67983a062336a2b8c436e8e175193bd0b50666e5945c8474be2699bf",
+          "title": "中证500交易型开放式指数证券投资基金2025年年度报告",
+          "announcement_date": "2026-03-31"
+        },
+        {
+          "kind": "product_summary",
+          "source_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-03-23/510500_20260323_C7WB.pdf",
+          "local_path": "data/raw/fund_carrier/510500_product_summary.pdf",
+          "bytes": 238580,
+          "sha256": "7f7477a25285c695b41406967f1e546514aa42112594f5c7d6eb141c6d76a607",
+          "title": "中证500交易型开放式指数证券投资基金基金产品资料概要（2026年3月更新）",
+          "announcement_date": "2026-03-23"
+        }
+      ],
+      "historical_premium_discount_eligible": false,
+      "premium_discount_percent": null
+    },
+    {
+      "fund_code": "510880",
+      "asset_class": "equity",
+      "exchange": "XSHG",
+      "fund_name": "红利ETF华泰柏瑞",
+      "manager": "华泰柏瑞基金管理有限公司",
+      "trustee": "招商银行股份有限公司",
+      "listing_date": "20070118",
+      "tracking_index_code": "000015",
+      "tracking_index_name": "上证红利指数",
+      "official_identity_url": "https://query.sse.com.cn/commonSoaQuery.do?isPagination=false&sqlId=FUND_LIST&fundType=&fundCode=510880",
+      "official_scale": {
+        "date": "2026-07-17",
+        "shares": 7890175699.999999,
+        "source_url": "https://query.sse.com.cn/commonQuery.do?isPagination=false&sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_SEARCH_L&SEC_CODE=510880&STAT_DATE=2026-07-17"
+      },
+      "official_quote": {
+        "date": "20260717",
+        "last": 3.135,
+        "amount_cny": 817540556.0,
+        "volume_units": 259033210.0,
+        "source_url": "https://yunhq.sse.com.cn:32042/v1/sh1/snap/510880?select=name%2Clast%2Cchg_rate%2Cchange%2Camount%2Cvolume%2Copen%2Cprev_close%2Cask%2Cbid%2Chigh%2Clow%2Ctradephase%2Cfp_volume%2Cfp_amount%2Cfp_phase%2Ccpxxsubtype"
+      },
+      "estimated_market_value_cny": 24735700819.499996,
+      "management_fee_percent": 0.5,
+      "custody_fee_percent": 0.1,
+      "tracking_error_percent": null,
+      "tracking_error_evidence": {
+        "page": 5,
+        "excerpt": "上市日期 2007年1月18日 | 2.2 基金产品说明 | 投资目标 紧密跟踪标的指数，追求跟踪偏离度和跟踪误差的最小化。 | 投资策略 本基金主要采取完全复制法，即完全按照标的指数的成份股组成 | 及其权重构建基金股票投资组合，并根据标的指数成份股及其权 | 重的变动进行相应调整。但在因特殊情况（如流动性不足）导致 | 无法获得足够数量的股票时，基金管理人将运用其他合理的投资"
+      },
+      "dividend_policy_evidence": null,
+      "latest_dividend_announcement": {
+        "title": "上证红利交易型开放式指数证券投资基金分红公告",
+        "date": "2026-01-16",
+        "source_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-01-16/510880_20260116_DSHH.pdf"
+      },
+      "liquidity": {
+        "source_file": "research/joinquant_etf_rotation/data/510880_20260717.csv",
+        "source_sha256": "31f43a4ba0294baaaa3f0b38d4ac217a102491b86dc49a46951e3331702baba9",
+        "source_level": "registered third-party market snapshot",
+        "last_close_pre_adjusted": 3.134999990463257,
+        "average_amount_20d_cny": 922407958.404799,
+        "average_amount_60d_cny": 700435594.3098981,
+        "zero_amount_days_60d": 0
+      },
+      "announcement_query_url": "https://query.sse.com.cn/commonQuery.do?isPagination=true&pageHelp.pageSize=200&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&type=inParams&sqlId=COMMON_PL_JJXX_JJGG_L&TITLE=&SECURITY_CODE=510880&ORG_BULLETIN_TYPE=&OTHER_TYPE=&START_DATE=2024-01-01&END_DATE=2026-07-17",
+      "documents": [
+        {
+          "kind": "annual_report",
+          "source_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-03-31/510880_20260331_JVU4.pdf",
+          "local_path": "data/raw/fund_carrier/510880_annual_report.pdf",
+          "bytes": 1706889,
+          "sha256": "6085ef81f4f355d7af3c59df9719152bb4af3eadcaa1e812eb33298d6ba69cb9",
+          "title": "上证红利交易型开放式指数证券投资基金2025年年度报告",
+          "announcement_date": "2026-03-31"
+        },
+        {
+          "kind": "product_summary",
+          "source_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-06-19/510880_20260619_Q8N2.pdf",
+          "local_path": "data/raw/fund_carrier/510880_product_summary.pdf",
+          "bytes": 258951,
+          "sha256": "88b104d387b2a2bc28988a3edb0da600d2333bbfbc59c29cc0fa28130376d669",
+          "title": "上证红利交易型开放式指数证券投资基金基金产品资料概要更新",
+          "announcement_date": "2026-06-19"
+        }
+      ],
+      "historical_premium_discount_eligible": false,
+      "premium_discount_percent": null
+    },
+    {
+      "fund_code": "518880",
+      "asset_class": "gold",
+      "exchange": "XSHG",
+      "fund_name": "黄金ETF华安",
+      "manager": "华安基金管理有限公司",
+      "trustee": "中国建设银行股份有限公司",
+      "listing_date": "20130729",
+      "tracking_index_code": null,
+      "tracking_index_name": "",
+      "official_identity_url": "https://query.sse.com.cn/commonSoaQuery.do?isPagination=false&sqlId=FUND_LIST&fundType=&fundCode=518880",
+      "official_scale": {
+        "date": "2026-07-17",
+        "shares": 10444540800.0,
+        "source_url": "https://query.sse.com.cn/commonQuery.do?isPagination=false&sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_SEARCH_L&SEC_CODE=518880&STAT_DATE=2026-07-17"
+      },
+      "official_quote": {
+        "date": "20260717",
+        "last": 8.311,
+        "amount_cny": 2358048522.0,
+        "volume_units": 284476860.0,
+        "source_url": "https://yunhq.sse.com.cn:32042/v1/sh1/snap/518880?select=name%2Clast%2Cchg_rate%2Cchange%2Camount%2Cvolume%2Copen%2Cprev_close%2Cask%2Cbid%2Chigh%2Clow%2Ctradephase%2Cfp_volume%2Cfp_amount%2Cfp_phase%2Ccpxxsubtype"
+      },
+      "estimated_market_value_cny": 86804578588.8,
+      "management_fee_percent": 0.5,
+      "custody_fee_percent": 0.1,
+      "tracking_error_percent": null,
+      "tracking_error_evidence": {
+        "page": 13,
+        "excerpt": "具。 | 投资管理上，基金采取完全复制的管理方法跟踪指数，并利用量化工具进行精细化管理，从 | 而控制基金的跟踪误差和跟踪偏离度。 | 4.4.2 报告期内基金的业绩表现 | 截至2025年12月31日，本基金份额净值为9.3153元，本报告期份额净值增长率为57.55%， | 同期业绩比较基准增长率为58.57%。 | 4.5 管理人对宏观经济、证券市场及行业走势的简要展望"
+      },
+      "dividend_policy_evidence": null,
+      "latest_dividend_announcement": null,
+      "liquidity": {
+        "source_file": "research/joinquant_etf_rotation/data/518880_20260717.csv",
+        "source_sha256": "97d88fbdb3ef8ec945716ee8d4d3346f50aef6e9ea9ce8022abe8dae8869cf03",
+        "source_level": "registered third-party market snapshot",
+        "last_close_pre_adjusted": 8.310999870300293,
+        "average_amount_20d_cny": 2837859743.355091,
+        "average_amount_60d_cny": 3296207061.5877566,
+        "zero_amount_days_60d": 0
+      },
+      "announcement_query_url": "https://query.sse.com.cn/commonQuery.do?isPagination=true&pageHelp.pageSize=200&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&type=inParams&sqlId=COMMON_PL_JJXX_JJGG_L&TITLE=&SECURITY_CODE=518880&ORG_BULLETIN_TYPE=&OTHER_TYPE=&START_DATE=2024-01-01&END_DATE=2026-07-17",
+      "documents": [
+        {
+          "kind": "annual_report",
+          "source_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-03-31/518880_20260331_1LCG.pdf",
+          "local_path": "data/raw/fund_carrier/518880_annual_report.pdf",
+          "bytes": 1854792,
+          "sha256": "8dce2876d7717284ed544c1ade09030d3903b4e5afe785c2655eb0a04e19e8a9",
+          "title": "华安易富黄金交易型开放式证券投资基金2025年年度报告",
+          "announcement_date": "2026-03-31"
+        },
+        {
+          "kind": "product_summary",
+          "source_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-03-17/518880_20260317_QR4M.pdf",
+          "local_path": "data/raw/fund_carrier/518880_product_summary.pdf",
+          "bytes": 250082,
+          "sha256": "9780e7080a42fa7935ddae16cd69db3c8721df5f80c8537170e4eae5f1874938",
+          "title": "华安易富黄金交易型开放式证券投资基金基金产品资料概要更新",
+          "announcement_date": "2026-03-17"
+        }
+      ],
+      "historical_premium_discount_eligible": false,
+      "premium_discount_percent": null
+    },
+    {
+      "fund_code": "159915",
+      "asset_class": "equity",
+      "exchange": "XSHE",
+      "fund_name": "易方达创业板ETF",
+      "manager": "易方达基金管理有限公司",
+      "trustee": null,
+      "listing_date": "20111209",
+      "tracking_index_code": "399006",
+      "tracking_index_name": "创业板指数",
+      "official_identity_url": "https://www.efunds.com.cn/fund/159915.shtml",
+      "official_page_sha256": "5b64c52a8dce9094f68ae4936d8588a7132663e6dfa5700cf59715b6ed2e2fb5",
+      "official_scale": {
+        "date": "2026-07-17",
+        "assets_cny": 44943486647.66,
+        "source_url": "https://www.efunds.com.cn/fund/159915.shtml"
+      },
+      "official_quote": null,
+      "estimated_market_value_cny": 44943486647.66,
+      "management_fee_percent": 0.15,
+      "custody_fee_percent": 0.05,
+      "tracking_error_percent": null,
+      "tracking_error_evidence": {
+        "page": 5,
+        "excerpt": "上市日期 2011年12月9日 | 2.2 基金产品说明 | 投资目标 紧密跟踪标的指数，追求跟踪偏离度及跟踪误差的最小化。 | 本基金主要采取完全复制法，即完全按照标的指数的成份股组成及其权重 | 构建基金股票投资组合，并根据标的指数成份股及其权重的变动进行相应 | 调整。但在因特殊情形导致基金无法完全投资于标的指数成份股时，基金 | 管理人可采取包括成份股替代策略在内的其他指数投资技术适当调整基"
+      },
+      "dividend_policy_evidence": {
+        "page": 4,
+        "excerpt": "失败的风险、申购赎回清单中设置较低的申购/赎回份额上限的风险、申购赎回清单差错风 | 险、申购赎回清单标识设置不合理的风险、基金份额赎回对价的变现风险、套利风险、基金 | 收益分配后基金份额净值低于面值的风险、第三方机构服务的风险、退市风险等；（3）投 | 资创业板股票的风险；（4）投资特定品种（包括股指期货、股票期权等金融衍生品、科创 | 板股票、北交所股票、资产支持证券、存托凭证等）的特有风险；（5）参与转融通证券出 | 借业务的风险；（6）场外份额的风险；（7）集合申购的风险，包括投资者集合申购失败的 | 风险、集合申购组合调整的风险、投资者可能需要补缴款项的风险、基金份额锁定期风险、"
+      },
+      "latest_dividend_announcement": null,
+      "liquidity": {
+        "source_file": "research/joinquant_etf_rotation/data/159915_20260717.csv",
+        "source_sha256": "27561e21b810e0e781372dd66a566ad94f9a9a560f6504fa687677ee6c8c6880",
+        "source_level": "registered third-party market snapshot",
+        "last_close_pre_adjusted": 3.4630000591278076,
+        "average_amount_20d_cny": 6360254953.204489,
+        "average_amount_60d_cny": 5760888188.46217,
+        "zero_amount_days_60d": 0
+      },
+      "documents": [
+        {
+          "kind": "annual_report",
+          "source_url": "https://cdn.efunds.com.cn/owch/data/bulletin/20260331/%E6%98%93%E6%96%B9%E8%BE%BE%E5%88%9B%E4%B8%9A%E6%9D%BF%E4%BA%A4%E6%98%93%E5%9E%8B%E5%BC%80%E6%94%BE%E5%BC%8F%E6%8C%87%E6%95%B0%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%912025%E5%B9%B4%E5%B9%B4%E5%BA%A6%E6%8A%A5%E5%91%8A.pdf",
+          "local_path": "data/raw/fund_carrier/159915_annual_report.pdf",
+          "bytes": 1944526,
+          "sha256": "efe71287474e2b96efddeeceddd586e08f19bd2428ce014c9fdcd44719d172c6",
+          "title": "易方达创业板交易型开放式指数证券投资基金2025年年度报告"
+        },
+        {
+          "kind": "product_summary",
+          "source_url": "https://cdn.efunds.com.cn/owch/data/bulletin/20260519/%E6%98%93%E6%96%B9%E8%BE%BE%E5%88%9B%E4%B8%9A%E6%9D%BF%E4%BA%A4%E6%98%93%E5%9E%8B%E5%BC%80%E6%94%BE%E5%BC%8F%E6%8C%87%E6%95%B0%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%E5%9F%BA%E9%87%91%E4%BA%A7%E5%93%81%E8%B5%84%E6%96%99%E6%A6%82%E8%A6%81%E6%9B%B4%E6%96%B0.pdf",
+          "local_path": "data/raw/fund_carrier/159915_product_summary.pdf",
+          "bytes": 839286,
+          "sha256": "399b8598531a4c0def5c311aae7fa0db981a4bac4412aa2d0f2ae98f613c21da",
+          "title": "易方达创业板交易型开放式指数证券投资基金基金产品资料概要更新"
+        }
+      ],
+      "historical_premium_discount_eligible": false,
+      "premium_discount_percent": null
+    }
+  ],
+  "index_audit": {
+    "declared_snapshot_sha256": "5d5c96c4f4f93acf574bc0580dc0df517e105b2008ba984555d47c8006a14b0c",
+    "actual_snapshot_sha256": "475923909f75bc2e2a4db2f2fcd98ee40b6046e78f4641b81c17ad1e61db36bc",
+    "snapshot_hash_matches_manifest": false,
+    "indices": {
+      "000300": {
+        "name": "沪深300",
+        "constituent_count": 300,
+        "weight_sum": 1.00008,
+        "top_ten_weight": 0.24164,
+        "snapshot_date": "20260717",
+        "weight_date": "20260630",
+        "historical_signal_eligible": false,
+        "reason": "current snapshot only"
+      },
+      "000905": {
+        "name": "中证500",
+        "constituent_count": 500,
+        "weight_sum": 0.99991,
+        "top_ten_weight": 0.11845,
+        "snapshot_date": "20260717",
+        "weight_date": "20260630",
+        "historical_signal_eligible": false,
+        "reason": "current snapshot only"
+      },
+      "000015": {
+        "name": "红利指数",
+        "constituent_count": 50,
+        "weight_sum": 1.00001,
+        "top_ten_weight": 0.31149,
+        "snapshot_date": "20260717",
+        "weight_date": "20260630",
+        "historical_signal_eligible": false,
+        "reason": "current snapshot only"
+      },
+      "399006": {
+        "name": "创业板指数",
+        "constituent_count": 100,
+        "weight_sum": 0.9999,
+        "numeric_weight_count": 100,
+        "top_ten_weight": 0.5696,
+        "snapshot_date": "2026-06-30",
+        "weight_date": "2026-06-30",
+        "month_end_source_url": "https://www.cnindex.com.cn/sample-detail/download-history?indexcode=399006",
+        "month_end_raw_sha256": "e60266f1d5503d19a156e079100d8971aac6d2a79c53062c7c680c24224124dd",
+        "current_list_endpoint_probe": {
+          "requested_date": "2026-06",
+          "returned_date": "2026-07-17",
+          "constituent_count": 100,
+          "numeric_weight_count": 10,
+          "numeric_weight_sum": 0.5762,
+          "source_url": "https://www.cnindex.com.cn/sample-detail/detail?indexcode=399006&dateStr=2026-06&pageNum=1&rows=100"
+        },
+        "selection_rule": "剔除成交额排名后10%和国证ESG评级在B以下的股票，选取总市值排名前100名。",
+        "weight_method": "调整后自由流通市值",
+        "single_constituent_cap": 0.2,
+        "rebalance_frequency_per_year": 2,
+        "identity_source_url": "https://www.cnindex.com.cn/index/selectIndexByCode?codeValue=399006",
+        "intro_source_url": "https://www.cnindex.com.cn/index-intro?indexcode=399006",
+        "sample_source_url": "https://www.cnindex.com.cn/sample-detail/detail?indexcode=399006&dateStr=2026-06&pageNum=1&rows=100",
+        "rule_document": {
+          "kind": "index_rule",
+          "source_url": "https://www.cnindex.com.cn/docs/gz_399006.pdf",
+          "local_path": "data/raw/fund_carrier/399006_index_rule.pdf",
+          "bytes": 1485561,
+          "sha256": "02f76513f29ee502570053034051aa5644cc0ae0560b702deabea4a16f0666b8"
+        },
+        "historical_signal_eligible": false,
+        "reason": "one complete 2026-06-30 month-end snapshot is registered, but no 2015-2026 historical series exists"
+      }
+    }
+  },
+  "blocking_findings": [
+    "2015—2026逐期历史指数成分和有效权重仍未注册",
+    "中证当前权重规范化文件的实际SHA-256与旁车清单声明不一致",
+    "创业板指数仅有2026-06-30一个完整月末权重快照；当前列表接口仍仅10/100条给出数值权重且忽略历史月份",
+    "基金历史净值、IOPV与折溢价序列未形成时间点正确快照",
+    "基金年报中的跟踪误差证据可引用，但尚未形成逐期结构化历史序列",
+    "聚宽文档已确认历史成分/月度权重能力及财务修订偏差，但数据字段、基金佣金和复权仍待登录会话执行核实"
+  ],
+  "fund_and_index_audit_passed": false,
+  "historical_signal_eligible": false,
+  "decision": "fail_closed"
+}

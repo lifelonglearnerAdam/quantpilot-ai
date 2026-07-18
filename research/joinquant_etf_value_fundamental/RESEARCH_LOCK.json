@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "locked_at": "2026-07-17T20:41:33.5888825+08:00",
+  "status": "locked_before_value_strategy_results",
+  "allowed_non_result_corrections_remaining": 1,
+  "historical_value_results_viewed_at_lock": false,
+  "files": [
+    {
+      "path": "research/joinquant_etf_value_fundamental/LEGACY_RESEARCH_INTEGRITY.json",
+      "sha256": "6774e726200f5b9cd1a0d7506c614fcf2b307c854757d1d1be5ae98c76476c50",
+      "enforcement": "immutable"
+    },
+    {
+      "path": "research/joinquant_etf_value_fundamental/VALUE_RESEARCH_PROTOCOL.md",
+      "sha256": "d37d3894a8283c84e38a273b46d1103770c573fe6c2de1ccba500b5e0b5063e3",
+      "enforcement": "immutable"
+    },
+    {
+      "path": "research/joinquant_etf_value_fundamental/DATA_SOURCE_REGISTRY.md",
+      "sha256": "90e77665d1c527fa3e35098c32248a68873b574892e8133a6abacd2fefb9858f",
+      "enforcement": "base_snapshot_append_only",
+      "base_byte_length": 3789
+    },
+    {
+      "path": "research/joinquant_etf_value_fundamental/FINANCIAL_STATEMENT_METHOD.md",
+      "sha256": "3ad423f0e71f38cbd7614c759342d5e234733e7608089c5f424dc04ff5738c02",
+      "enforcement": "immutable"
+    },
+    {
+      "path": "research/joinquant_etf_value_fundamental/FORWARD_GATE.json",
+      "sha256": "12e2146f8edcf0af212d35be3dfc22f98e832fd56293f1daa76986f39f522d02",
+      "enforcement": "immutable"
+    }
+  ]
+}

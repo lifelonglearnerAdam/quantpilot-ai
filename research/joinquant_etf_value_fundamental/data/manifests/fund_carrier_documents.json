@@ -1,0 +1,93 @@
+{
+  "generated_at": "2026-07-18T15:32:47.080574+08:00",
+  "documents": [
+    {
+      "kind": "annual_report",
+      "source_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-03-31/510300_20260331_W6CZ.pdf",
+      "local_path": "data/raw/fund_carrier/510300_annual_report.pdf",
+      "bytes": 2653317,
+      "sha256": "9790cc85c6ee6611d52e653f4154632eff35d588185d1269cadc77082f5fb4c4",
+      "title": "华泰柏瑞沪深300交易型开放式指数证券投资基金2025年年度报告",
+      "announcement_date": "2026-03-31"
+    },
+    {
+      "kind": "product_summary",
+      "source_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-11-24/510300_20251124_9WR7.pdf",
+      "local_path": "data/raw/fund_carrier/510300_product_summary.pdf",
+      "bytes": 261145,
+      "sha256": "c00ceaf200a405a0e15459deff9d2ef5e1f12e8e0c88ba492169ca5f08f7b676",
+      "title": "华泰柏瑞沪深300交易型开放式指数证券投资基金基金产品资料概要更新",
+      "announcement_date": "2025-11-24"
+    },
+    {
+      "kind": "annual_report",
+      "source_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-03-31/510500_20260331_Q394.pdf",
+      "local_path": "data/raw/fund_carrier/510500_annual_report.pdf",
+      "bytes": 2649700,
+      "sha256": "d5767c4c67983a062336a2b8c436e8e175193bd0b50666e5945c8474be2699bf",
+      "title": "中证500交易型开放式指数证券投资基金2025年年度报告",
+      "announcement_date": "2026-03-31"
+    },
+    {
+      "kind": "product_summary",
+      "source_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-03-23/510500_20260323_C7WB.pdf",
+      "local_path": "data/raw/fund_carrier/510500_product_summary.pdf",
+      "bytes": 238580,
+      "sha256": "7f7477a25285c695b41406967f1e546514aa42112594f5c7d6eb141c6d76a607",
+      "title": "中证500交易型开放式指数证券投资基金基金产品资料概要（2026年3月更新）",
+      "announcement_date": "2026-03-23"
+    },
+    {
+      "kind": "annual_report",
+      "source_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-03-31/510880_20260331_JVU4.pdf",
+      "local_path": "data/raw/fund_carrier/510880_annual_report.pdf",
+      "bytes": 1706889,
+      "sha256": "6085ef81f4f355d7af3c59df9719152bb4af3eadcaa1e812eb33298d6ba69cb9",
+      "title": "上证红利交易型开放式指数证券投资基金2025年年度报告",
+      "announcement_date": "2026-03-31"
+    },
+    {
+      "kind": "product_summary",
+      "source_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-06-19/510880_20260619_Q8N2.pdf",
+      "local_path": "data/raw/fund_carrier/510880_product_summary.pdf",
+      "bytes": 258951,
+      "sha256": "88b104d387b2a2bc28988a3edb0da600d2333bbfbc59c29cc0fa28130376d669",
+      "title": "上证红利交易型开放式指数证券投资基金基金产品资料概要更新",
+      "announcement_date": "2026-06-19"
+    },
+    {
+      "kind": "annual_report",
+      "source_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-03-31/518880_20260331_1LCG.pdf",
+      "local_path": "data/raw/fund_carrier/518880_annual_report.pdf",
+      "bytes": 1854792,
+      "sha256": "8dce2876d7717284ed544c1ade09030d3903b4e5afe785c2655eb0a04e19e8a9",
+      "title": "华安易富黄金交易型开放式证券投资基金2025年年度报告",
+      "announcement_date": "2026-03-31"
+    },
+    {
+      "kind": "product_summary",
+      "source_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-03-17/518880_20260317_QR4M.pdf",
+      "local_path": "data/raw/fund_carrier/518880_product_summary.pdf",
+      "bytes": 250082,
+      "sha256": "9780e7080a42fa7935ddae16cd69db3c8721df5f80c8537170e4eae5f1874938",
+      "title": "华安易富黄金交易型开放式证券投资基金基金产品资料概要更新",
+      "announcement_date": "2026-03-17"
+    },
+    {
+      "kind": "annual_report",
+      "source_url": "https://cdn.efunds.com.cn/owch/data/bulletin/20260331/%E6%98%93%E6%96%B9%E8%BE%BE%E5%88%9B%E4%B8%9A%E6%9D%BF%E4%BA%A4%E6%98%93%E5%9E%8B%E5%BC%80%E6%94%BE%E5%BC%8F%E6%8C%87%E6%95%B0%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%912025%E5%B9%B4%E5%B9%B4%E5%BA%A6%E6%8A%A5%E5%91%8A.pdf",
+      "local_path": "data/raw/fund_carrier/159915_annual_report.pdf",
+      "bytes": 1944526,
+      "sha256": "efe71287474e2b96efddeeceddd586e08f19bd2428ce014c9fdcd44719d172c6",
+      "title": "易方达创业板交易型开放式指数证券投资基金2025年年度报告"
+    },
+    {
+      "kind": "product_summary",
+      "source_url": "https://cdn.efunds.com.cn/owch/data/bulletin/20260519/%E6%98%93%E6%96%B9%E8%BE%BE%E5%88%9B%E4%B8%9A%E6%9D%BF%E4%BA%A4%E6%98%93%E5%9E%8B%E5%BC%80%E6%94%BE%E5%BC%8F%E6%8C%87%E6%95%B0%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%E5%9F%BA%E9%87%91%E4%BA%A7%E5%93%81%E8%B5%84%E6%96%99%E6%A6%82%E8%A6%81%E6%9B%B4%E6%96%B0.pdf",
+      "local_path": "data/raw/fund_carrier/159915_product_summary.pdf",
+      "bytes": 839286,
+      "sha256": "399b8598531a4c0def5c311aae7fa0db981a4bac4412aa2d0f2ae98f613c21da",
+      "title": "易方达创业板交易型开放式指数证券投资基金基金产品资料概要更新"
+    }
+  ]
+}

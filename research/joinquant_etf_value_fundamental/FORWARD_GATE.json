@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "status": "pre_registered_before_forward_observation",
+  "created_at": "2026-07-17T20:41:33.5888825+08:00",
+  "real_money_allowed": false,
+  "historical_period_is_retrospective_only": true,
+  "required_before_forward_observation": {
+    "fundamental_weight_coverage_min": 0.8,
+    "manual_official_report_samples": 30,
+    "critical_date_unit_or_identity_errors_allowed": 0,
+    "positive_three_year_walk_forward_windows_min_fraction": 0.6,
+    "best_year_share_of_positive_profit_max": 0.5,
+    "best_etf_share_of_positive_profit_max": 0.6,
+    "three_x_cost_cagr_must_remain_positive": true,
+    "announcement_extra_delay_must_not_reverse_conclusion": true,
+    "positive_parameter_neighbors_min": 4,
+    "parameter_neighbors_total": 6,
+    "max_drawdown_percent_max": 25,
+    "longest_underwater_trading_days_max": 500,
+    "annual_turnover_percent_max": 250,
+    "average_idle_cash_percent_max": 25,
+    "must_not_underperform_all_simple_benchmarks": true
+  },
+  "forward_observation": {
+    "starts_only_after_lock_manifest": true,
+    "minimum_trading_days": 120,
+    "minimum_monthly_decision_points": 6,
+    "minimum_executable_allocation_changes": 2,
+    "extend_until_trading_days_if_too_few_changes": 250,
+    "max_drawdown_percent_max": 15,
+    "net_return_must_not_trail_equal_weight": true,
+    "drawdown_must_not_exceed_equal_weight": true,
+    "three_x_cost_shadow_result_must_not_reverse_conclusion": true,
+    "data_or_execution_rule_violations_allowed": 0,
+    "log_policy": "append_only"
+  },
+  "decision": {
+    "if_historical_gate_fails": "do_not_start_forward_observation",
+    "if_forward_gate_fails": "stop_at_research_or_continue_observation_without_upgrading",
+    "simulation_account_creation_authorized": false,
+    "broker_connection_authorized": false
+  }
+}

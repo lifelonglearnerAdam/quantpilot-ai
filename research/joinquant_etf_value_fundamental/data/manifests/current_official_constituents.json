@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "provider": "中证指数有限公司",
+  "dataset": "current constituent files",
+  "items": [
+    {
+      "index_code": "000300",
+      "dataset": "constituents",
+      "source_url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000300cons.xls",
+      "retrieved_at": "2026-07-17T22:31:34.138048+08:00",
+      "content_type": "application/vnd.ms-excel",
+      "bytes": 67072,
+      "sha256": "1a475a32819bf94704795e3dfa8a32dacb5328148a08ebd70cdb05e0b9076b73",
+      "local_path": "data/raw/current_constituents/000300cons.xls",
+      "historical_signal_eligible": false,
+      "reason": "current official file is a date-stamped snapshot, not a registered historical effective-date series"
+    },
+    {
+      "index_code": "000300",
+      "dataset": "weights",
+      "source_url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/000300closeweight.xls",
+      "retrieved_at": "2026-07-17T22:31:35.899807+08:00",
+      "content_type": "application/vnd.ms-excel",
+      "bytes": 72192,
+      "sha256": "b9c2779b26ecbdfd8245601f7cb30fd105486d79ff352bc2215f49663c488f3c",
+      "local_path": "data/raw/current_constituents/000300closeweight.xls",
+      "historical_signal_eligible": false,
+      "reason": "current official file is a date-stamped snapshot, not a registered historical effective-date series"
+    },
+    {
+      "index_code": "000905",
+      "dataset": "constituents",
+      "source_url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000905cons.xls",
+      "retrieved_at": "2026-07-17T22:31:38.455509+08:00",
+      "content_type": "application/vnd.ms-excel",
+      "bytes": 108544,
+      "sha256": "f95f05df507cd20bfe4b658b2433324fc551a6ea871de61fbe30a19fd6073791",
+      "local_path": "data/raw/current_constituents/000905cons.xls",
+      "historical_signal_eligible": false,
+      "reason": "current official file is a date-stamped snapshot, not a registered historical effective-date series"
+    },
+    {
+      "index_code": "000905",
+      "dataset": "weights",
+      "source_url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/000905closeweight.xls",
+      "retrieved_at": "2026-07-17T22:31:40.938075+08:00",
+      "content_type": "application/vnd.ms-excel",
+      "bytes": 117760,
+      "sha256": "33676845af765015999934bd6ae5266197bd30092e7bc65c89d2cf014da1d8fd",
+      "local_path": "data/raw/current_constituents/000905closeweight.xls",
+      "historical_signal_eligible": false,
+      "reason": "current official file is a date-stamped snapshot, not a registered historical effective-date series"
+    },
+    {
+      "index_code": "000015",
+      "dataset": "constituents",
+      "source_url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000015cons.xls",
+      "retrieved_at": "2026-07-17T22:31:42.564492+08:00",
+      "content_type": "application/vnd.ms-excel",
+      "bytes": 14336,
+      "sha256": "a4fefee994aba5cb2728d552e61f3091472d39fc4bf65139b99845731fecc5f3",
+      "local_path": "data/raw/current_constituents/000015cons.xls",
+      "historical_signal_eligible": false,
+      "reason": "current official file is a date-stamped snapshot, not a registered historical effective-date series"
+    },
+    {
+      "index_code": "000015",
+      "dataset": "weights",
+      "source_url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/000015closeweight.xls",
+      "retrieved_at": "2026-07-17T22:31:44.451241+08:00",
+      "content_type": "application/vnd.ms-excel",
+      "bytes": 15360,
+      "sha256": "c3311587eb3f9eae639bab47cda92ae4d9932973923d6c33fe7dedc4ce9d644a",
+      "local_path": "data/raw/current_constituents/000015closeweight.xls",
+      "historical_signal_eligible": false,
+      "reason": "current official file is a date-stamped snapshot, not a registered historical effective-date series"
+    }
+  ]
+}

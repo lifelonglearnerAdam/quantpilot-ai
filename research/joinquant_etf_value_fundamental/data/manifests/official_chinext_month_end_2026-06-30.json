@@ -1,0 +1,9 @@
+{
+  "output": "data/normalized/official_chinext_month_end_2026-06-30.json",
+  "sha256": "6de9a71f26c5bff4b5ea102cc0a217143ffd1315dcd63dac98f2c723567b5791",
+  "raw_sha256": "e60266f1d5503d19a156e079100d8971aac6d2a79c53062c7c680c24224124dd",
+  "effective_date": "2026-06-30",
+  "constituent_count": 100,
+  "weight_sum": 0.9999,
+  "historical_signal_eligible": false
+}
