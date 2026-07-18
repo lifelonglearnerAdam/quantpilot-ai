@@ -48,7 +48,11 @@ def validate_snapshot(snapshot: dict[str, object]) -> list[str]:
     return errors
 
 
-def run(input_dir: Path = INPUT_DIR) -> dict[str, object]:
+def run(
+    input_dir: Path = INPUT_DIR,
+    output_manifest: Path = MANIFEST,
+    private_output: Path = PRIVATE_OUTPUT,
+) -> dict[str, object]:
     files = []
     snapshots = []
     errors = []
@@ -100,12 +104,12 @@ def run(input_dir: Path = INPUT_DIR) -> dict[str, object]:
         "decision": "index weights alone never authorize value backtesting; point-in-time financial coverage must also pass",
     }
     if snapshots:
-        PRIVATE_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-        PRIVATE_OUTPUT.write_text(json.dumps({"snapshots": snapshots}, ensure_ascii=False) + "\n", encoding="utf-8")
-        payload["private_output"] = str(PRIVATE_OUTPUT.relative_to(ROOT)).replace("\\", "/")
-        payload["private_output_sha256"] = hashlib.sha256(PRIVATE_OUTPUT.read_bytes()).hexdigest()
-    MANIFEST.parent.mkdir(parents=True, exist_ok=True)
-    MANIFEST.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        private_output.parent.mkdir(parents=True, exist_ok=True)
+        private_output.write_text(json.dumps({"snapshots": snapshots}, ensure_ascii=False) + "\n", encoding="utf-8")
+        payload["private_output"] = str(private_output.relative_to(ROOT)).replace("\\", "/") if private_output.is_relative_to(ROOT) else str(private_output)
+        payload["private_output_sha256"] = hashlib.sha256(private_output.read_bytes()).hexdigest()
+    output_manifest.parent.mkdir(parents=True, exist_ok=True)
+    output_manifest.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return payload
 
 

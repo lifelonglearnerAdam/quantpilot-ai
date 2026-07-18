@@ -21,6 +21,7 @@ CHINEXT_MONTH_END_PATH = ROOT / "data" / "normalized" / "official_chinext_month_
 JOINQUANT_DOC_AUDIT_PATH = ROOT / "data" / "manifests" / "joinquant_api_capability_audit.json"
 REBALANCE_ANNOUNCEMENT_PATH = ROOT / "data" / "manifests" / "index_rebalance_announcements.json"
 JOINQUANT_INDEX_IMPORT_PATH = ROOT / "data" / "manifests" / "joinquant_historical_index_import.json"
+JOINQUANT_FINANCIAL_IMPORT_PATH = ROOT / "data" / "manifests" / "joinquant_financial_import.json"
 
 IDENTITIES = [
     SecurityIdentity("510300", "XSHG", "沪深300ETF", AssetType.EQUITY_ETF, "000300", date(2012, 5, 28)),
@@ -137,6 +138,7 @@ def run() -> dict[str, object]:
     joinquant_docs = json.loads(JOINQUANT_DOC_AUDIT_PATH.read_text(encoding="utf-8")) if JOINQUANT_DOC_AUDIT_PATH.exists() else {}
     rebalance_announcements = json.loads(REBALANCE_ANNOUNCEMENT_PATH.read_text(encoding="utf-8")) if REBALANCE_ANNOUNCEMENT_PATH.exists() else {}
     joinquant_index_import = json.loads(JOINQUANT_INDEX_IMPORT_PATH.read_text(encoding="utf-8")) if JOINQUANT_INDEX_IMPORT_PATH.exists() else {}
+    joinquant_financial_import = json.loads(JOINQUANT_FINANCIAL_IMPORT_PATH.read_text(encoding="utf-8")) if JOINQUANT_FINANCIAL_IMPORT_PATH.exists() else {}
     manual_samples_completed = int(official_samples.get("manual_fact_checks_completed", 0))
     visual_review_complete = official_samples.get("visual_representative_review_pending") is False
     snapshot_hash_matches = fund_index_audit.get("index_audit", {}).get("snapshot_hash_matches_manifest") is True
@@ -169,6 +171,9 @@ def run() -> dict[str, object]:
             "current_chinext_month_end_weight_sum": chinext_month_end.get("weight_sum"),
             "current_chinext_month_end_top_ten_weight": chinext_month_end.get("top_ten_weight"),
             "point_in_time_financial_observations": 0,
+            "joinquant_financial_export_file_count": int(joinquant_financial_import.get("file_count", 0)),
+            "joinquant_versioned_statement_rows": sum(int(value) for value in (joinquant_financial_import.get("row_counts", {}) or {}).values()),
+            "joinquant_raw_version_import_passed": joinquant_financial_import.get("raw_version_import_passed") is True,
             "official_manual_samples_completed": manual_samples_completed,
             "required_manual_samples": 30,
             "official_manual_sample_visual_review_complete": visual_review_complete,
@@ -245,6 +250,7 @@ def write_outputs(payload: dict[str, object]) -> None:
         f"- 历史成分快照：{fundamental['historical_constituent_snapshots']}。",
         f"- 创业板完整单期权重：{fundamental['current_complete_chinext_month_end_snapshots']}期（{fundamental['current_chinext_month_end_date']}，权重和 {fundamental['current_chinext_month_end_weight_sum']:.2%}，前十大 {fundamental['current_chinext_month_end_top_ten_weight']:.2%}）；不计入历史覆盖率。",
         f"- 时间点正确财务记录：{fundamental['point_in_time_financial_observations']}。",
+        f"- 聚宽三张报表导出文件：{fundamental['joinquant_financial_export_file_count']}，版本行：{fundamental['joinquant_versioned_statement_rows']}；原始版本导入：{'通过' if fundamental['joinquant_raw_version_import_passed'] else '未通过'}。",
         f"- 官方人工抽样：{fundamental['official_manual_samples_completed']} / {fundamental['required_manual_samples']}。",
         f"- 30个财报事实页视觉复核：{'完成' if fundamental['official_manual_sample_visual_review_complete'] else '未完成'}。",
         f"- 基金与指数载体审计：{'通过' if fundamental['fund_and_index_audit_passed'] else '未通过'}。",

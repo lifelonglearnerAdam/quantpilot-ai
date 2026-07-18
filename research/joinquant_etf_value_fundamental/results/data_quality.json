@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-07-18T15:33:18.208217+08:00",
+  "generated_at": "2026-07-18T15:51:26.903640+08:00",
   "as_of": "2026-07-17",
   "research_lock": {
     "passed": true,
@@ -213,6 +213,9 @@
     "current_chinext_month_end_weight_sum": 0.9999,
     "current_chinext_month_end_top_ten_weight": 0.5696,
     "point_in_time_financial_observations": 0,
+    "joinquant_financial_export_file_count": 0,
+    "joinquant_versioned_statement_rows": 0,
+    "joinquant_raw_version_import_passed": false,
     "official_manual_samples_completed": 30,
     "required_manual_samples": 30,
     "official_manual_sample_visual_review_complete": true,

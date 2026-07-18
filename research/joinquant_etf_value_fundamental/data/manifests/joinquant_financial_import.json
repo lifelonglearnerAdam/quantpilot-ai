@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-07-18T15:48:56.905914+08:00",
+  "input_directory": "data/manual_joinquant_export",
+  "files": [],
+  "file_count": 0,
+  "tables_present": [],
+  "missing_tables": [
+    "STK_BALANCE_SHEET",
+    "STK_CASHFLOW_STATEMENT",
+    "STK_INCOME_STATEMENT"
+  ],
+  "row_counts": {},
+  "unique_code_counts": {},
+  "revision_group_count": 0,
+  "errors": [],
+  "raw_version_import_passed": false,
+  "point_in_time_financial_gate_passed": false,
+  "historical_value_backtest_authorized": false,
+  "decision": "raw statement versions require point-in-time selection, unit normalization, industry handling and 80% weight coverage before signals"
+}

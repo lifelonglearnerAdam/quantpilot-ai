@@ -44,7 +44,12 @@ class JoinQuantHistoricalIndexExportTests(unittest.TestCase):
 
     def test_empty_import_fails_closed(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
-            result = run(Path(directory))
+            temp_root = Path(directory)
+            result = run(
+                temp_root,
+                output_manifest=temp_root / "manifest.json",
+                private_output=temp_root / "private.json",
+            )
         self.assertEqual(result["coverage"], 0.0)
         self.assertFalse(result["historical_index_weight_gate_passed"])
         self.assertFalse(result["historical_value_backtest_authorized"])
