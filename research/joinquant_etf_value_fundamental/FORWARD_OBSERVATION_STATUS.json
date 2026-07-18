@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "status": "not_started_historical_gate_failed",
+  "forward_gate_sha256": "12e2146f8edcf0af212d35be3dfc22f98e832fd56293f1daa76986f39f522d02",
+  "forward_gate_hash_verified": true,
+  "prerequisites": {
+    "research_lock_verified": true,
+    "historical_data_gate_passed": false,
+    "walk_forward_gate_passed": false,
+    "capital_10k_stress_generated": false,
+    "anti_overfit_passed": false,
+    "forward_gate_hash_verified": true
+  },
+  "log_policy": "append_only_sha256_chain",
+  "log_started": false,
+  "log_path": null,
+  "log_entries": 0,
+  "minimum_trading_days": 120,
+  "minimum_monthly_decision_points": 6,
+  "minimum_executable_allocation_changes": 2,
+  "forward_observation_authorized": false,
+  "simulation_account_created": false,
+  "broker_connection_authorized": false,
+  "real_money_allowed": false,
+  "decision": "historical gates failed; no paper account or append-only observation log may be created",
+  "generated_at": "2026-07-18T20:36:16.017795+08:00"
+}

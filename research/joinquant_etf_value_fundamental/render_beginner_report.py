@@ -8,6 +8,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 QUALITY_PATH = ROOT / "results" / "data_quality.json"
 WALK_PATH = ROOT / "WALK_FORWARD_REPORT.json"
+ANTI_OVERFIT_PATH = ROOT / "results" / "ANTI_OVERFIT_REPORT.json"
+CAPITAL_PATH = ROOT / "CAPITAL_10K_STRESS_REPORT.json"
+DEEP_READ_PATH = ROOT / "FINANCIAL_DEEP_READ_AUDIT.json"
+FORWARD_STATUS_PATH = ROOT / "FORWARD_OBSERVATION_STATUS.json"
+FINAL_AUDIT_PATH = ROOT / "FINAL_RESEARCH_AUDIT.json"
 STATUS_PATH = ROOT / "PROJECT_STATUS.json"
 OUTPUT = ROOT / "BEGINNER_RESEARCH_REPORT.html"
 
@@ -19,6 +24,15 @@ def esc(value: object) -> str:
 def render() -> str:
     quality = json.loads(QUALITY_PATH.read_text(encoding="utf-8"))
     walk = json.loads(WALK_PATH.read_text(encoding="utf-8"))
+    anti_overfit = (
+        json.loads(ANTI_OVERFIT_PATH.read_text(encoding="utf-8"))
+        if ANTI_OVERFIT_PATH.exists()
+        else walk.get("anti_overfit", {})
+    )
+    capital = json.loads(CAPITAL_PATH.read_text(encoding="utf-8"))
+    deep_read = json.loads(DEEP_READ_PATH.read_text(encoding="utf-8"))
+    forward_status = json.loads(FORWARD_STATUS_PATH.read_text(encoding="utf-8"))
+    final_audit = json.loads(FINAL_AUDIT_PATH.read_text(encoding="utf-8"))
     status = json.loads(STATUS_PATH.read_text(encoding="utf-8"))
     fundamental = quality["fundamental_data"]
     blockers = quality["blocking_findings"]
@@ -32,6 +46,11 @@ def render() -> str:
         f'''<tr><td><strong>{esc(name)}</strong></td><td><span class="status blocked">未运行</span></td>
         <td>{esc(item["reason"])}</td><td>无</td></tr>'''
         for name, item in walk["structures"].items()
+    )
+    anti_checks = "".join(
+        f'''<tr><td><code>{esc(name)}</code></td><td><span class="status blocked">未执行</span></td>
+        <td>{esc(item.get("reason", ""))}</td><td>无</td></tr>'''
+        for name, item in anti_overfit.get("checks", {}).items()
     )
     return f'''<!doctype html>
 <html lang="zh-CN">
@@ -153,7 +172,7 @@ def render() -> str:
         <h1>QuantPilot ETF价值研究体检</h1>
         <p class="subtitle">基本面价值增强研究代际 · 证据优先</p>
       </div>
-      <div class="as-of">研究状态<br><strong>数据审计未通过 · 等待聚宽登录核实</strong></div>
+      <div class="as-of">研究状态<br><strong>否定性完成 · 数据门禁未通过</strong></div>
     </div>
   </header>
   <main>
@@ -222,6 +241,39 @@ def render() -> str:
       </div>
     </section>
 
+    <section>
+      <h2>反过拟合检测</h2>
+      <div class="plain"><strong>白话解释：</strong>检测器已经就位，但不会拿残缺数据做“看起来很严格”的假检测。当前历史数据门禁未通过，所以 11 项检查全部未执行，也没有反过拟合得分。</div>
+      <div class="table-wrap" style="margin-top:12px">
+        <table>
+          <thead><tr><th>检测</th><th>状态</th><th>原因</th><th>性能数字</th></tr></thead>
+          <tbody>{anti_checks}</tbody>
+        </table>
+      </div>
+      <p class="note">已覆盖：训练/验证/测试隔离、滚动前推、参数邻域、成本2倍/3倍、公告延迟、删除最佳年份/ETF、第二数据源、置换安慰剂、白噪声与多重试验惩罚。</p>
+    </section>
+
+    <section>
+      <h2>最终研究结论</h2>
+      <div class="two-col">
+        <div class="panel">
+          <h3>合法停止，不是假收益</h3>
+          <ul class="facts">
+            <li><span class="dot dot-green"></span><span>交付审计：{esc(final_audit['status'])}；候选策略为无。</span></li>
+            <li><span class="dot dot-green"></span><span>30/30份年报具有四项核心事实证据；完整历史深读资格为 {str(deep_read['historical_signal_eligible']).lower()}。</span></li>
+            <li><span class="dot dot-green"></span><span>1万元专项状态：{esc(capital['status'])}；收益、回撤和订单均为空。</span></li>
+            <li><span class="dot dot-green"></span><span>未来观察日志：{forward_status['log_entries']}条；模拟账户未创建，真实资金关闭。</span></li>
+          </ul>
+        </div>
+        <aside class="panel">
+          <h3>结论边界</h3>
+          <p>价值层增加了按历史成分、公告日、财务行业口径和基金载体审计的要求；可信的是数据缺口与30份官方抽样，不可信的是任何F1/F2/F3收益。</p>
+          <p><span class="status blocked">不进入未来模拟</span></p>
+          <p class="note">以后补齐数据只能按已经冻结的规则重新审计，不能因为结果好坏修改公式。</p>
+        </aside>
+      </div>
+    </section>
+
     <section class="two-col">
       <div class="panel">
         <h3>关键证据哈希</h3>
@@ -233,10 +285,10 @@ def render() -> str:
         </div>
       </div>
       <aside class="panel">
-        <h3>下一道门</h3>
-        <p>在已登录的聚宽会话运行日期探针，先确认返回快照日期不晚于查询日、报告期表保留修订身份，再导出138个月×4个指数的权重与三张财报版本。</p>
-        <p><span class="status caution">仍需本人登录</span></p>
-        <p class="note">数据导入后仍需重新审计，不能因为接口能调用就自动通过。</p>
+        <h3>未来如需重开</h3>
+        <p>在已登录的聚宽研究页运行日期探针，并导出138个月×4个指数的权重、三张财报版本和月度估值。</p>
+        <p><span class="status caution">可补证据 · 不改冻结规则</span></p>
+        <p class="note">数据导入后必须从数据质量门禁重新开始；接口可调用不等于策略通过。</p>
       </aside>
     </section>
 

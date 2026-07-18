@@ -14,6 +14,7 @@ from models import AssetType, PriceBar, SecurityIdentity
 
 SNAPSHOT_DIR = REPOSITORY / "server" / "modules" / "market-research" / "snapshots"
 RESULTS_DIR = ROOT / "results"
+PUBLIC_JSON_REPORT = ROOT / "DATA_QUALITY_REPORT.json"
 AS_OF = date(2026, 7, 17)
 OFFICIAL_SAMPLE_PATH = ROOT / "ETF_FUNDAMENTAL_SNAPSHOTS" / "current_2026-06-30" / "official_manual_fact_samples.json"
 FUND_INDEX_AUDIT_PATH = RESULTS_DIR / "fund_and_index_audit.json"
@@ -22,6 +23,7 @@ JOINQUANT_DOC_AUDIT_PATH = ROOT / "data" / "manifests" / "joinquant_api_capabili
 REBALANCE_ANNOUNCEMENT_PATH = ROOT / "data" / "manifests" / "index_rebalance_announcements.json"
 JOINQUANT_INDEX_IMPORT_PATH = ROOT / "data" / "manifests" / "joinquant_historical_index_import.json"
 JOINQUANT_FINANCIAL_IMPORT_PATH = ROOT / "data" / "manifests" / "joinquant_financial_import.json"
+JOINQUANT_VALUATION_IMPORT_PATH = ROOT / "data" / "manifests" / "joinquant_valuation_import.json"
 
 IDENTITIES = [
     SecurityIdentity("510300", "XSHG", "沪深300ETF", AssetType.EQUITY_ETF, "000300", date(2012, 5, 28)),
@@ -139,6 +141,7 @@ def run() -> dict[str, object]:
     rebalance_announcements = json.loads(REBALANCE_ANNOUNCEMENT_PATH.read_text(encoding="utf-8")) if REBALANCE_ANNOUNCEMENT_PATH.exists() else {}
     joinquant_index_import = json.loads(JOINQUANT_INDEX_IMPORT_PATH.read_text(encoding="utf-8")) if JOINQUANT_INDEX_IMPORT_PATH.exists() else {}
     joinquant_financial_import = json.loads(JOINQUANT_FINANCIAL_IMPORT_PATH.read_text(encoding="utf-8")) if JOINQUANT_FINANCIAL_IMPORT_PATH.exists() else {}
+    joinquant_valuation_import = json.loads(JOINQUANT_VALUATION_IMPORT_PATH.read_text(encoding="utf-8")) if JOINQUANT_VALUATION_IMPORT_PATH.exists() else {}
     manual_samples_completed = int(official_samples.get("manual_fact_checks_completed", 0))
     visual_review_complete = official_samples.get("visual_representative_review_pending") is False
     snapshot_hash_matches = fund_index_audit.get("index_audit", {}).get("snapshot_hash_matches_manifest") is True
@@ -174,6 +177,10 @@ def run() -> dict[str, object]:
             "joinquant_financial_export_file_count": int(joinquant_financial_import.get("file_count", 0)),
             "joinquant_versioned_statement_rows": sum(int(value) for value in (joinquant_financial_import.get("row_counts", {}) or {}).values()),
             "joinquant_raw_version_import_passed": joinquant_financial_import.get("raw_version_import_passed") is True,
+            "joinquant_valuation_export_file_count": int(joinquant_valuation_import.get("file_count", 0)),
+            "joinquant_valuation_snapshot_count": int(joinquant_valuation_import.get("valid_snapshot_count", 0)),
+            "joinquant_valuation_coverage": float(joinquant_valuation_import.get("coverage", 0)),
+            "joinquant_valuation_import_passed": joinquant_valuation_import.get("valuation_import_passed") is True,
             "official_manual_samples_completed": manual_samples_completed,
             "required_manual_samples": 30,
             "official_manual_sample_visual_review_complete": visual_review_complete,
@@ -204,6 +211,10 @@ def run() -> dict[str, object]:
 def write_outputs(payload: dict[str, object]) -> None:
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     (RESULTS_DIR / "data_quality.json").write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    PUBLIC_JSON_REPORT.write_text(
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
@@ -251,6 +262,7 @@ def write_outputs(payload: dict[str, object]) -> None:
         f"- 创业板完整单期权重：{fundamental['current_complete_chinext_month_end_snapshots']}期（{fundamental['current_chinext_month_end_date']}，权重和 {fundamental['current_chinext_month_end_weight_sum']:.2%}，前十大 {fundamental['current_chinext_month_end_top_ten_weight']:.2%}）；不计入历史覆盖率。",
         f"- 时间点正确财务记录：{fundamental['point_in_time_financial_observations']}。",
         f"- 聚宽三张报表导出文件：{fundamental['joinquant_financial_export_file_count']}，版本行：{fundamental['joinquant_versioned_statement_rows']}；原始版本导入：{'通过' if fundamental['joinquant_raw_version_import_passed'] else '未通过'}。",
+        f"- 聚宽月度估值导出文件：{fundamental['joinquant_valuation_export_file_count']}，有效月份：{fundamental['joinquant_valuation_snapshot_count']}，覆盖率：{fundamental['joinquant_valuation_coverage']:.0%}；导入：{'通过' if fundamental['joinquant_valuation_import_passed'] else '未通过'}。",
         f"- 官方人工抽样：{fundamental['official_manual_samples_completed']} / {fundamental['required_manual_samples']}。",
         f"- 30个财报事实页视觉复核：{'完成' if fundamental['official_manual_sample_visual_review_complete'] else '未完成'}。",
         f"- 基金与指数载体审计：{'通过' if fundamental['fund_and_index_audit_passed'] else '未通过'}。",

@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "status": "not_executed_data_gate_failed",
+  "decision": "fail_closed",
+  "passed": false,
+  "performance_metrics": null,
+  "trial_count": null,
+  "checks": {
+    "time_isolation": {
+      "status": "not_executed",
+      "passed": false,
+      "reason": "历史数据门禁未通过，反过拟合检测未执行",
+      "metrics": null
+    },
+    "walk_forward_stability": {
+      "status": "not_executed",
+      "passed": false,
+      "reason": "历史数据门禁未通过，反过拟合检测未执行",
+      "metrics": null
+    },
+    "parameter_neighbourhood": {
+      "status": "not_executed",
+      "passed": false,
+      "reason": "历史数据门禁未通过，反过拟合检测未执行",
+      "metrics": null
+    },
+    "cost_stress": {
+      "status": "not_executed",
+      "passed": false,
+      "reason": "历史数据门禁未通过，反过拟合检测未执行",
+      "metrics": null
+    },
+    "announcement_delay": {
+      "status": "not_executed",
+      "passed": false,
+      "reason": "历史数据门禁未通过，反过拟合检测未执行",
+      "metrics": null
+    },
+    "best_year_exclusion": {
+      "status": "not_executed",
+      "passed": false,
+      "reason": "历史数据门禁未通过，反过拟合检测未执行",
+      "metrics": null
+    },
+    "best_asset_exclusion": {
+      "status": "not_executed",
+      "passed": false,
+      "reason": "历史数据门禁未通过，反过拟合检测未执行",
+      "metrics": null
+    },
+    "second_source_recompute": {
+      "status": "not_executed",
+      "passed": false,
+      "reason": "历史数据门禁未通过，反过拟合检测未执行",
+      "metrics": null
+    },
+    "permutation_placebo": {
+      "status": "not_executed",
+      "passed": false,
+      "reason": "历史数据门禁未通过，反过拟合检测未执行",
+      "metrics": null
+    },
+    "white_noise_baseline": {
+      "status": "not_executed",
+      "passed": false,
+      "reason": "历史数据门禁未通过，反过拟合检测未执行",
+      "metrics": null
+    },
+    "multiple_trial_penalty": {
+      "status": "not_executed",
+      "passed": false,
+      "reason": "历史数据门禁未通过，反过拟合检测未执行",
+      "metrics": null
+    }
+  },
+  "blocking_findings": [
+    "2015—2026逐期历史指数成分和有效权重未注册",
+    "按首次公告日对齐且可区分修订版本的成分股财务数据未注册",
+    "中证当前权重规范化文件的实际SHA-256与旁车清单声明不一致",
+    "创业板指数仅登记2026-06-30单期完整权重，尚无2015—2026历史月度序列",
+    "中证调样公告详情接口连续5次返回403，附件采集已失败关闭且清单未完成",
+    "基金历史净值、IOPV与折溢价序列尚未形成时间点正确快照",
+    "聚宽历史成分、月度权重和财务版本字段仅由公开文档确认，尚未在登录会话中执行数据探针",
+    "聚宽官方文档确认get_fundamentals通常采用修订后最新值，必须改用报告期表按pub_date筛选版本"
+  ],
+  "data_gate": {
+    "historical_value_backtest_authorized": false,
+    "weight_coverage": 0.0,
+    "point_in_time_financial_observations": 0
+  },
+  "lock_verified": true,
+  "historical_results_generated": false,
+  "forward_observation_authorized": false,
+  "real_money_allowed": false,
+  "generated_at": "2026-07-18T20:36:13.831271+08:00",
+  "evidence_path": null
+}

@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0",
+  "status": "negative_research_complete",
+  "passed": true,
+  "research_outcome": "data_gate_failed_no_candidate_evaluated",
+  "candidate_selected": null,
+  "historical_value_backtest_authorized": false,
+  "performance_results_generated": false,
+  "forward_observation_authorized": false,
+  "forward_observation_started": false,
+  "strategy_stability_claimed": false,
+  "real_money_allowed": false,
+  "missing_artifacts": [],
+  "requirements": [
+    {
+      "requirement": "旧ETF动量负面研究和新预注册协议保持锁定",
+      "satisfied": true,
+      "status": "passed",
+      "evidence": [
+        "integrity.py",
+        "RESEARCH_LOCK.json",
+        "LEGACY_RESEARCH_INTEGRITY.json"
+      ]
+    },
+    {
+      "requirement": "全部命名交付物存在",
+      "satisfied": true,
+      "status": "passed",
+      "evidence": [
+        "VALUE_RESEARCH_PROTOCOL.md",
+        "DATA_SOURCE_REGISTRY.md",
+        "DATA_QUALITY_REPORT.md",
+        "DATA_QUALITY_REPORT.json",
+        "FINANCIAL_STATEMENT_METHOD.md",
+        "ETF_FUNDAMENTAL_SNAPSHOTS/current_2026-06-30/official_manual_fact_samples.json",
+        "FINANCIAL_DEEP_READ_AUDIT.md",
+        "FINANCIAL_DEEP_READ_AUDIT.json",
+        "FUND_AND_INDEX_AUDIT.md",
+        "WALK_FORWARD_REPORT.md",
+        "WALK_FORWARD_REPORT.json",
+        "CAPITAL_10K_STRESS_REPORT.md",
+        "CAPITAL_10K_STRESS_REPORT.json",
+        "ANTI_OVERFIT_PROTOCOL.md",
+        "results/ANTI_OVERFIT_REPORT.md",
+        "results/ANTI_OVERFIT_REPORT.json",
+        "FORWARD_GATE.json",
+        "FORWARD_GATE.sha256",
+        "FORWARD_OBSERVATION_STATUS.md",
+        "FORWARD_OBSERVATION_STATUS.json",
+        "JOINQUANT_RESEARCH_VERIFIER.py",
+        "JOINQUANT_EXPORT_RUNBOOK.md",
+        "BEGINNER_RESEARCH_REPORT.html",
+        "LEGACY_RESEARCH_INTEGRITY.json",
+        "RESEARCH_LOCK.json",
+        "RESEARCH_LOCK.sha256"
+      ]
+    },
+    {
+      "requirement": "真实来源注册、行情审计和第二来源差异披露",
+      "satisfied": true,
+      "status": "passed_market_data_with_documented_source_disagreement",
+      "evidence": [
+        "DATA_SOURCE_REGISTRY.md",
+        "DATA_QUALITY_REPORT.md"
+      ]
+    },
+    {
+      "requirement": "历史指数成分/权重和公告日财务重建",
+      "satisfied": true,
+      "status": "completed_fail_closed_zero_coverage",
+      "evidence": [
+        "DATA_QUALITY_REPORT.json: weight_coverage=0",
+        "DATA_QUALITY_REPORT.json: point_in_time_financial_observations=0",
+        "JOINQUANT_EXPORT_RUNBOOK.md"
+      ]
+    },
+    {
+      "requirement": "至少10家公司×3期官方财报人工抽样与视觉复核",
+      "satisfied": true,
+      "status": "passed",
+      "evidence": [
+        "OFFICIAL_FINANCIAL_FACT_SAMPLE.md",
+        "official_manual_fact_samples.json"
+      ]
+    },
+    {
+      "requirement": "重点公司财报深读和证据分类",
+      "satisfied": true,
+      "status": "representative_facts_passed_full_history_fail_closed",
+      "evidence": [
+        "FINANCIAL_DEEP_READ_AUDIT.md",
+        "FINANCIAL_STATEMENT_METHOD.md"
+      ]
+    },
+    {
+      "requirement": "基金载体、指数质量和QDII适用边界",
+      "satisfied": true,
+      "status": "completed_with_blocking_findings",
+      "evidence": [
+        "FUND_AND_INDEX_AUDIT.md",
+        "results/fund_and_index_audit.json"
+      ]
+    },
+    {
+      "requirement": "F1/F2/F3仅三个结构已预注册并接受失败关闭",
+      "satisfied": true,
+      "status": "implemented_not_executed_by_data_gate",
+      "evidence": [
+        "VALUE_RESEARCH_PROTOCOL.md",
+        "structures.py",
+        "WALK_FORWARD_REPORT.json"
+      ]
+    },
+    {
+      "requirement": "滚动前推、扰动和反过拟合流程",
+      "satisfied": true,
+      "status": "completed_fail_closed_before_performance",
+      "evidence": [
+        "WALK_FORWARD_REPORT.json",
+        "ANTI_OVERFIT_PROTOCOL.md"
+      ]
+    },
+    {
+      "requirement": "1万元整手、最低佣金、滑点和重置窗口专项",
+      "satisfied": true,
+      "status": "completed_fail_closed_before_orders",
+      "evidence": [
+        "CAPITAL_10K_STRESS_REPORT.json",
+        "execution.py"
+      ]
+    },
+    {
+      "requirement": "未来模拟门禁已冻结、哈希匹配且日志只追加",
+      "satisfied": true,
+      "status": "passed_closed_not_started",
+      "evidence": [
+        "FORWARD_GATE.json",
+        "FORWARD_GATE.sha256",
+        "forward_observation.py"
+      ]
+    },
+    {
+      "requirement": "没有用缺失数据生成虚假收益或订单",
+      "satisfied": true,
+      "status": "passed",
+      "evidence": [
+        "WALK_FORWARD_REPORT.json",
+        "CAPITAL_10K_STRESS_REPORT.json",
+        "results/ANTI_OVERFIT_REPORT.json"
+      ]
+    },
+    {
+      "requirement": "个人导出和规范化研究数据默认不公开",
+      "satisfied": true,
+      "status": "passed",
+      "evidence": [
+        ".gitignore",
+        "JOINQUANT_EXPORT_RUNBOOK.md"
+      ]
+    },
+    {
+      "requirement": "小白报告明确可信、不可信和模拟盘资格",
+      "satisfied": true,
+      "status": "passed_negative_conclusion",
+      "evidence": [
+        "BEGINNER_RESEARCH_REPORT.html",
+        "FORWARD_OBSERVATION_STATUS.md"
+      ]
+    }
+  ],
+  "decision": "研究以否定性结论完成：数据证据未达到预注册门槛，没有候选获得历史回测、未来模拟或实盘资格",
+  "generated_at": "2026-07-18T20:36:18.900318+08:00"
+}

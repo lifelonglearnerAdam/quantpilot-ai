@@ -14,6 +14,12 @@ class BeginnerResearchReportTests(unittest.TestCase):
         self.assertIn("当前禁止价值收益回测", content)
         self.assertIn("“无收益”不是零收益", content)
         self.assertIn("个人研究默认私有", content)
+        self.assertIn("反过拟合检测", content)
+        self.assertIn("多重试验惩罚", content)
+        self.assertIn("11 项检查全部未执行", content)
+        self.assertIn("否定性完成", content)
+        self.assertIn("未来观察日志：0条", content)
+        self.assertIn("候选策略为无", content)
         self.assertNotIn("F1累计收益", content)
 
     def test_report_is_mobile_responsive(self) -> None:

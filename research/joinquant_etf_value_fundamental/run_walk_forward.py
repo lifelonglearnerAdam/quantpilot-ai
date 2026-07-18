@@ -4,6 +4,11 @@ import json
 from datetime import datetime
 from pathlib import Path
 
+try:
+    from .anti_overfit import build_blocked_report as build_blocked_anti_overfit_report
+except ImportError:
+    from anti_overfit import build_blocked_report as build_blocked_anti_overfit_report
+
 
 ROOT = Path(__file__).resolve().parent
 DATA_QUALITY = ROOT / "results" / "data_quality.json"
@@ -41,6 +46,8 @@ def build_report(data_quality: dict[str, object]) -> dict[str, object]:
         }
         for name in STRUCTURES
     }
+    lock_verified = data_quality.get("research_lock", {}).get("passed") is True
+    anti_overfit = build_blocked_anti_overfit_report(data_quality, lock_verified=lock_verified)
     return {
         "schema_version": "1.0",
         "generated_at": datetime.now().astimezone().isoformat(),
@@ -70,6 +77,7 @@ def build_report(data_quality: dict[str, object]) -> dict[str, object]:
             "reset_each_window_metrics": None,
             "idle_cash_metrics": None,
         },
+        "anti_overfit": anti_overfit,
         "forward_gate_passed": False,
         "forward_observation_authorized": False,
         "real_money_allowed": False,
