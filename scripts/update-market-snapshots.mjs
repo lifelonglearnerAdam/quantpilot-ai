@@ -10,6 +10,8 @@ const targets = {
   GOLD_ETF: '1.518880',
   CSI500: '1.510500',
   SSE50: '1.510050',
+  SP500_QDII: '1.513650',
+  NASDAQ100_QDII: '1.513100',
 };
 const fields = 'f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61';
 

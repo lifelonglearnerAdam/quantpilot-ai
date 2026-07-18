@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "locked_at": "2026-07-18T20:45:00+08:00",
+  "status": "locked_before_historical_return_research",
+  "historical_returns_viewed_before_lock": false,
+  "allowed_non_result_corrections_remaining": 1,
+  "parent_negative_research_commit": "7bd64ad",
+  "files": [
+    {"path": "research/cross_border_etf_us_index/README.md", "sha256": "145d00488d5b0bdacebe5eaec894f090148ce32439f5c99357c776d4f0294cd4", "enforcement": "immutable"},
+    {"path": "research/cross_border_etf_us_index/CROSS_BORDER_RESEARCH_PROTOCOL.md", "sha256": "5f0ca683eeb08b6a14a0687b0d523b6b62997a3561ee1fcbd51821c74cf6555b", "enforcement": "immutable"},
+    {"path": "research/cross_border_etf_us_index/CANDIDATE_REGISTRY.json", "sha256": "79f9a3951461372f7b2e63be39538cc13a498ae013b78b9ef119e5d069fbf7a2", "enforcement": "immutable"},
+    {"path": "research/cross_border_etf_us_index/DATA_SOURCE_REGISTRY.md", "sha256": "b73234269e7cb53d2254ceb9ad2fdb8d85dcf8049aa19ba6420b7a536fabd6c5", "enforcement": "immutable"},
+    {"path": "research/cross_border_etf_us_index/FORWARD_GATE.json", "sha256": "e0d66285a066e042024aa7b784605e9d4464e00594d92fdc464451cd899027b4", "enforcement": "immutable"}
+  ]
+}

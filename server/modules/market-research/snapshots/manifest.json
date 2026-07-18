@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-17T12:27:13.279Z",
+  "generatedAt": "2026-07-18T13:49:50.673Z",
   "symbols": {
     "CSI300": {
       "file": "CSI300.csv",
@@ -7,7 +7,7 @@
       "lastDate": "2026-07-17",
       "rows": 3436,
       "sha256": "16e9803dae1577333a12599520b5a7be10319654ce667aa777ad08feba1e3799",
-      "sourceUrl": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.510300&klt=101&fqt=1&lmt=5000&beg=20120101&end=20260717&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58%2Cf59%2Cf60%2Cf61"
+      "sourceUrl": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.510300&klt=101&fqt=1&lmt=5000&beg=20120101&end=20260718&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58%2Cf59%2Cf60%2Cf61"
     },
     "GOLD_ETF": {
       "file": "GOLD_ETF.csv",
@@ -15,7 +15,7 @@
       "lastDate": "2026-07-17",
       "rows": 3153,
       "sha256": "d65b2a5ba1c5caf87a50c984c2b85a010cbb382f326ea332c2a689416edf3d26",
-      "sourceUrl": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.518880&klt=101&fqt=1&lmt=5000&beg=20120101&end=20260717&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58%2Cf59%2Cf60%2Cf61"
+      "sourceUrl": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.518880&klt=101&fqt=1&lmt=5000&beg=20120101&end=20260718&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58%2Cf59%2Cf60%2Cf61"
     },
     "CSI500": {
       "file": "CSI500.csv",
@@ -23,7 +23,7 @@
       "lastDate": "2026-07-17",
       "rows": 3239,
       "sha256": "017a0a15f61434f34129f7bc44466688bc2e3e6becfb1642acbfe7f540b23b6d",
-      "sourceUrl": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.510500&klt=101&fqt=1&lmt=5000&beg=20120101&end=20260717&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58%2Cf59%2Cf60%2Cf61"
+      "sourceUrl": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.510500&klt=101&fqt=1&lmt=5000&beg=20120101&end=20260718&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58%2Cf59%2Cf60%2Cf61"
     },
     "SSE50": {
       "file": "SSE50.csv",
@@ -31,7 +31,23 @@
       "lastDate": "2026-07-17",
       "rows": 3529,
       "sha256": "106235593389f32387b3cc1114aba7c2ed80197abad9316f19f8ebda797fa008",
-      "sourceUrl": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.510050&klt=101&fqt=1&lmt=5000&beg=20120101&end=20260717&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58%2Cf59%2Cf60%2Cf61"
+      "sourceUrl": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.510050&klt=101&fqt=1&lmt=5000&beg=20120101&end=20260718&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58%2Cf59%2Cf60%2Cf61"
+    },
+    "SP500_QDII": {
+      "file": "SP500_QDII.csv",
+      "firstDate": "2023-04-04",
+      "lastDate": "2026-07-17",
+      "rows": 796,
+      "sha256": "11a76a81d224587a0be8d21b25b3b643234fcaa0c807dd08922debce34f5e45f",
+      "sourceUrl": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513650&klt=101&fqt=1&lmt=5000&beg=20120101&end=20260718&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58%2Cf59%2Cf60%2Cf61"
+    },
+    "NASDAQ100_QDII": {
+      "file": "NASDAQ100_QDII.csv",
+      "firstDate": "2013-05-15",
+      "lastDate": "2026-07-17",
+      "rows": 3202,
+      "sha256": "0d92e5b2b027d8cb3df6a5f7c0e1666ffd5046435bf19ffc6c5d01b1060589b3",
+      "sourceUrl": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513100&klt=101&fqt=1&lmt=5000&beg=20120101&end=20260718&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58%2Cf59%2Cf60%2Cf61"
     }
   }
 }

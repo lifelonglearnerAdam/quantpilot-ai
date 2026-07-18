@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-07-18T22:21:07.534721+08:00",
+  "status": "not_authorized",
+  "checks": {
+    "official_identity_and_fee_coverage": {
+      "value": 0.625,
+      "threshold": 1.0,
+      "passed": false
+    },
+    "historical_price_coverage": {
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "historical_nav_iopv_coverage": {
+      "value": 0.0,
+      "threshold": 0.8,
+      "passed": false
+    },
+    "three_year_window_count": {
+      "value": 1,
+      "threshold": 3,
+      "passed": false
+    },
+    "positive_three_year_window_fraction": {
+      "value": 1.0,
+      "threshold": 0.6,
+      "passed": true
+    },
+    "best_year_positive_profit_share": {
+      "value": 0.3892568829990672,
+      "threshold": 0.5,
+      "passed": true
+    },
+    "best_carrier_positive_profit_share": {
+      "value": 0.597320098545263,
+      "threshold": 0.6,
+      "passed": true
+    },
+    "three_x_cost_does_not_reverse": {
+      "value": 0.9692755600000005,
+      "threshold": 0.0,
+      "passed": true
+    },
+    "premium_threshold_neighbours": {
+      "value": 0,
+      "threshold": 2,
+      "passed": false
+    },
+    "trend_neighbours": {
+      "value": 2,
+      "threshold": 2,
+      "passed": true
+    },
+    "max_drawdown": {
+      "value": -0.2074111739428025,
+      "threshold": -0.3,
+      "passed": true
+    },
+    "longest_underwater_days": {
+      "value": 145,
+      "threshold": 600,
+      "passed": true
+    },
+    "average_idle_cash_percent": {
+      "value": 0.09325373545226141,
+      "threshold": 0.25,
+      "passed": true
+    },
+    "fx_attribution": {
+      "value": true,
+      "threshold": true,
+      "passed": true
+    },
+    "premium_attribution": {
+      "value": false,
+      "threshold": true,
+      "passed": false
+    },
+    "simple_buy_and_hold_comparison": {
+      "value": true,
+      "threshold": true,
+      "passed": true
+    }
+  },
+  "failed_checks": [
+    "official_identity_and_fee_coverage",
+    "historical_nav_iopv_coverage",
+    "three_year_window_count",
+    "premium_threshold_neighbours",
+    "premium_attribution"
+  ],
+  "forward_observation": {
+    "minimum_trading_days": 120,
+    "minimum_monthly_decision_points": 6,
+    "minimum_executable_allocation_changes": 2,
+    "observed_trading_days": 0,
+    "observed_monthly_decision_points": 0,
+    "observed_executable_allocation_changes": 0,
+    "append_only_hash_chain": true,
+    "future_log_entries": 0
+  },
+  "reason": "historical evidence and current IOPV coverage do not satisfy the pre-registered gate",
+  "historical_results_are_diagnostic_only": true,
+  "real_money_allowed": false
+}

@@ -41,6 +41,26 @@ export const ASSET_CATALOG: Record<MarketSymbol, AssetDefinition> = {
     yahooSymbol: '510050.SS',
     description: '跟踪上证50指数的可交易ETF，代表大盘蓝筹风格。',
   },
+  SP500_QDII: {
+    symbol: 'SP500_QDII',
+    name: '标普500 QDII ETF（513650）',
+    market: '上海证券交易所',
+    assetType: 'etf',
+    currency: 'CNY',
+    eastmoneySecId: '1.513650',
+    yahooSymbol: '513650.SS',
+    description: '南方标普500 ETF（QDII）。研究证据显示存在溢价风险，严格门禁未授权买入。',
+  },
+  NASDAQ100_QDII: {
+    symbol: 'NASDAQ100_QDII',
+    name: '纳指100 QDII ETF（513100）',
+    market: '上海证券交易所',
+    assetType: 'etf',
+    currency: 'CNY',
+    eastmoneySecId: '1.513100',
+    yahooSymbol: '513100.SS',
+    description: '国泰纳斯达克100 ETF。研究证据显示存在溢价风险，严格门禁未授权买入。',
+  },
 };
 
 export const STRATEGIES: Record<StrategyId, {

@@ -159,4 +159,18 @@ describe('market research engine', () => {
     expect(JSON.stringify(result)).not.toMatch(/NaN|Infinity/);
     expect(result.curve.at(-1)?.strategyValue).toBeGreaterThan(0);
   });
+
+  it('forces cross-border QDII diagnostics to fail closed without time-aligned IOPV', () => {
+    const result = runBacktestEngine({
+      request: { ...request, symbol: 'SP500_QDII', strategy: 'buy_hold' },
+      assetBars,
+      goldBars,
+      assetSource: source,
+      goldSource: source,
+    });
+    expect(result.validation.find((check) => check.name.includes('IOPV'))?.status).toBe('fail');
+    expect(result.data.qualityWarnings.join('')).toContain('纯价格诊断');
+    expect(result.verdict.level).toBe('reject');
+    expect(result.verdict.realMoneyAllowed).toBe(false);
+  });
 });

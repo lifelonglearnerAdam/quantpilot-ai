@@ -1,4 +1,4 @@
-export type MarketSymbol = 'CSI300' | 'GOLD_ETF' | 'CSI500' | 'SSE50';
+export type MarketSymbol = 'CSI300' | 'GOLD_ETF' | 'CSI500' | 'SSE50' | 'SP500_QDII' | 'NASDAQ100_QDII';
 
 export type StrategyId =
   | 'buy_hold'

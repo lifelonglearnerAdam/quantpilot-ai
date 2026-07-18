@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-07-18T22:21:01.773469+08:00",
+  "selection_was_not_based_on_historical_return": true,
+  "selections": {
+    "NASDAQ-100": {
+      "selected_code_for_price_only_research": "513100",
+      "selection_basis": [
+        "management plus custody fee",
+        "20-day average trading amount",
+        "official premium-warning count",
+        "earlier listing date"
+      ],
+      "eligible_codes_in_frozen_order": [
+        "513100",
+        "513300",
+        "513110"
+      ],
+      "current_buy_eligible": false,
+      "current_buy_blocker": "no exact time-aligned IOPV; official premium warnings are active"
+    },
+    "S&P 500": {
+      "selected_code_for_price_only_research": "513650",
+      "selection_basis": [
+        "management plus custody fee",
+        "20-day average trading amount",
+        "official premium-warning count",
+        "earlier listing date"
+      ],
+      "eligible_codes_in_frozen_order": [
+        "513650",
+        "513500"
+      ],
+      "current_buy_eligible": false,
+      "current_buy_blocker": "no exact time-aligned IOPV; official premium warnings are active"
+    }
+  },
+  "historical_price_only_research_authorized": true,
+  "historical_premium_aware_research_authorized": false,
+  "current_policy_action": "cash",
+  "current_policy_reason": "the frozen 2% premium gate cannot be measured with time-aligned IOPV",
+  "forward_observation_authorized": false,
+  "real_money_allowed": false
+}

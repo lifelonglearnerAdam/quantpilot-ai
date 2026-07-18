@@ -1,0 +1,1189 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-07-18T21:20:55.686592+08:00",
+  "as_of": "2026-07-17",
+  "research_lock": {
+    "passed": true,
+    "lock_sha256": "0ce5ec4213eeed2e4f7a51b51897f89203814dddf4d26a161f56fb8f8cfd3755",
+    "locked_files_checked": 5,
+    "historical_returns_viewed_before_lock": false,
+    "errors": []
+  },
+  "records": [
+    {
+      "code": "513100",
+      "basic": {
+        "source_url": "https://fundf10.eastmoney.com/jbgk_513100.html",
+        "raw": {
+          "path": "data/raw/carrier/513100_eastmoney_basic.html",
+          "bytes": 42390,
+          "sha256": "572cbe02dd53eca9b20c1262ad9d66c10990e6e97e4f7daa07f51a1b9dce5022",
+          "cache_reused": true
+        },
+        "fund_full_name": "纳斯达克100交易型开放式指数证券投资基金",
+        "fund_short_name": "纳指ETF国泰",
+        "fund_type": "指数型-海外股票",
+        "issue_date": "2013年04月15日",
+        "inception_and_initial_scale": "2013年04月25日 / 2.676亿份",
+        "net_asset_scale": "155.34亿元（截止至：2026年03月31日）",
+        "share_scale": "94.6611亿份（截止至：2026年03月31日）",
+        "manager_company": "国泰基金",
+        "trustee": "建设银行",
+        "management_fee_rate": 0.006,
+        "custody_fee_rate": 0.002,
+        "benchmark": "纳斯达克100指数(Nasdaq-100 Index)收益率(经汇率调整后的总收益指数收益率)",
+        "tracking_index": "纳斯达克100指数"
+      },
+      "quote": {
+        "source_url": "https://push2.eastmoney.com/api/qt/stock/get",
+        "raw": {
+          "path": "data/raw/carrier/513100_eastmoney_quote.json",
+          "bytes": 188,
+          "sha256": "f197ce20f201aba6d714003c30dee65f757c3933d30e2fbe3d400af1149b7cfc",
+          "cache_reused": true
+        },
+        "code": "513100",
+        "name": "纳指ETF国泰",
+        "latest_price_cny": 2.107,
+        "latest_volume_shares": null,
+        "latest_amount_cny": null,
+        "current_market_cap_cny": 19942987882.496002
+      },
+      "market": {
+        "price_row_count": 3202,
+        "first_price_date": "2013-05-15",
+        "last_price_date": "2026-07-17",
+        "nav_row_count": 3173,
+        "first_nav_date": "2013-04-24",
+        "last_nav_date": "2026-07-15",
+        "same_label_price_nav_common_dates": 2503,
+        "latest_same_label_close_nav_gap": 0.11297624497685543,
+        "max_same_label_close_nav_gap": 4.145688800792865,
+        "min_same_label_close_nav_gap": -0.06847826086956532,
+        "average_amount_20d_cny": 665012421.65,
+        "average_amount_60d_cny": 908478472.2833333,
+        "latest_nav_subscription_status": "暂停申购",
+        "latest_nav_redemption_status": "场内卖出",
+        "gap_limitation": "same-label close/NAV gap is not an intraday premium because QDII NAV has overseas-market timing lag",
+        "adjusted_unadjusted_date_match": true
+      },
+      "adjusted_price_manifest": {
+        "source_url": "http://push2his.eastmoney.com/api/qt/stock/kline/get",
+        "raw": {
+          "path": "data/raw/carrier/513100_eastmoney_kline_fqt1.json",
+          "bytes": 252573,
+          "sha256": "64d6eea0373f8911be657437c14b31ec3a5953e8e7f63e0dc28a5f02f380d984",
+          "cache_reused": true
+        },
+        "row_count": 3202
+      },
+      "unadjusted_price_manifest": {
+        "source_url": "http://push2his.eastmoney.com/api/qt/stock/kline/get",
+        "raw": {
+          "path": "data/raw/carrier/513100_eastmoney_kline_fqt0.json",
+          "bytes": 252802,
+          "sha256": "02a5e7caeae658fed61e34c71127146f702168359e991db8f3abb7e90cd2c633",
+          "cache_reused": true
+        },
+        "row_count": 3202
+      },
+      "nav_manifest": {
+        "source_url": "https://fund.eastmoney.com/pingzhongdata/513100.js?v=20260718",
+        "raw": {
+          "path": "data/raw/carrier/513100_eastmoney_pingzhongdata.js",
+          "bytes": 483034,
+          "sha256": "a6113c0b2d6fdedba5e86876be098c5b5dce292b8eff9d2b939c1b5378a14dd2",
+          "cache_reused": true
+        },
+        "latest_status_source_url": "https://api.fund.eastmoney.com/f10/lsjz",
+        "latest_status_raw": {
+          "path": "data/raw/carrier/513100_eastmoney_nav_latest.json",
+          "bytes": 4230,
+          "sha256": "3e7828535ec90d3838ffcfe88ac238bb9e577bb77021307bf73d3067b8499752",
+          "cache_reused": true
+        },
+        "row_count": 3173,
+        "reported_total_count": 3173
+      },
+      "official_sse": {
+        "overview_source_url": "https://query.sse.com.cn/commonSoaQuery.do?isPagination=false&sqlId=FUND_LIST&fundType=&fundCode=513100",
+        "overview_raw": {
+          "path": "data/raw/carrier/513100_sse_overview.json",
+          "bytes": 1170,
+          "sha256": "4aa1e4317b52ae54bb67df7ccc221b4a57c6d050edb081fc6a624ad3e9faf784"
+        },
+        "overview": {
+          "listingDate": "20130515",
+          "LAW_FIRM": "",
+          "CONTACT_MOBILE": "",
+          "subClass": "33",
+          "fundManager": "艾小军",
+          "companyName": "国泰基金管理有限公司",
+          "INDEX_NAME": "纳斯达克100指数",
+          "fundAbbr": "纳指ETF",
+          "fundType": "00",
+          "fundCode": "513100",
+          "INDEX_CODE": "NDX",
+          "secNameFull": "纳指ETF国泰",
+          "TRUSTEE_NAME": "中国建设银行股份有限公司"
+        },
+        "scale_source_url": "https://query.sse.com.cn/commonQuery.do?isPagination=false&sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_SEARCH_L&SEC_CODE=513100&STAT_DATE=2026-07-17",
+        "scale_raw": {
+          "path": "data/raw/carrier/513100_sse_scale.json",
+          "bytes": 662,
+          "sha256": "5b2331a1c3a94df1017595531e7199541b768c2cd4934f8a1671447c78e4356d"
+        },
+        "scale": {
+          "STAT_DATE": "2026-07-17",
+          "ETF_TYPE": "跨境",
+          "SEC_CODE": "513100",
+          "SEC_NAME": "纳指ETF",
+          "TOT_VOL": "946511.06",
+          "FUND_EXPANSION_ABBR": "纳指ETF国泰"
+        },
+        "announcements_source_url": "https://query.sse.com.cn/commonQuery.do?isPagination=true&pageHelp.pageSize=200&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&type=inParams&sqlId=COMMON_PL_JJXX_JJGG_L&TITLE=&SECURITY_CODE=513100&ORG_BULLETIN_TYPE=&OTHER_TYPE=&START_DATE=2025-01-01&END_DATE=2026-07-18",
+        "announcements_raw": {
+          "path": "data/raw/carrier/513100_sse_announcements.json",
+          "bytes": 139448,
+          "sha256": "d4c57049317a2a75ec81e51ac7289faf6b4b4668fa6cdf4a748d30da73e63714"
+        },
+        "announcement_count_returned": 200,
+        "premium_warning_count_since_2025": 189,
+        "latest_premium_warning": {
+          "date": "2026-07-17",
+          "title": "国泰基金管理有限公司关于纳斯达克100交易型开放式指数证券投资基金二级市场交易价格溢价风险提示公告",
+          "source_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-07-17/513100_20260717_VV3W.pdf",
+          "raw": {
+            "path": "data/raw/carrier/513100_latest_premium_warning.pdf",
+            "bytes": 78595,
+            "sha256": "49430d420fdd0eec7422685094d06960eba4df31fe65f3389b36ebe5f15c3a9e"
+          },
+          "excerpt": "国泰基金管理有限公司关于纳斯达克100交易型开放式指数证券投资基金二级 市场交易价格溢价风险提示公告 近期，国泰基金管理有限公司（以下简称“基金管理人”）旗下纳斯达克100 交易型开放式指数证券投资基金（场内简称：纳指ETF国泰，交易代码：513100， 以下简称“本基金”）二级市场交易价格明显高于基金份额参考净值，出现较大 幅度溢价。特此提示投资者关注二级市场交易价格溢价风险，投资者如果盲目 投资，可能遭受重大损失。若本基金后续二级市场交易价格溢价幅度未有效回落， 本基金有权采取向上海证券交易所申请盘中临时停牌、延长停牌时间等措施以向 市场警示风险。现特向投资者提示如下： 一、本基金为交易型开放式基金，投资者可在二级市场交易本基金，也可以 申购、赎回本基金（其中，本基金已于2024年11月25日起暂停申购业务）。本基 金二级市场的交易价格，除了有基金份额净值变化的风险外，还会受到市场供求 关系、系统性风险、流动性风险等其他因素的影响，可能使投资人面临损失。 二、截至目前，本基金运作正常且无应披露而未披露的重大信息，基金管理 人将严格按照法律法规及基金合同的规定进行投资运作，履行信息披露义务。 风险提示：基金管理人承诺以诚实信用、勤勉尽责的原则管理和运用基金资 产，但不保证基金一定盈利，也不保证最低收益。基金的过往业绩及其净值高低 并不预示其未来业绩表现。基金管理人提醒投资者基金投资的“买者自负”原则， 在做出投资决策后，基金运营状况与基金净值变化引致的投资风险，由投资者自 行负担。投资者在投资基金之前，请仔细阅读本基金的基金合同、招募说明书、 基金产品资料概要等法律文件，全面认识基金的风险收益特征和产品特性，充分 考虑自身的风险承受能力，在了解产品情况、听取销售机构适当性匹配意见的基 础上，理性判断市场，谨慎做出投资决策。基金具体风险评级结果以销售机构提 供的评级结果为准。 特此公告。 国泰基金管理有限公司 二〇二六年七月十七日"
+        },
+        "product_summary_query_source_url": "https://query.sse.com.cn/commonQuery.do?isPagination=true&pageHelp.pageSize=50&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&type=inParams&sqlId=COMMON_PL_JJXX_JJGG_L&TITLE=%E5%9F%BA%E9%87%91%E4%BA%A7%E5%93%81%E8%B5%84%E6%96%99%E6%A6%82%E8%A6%81&SECURITY_CODE=513100&ORG_BULLETIN_TYPE=&OTHER_TYPE=&START_DATE=2024-01-01&END_DATE=2026-07-18",
+        "product_summary_query_raw": {
+          "path": "data/raw/carrier/513100_sse_product_summary_query.json",
+          "bytes": 3356,
+          "sha256": "b391bd3be327b2232795257c432336559d8351b42670e84c5fedcf389db28c7b"
+        },
+        "product_summary_count": 5,
+        "latest_product_summary": {
+          "date": "2026-03-19",
+          "title": "纳斯达克100交易型开放式指数证券投资基金产品资料概要更新",
+          "source_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-03-19/513100_20260319_RA9X.pdf",
+          "raw": {
+            "path": "data/raw/carrier/513100_latest_product_summary.pdf",
+            "bytes": 588210,
+            "sha256": "c27e810007e54e99615f17f657c459ab2b9227600b6f780dacdbd1849b0e2dba"
+          },
+          "keyword_evidence": {
+            "管理费率": "费用，非单个份额类别费用，且年金额为预估值，最 终实际金额以基金定期报告披露为准。 4/7 （三）基金运作综合费用测算 若投资者认购/申购本基金份额，在持有期间，投资者需支出的运作费率如下表： 基金运作综合费率（年化） 0.80% 注：基金管理费率、托管费率为基金现行费率，其他运作费用以最近一次基金年报披露的相 关数据为基准测算。 四、风险揭示与重要提示 （一）风险揭示 本基金不提供任何保证。投资者可能损失投资本金。 投资有风险，投资者购买基金时应认真阅读本基金的招募说明书（更新）等销售文件。 本基金面临的主要风险有本基金特有的风险、投资风险、运作风险、不可抗力风险及法 律文件风险收益特征表述与销售机构基金风险评级可能不一致的风险等。 本基金特有风险： 1、标的指数回报与股票市场平均回报偏离的风险 标的指数并不能完全代表整个股票市场。标的指数成份股的平均回报率与整个股票市场 的平均回报率可能存在偏离。 2、标的指数波动的风险 标的指数成份股的价格可能受到政治因素、经济因素、上市公司经营状况、投资人心理 和交易制度等各种因素的影响而波动，导致指数波动，从而使基金收益水平发生变化，产生 风险。 3、基金投资组合回报与标的指数回报偏离的风险及跟踪误差控制未达约定目标的风险 以下因素可能使基金投资组合的收益率与标的指数的收益率发生偏离，也可能使基金的 跟踪误差控制未达约定目标： (1)由于标的指数调整成份股或变更编制方法，使ET",
+            "托管费率": "个份额类别费用，且年金额为预估值，最 终实际金额以基金定期报告披露为准。 4/7 （三）基金运作综合费用测算 若投资者认购/申购本基金份额，在持有期间，投资者需支出的运作费率如下表： 基金运作综合费率（年化） 0.80% 注：基金管理费率、托管费率为基金现行费率，其他运作费用以最近一次基金年报披露的相 关数据为基准测算。 四、风险揭示与重要提示 （一）风险揭示 本基金不提供任何保证。投资者可能损失投资本金。 投资有风险，投资者购买基金时应认真阅读本基金的招募说明书（更新）等销售文件。 本基金面临的主要风险有本基金特有的风险、投资风险、运作风险、不可抗力风险及法 律文件风险收益特征表述与销售机构基金风险评级可能不一致的风险等。 本基金特有风险： 1、标的指数回报与股票市场平均回报偏离的风险 标的指数并不能完全代表整个股票市场。标的指数成份股的平均回报率与整个股票市场 的平均回报率可能存在偏离。 2、标的指数波动的风险 标的指数成份股的价格可能受到政治因素、经济因素、上市公司经营状况、投资人心理 和交易制度等各种因素的影响而波动，导致指数波动，从而使基金收益水平发生变化，产生 风险。 3、基金投资组合回报与标的指数回报偏离的风险及跟踪误差控制未达约定目标的风险 以下因素可能使基金投资组合的收益率与标的指数的收益率发生偏离，也可能使基金的 跟踪误差控制未达约定目标： (1)由于标的指数调整成份股或变更编制方法，使ETF基金在相",
+            "标的指数": "0个工作 日基金资产净值低于5000万元，基金管理人应当及时向中国证监会报 告，说明出现上述情况的原因并提出解决方案。 二、基金投资与净值表现 (一) 投资目标与投资策略 详见本基金招募说明书（更新）“四、基金的投资”。 投资目标 紧密跟踪标的指数，追求跟踪偏离度及跟踪误差的最小化。 本基金投资于标的指数成份股、备选成份股、境外交易的跟踪同一标 的指数的公募基金（包括ETF）、依法发行或上市的其他股票、固定收 投资范围 益类资产、银行存款、货币市场工具、股指期货等金融衍生品和法律 法规或中国证监会允许基金投资的其他金融工具，但须符合中国证监 1/7 会的相关规定。 如法律法规或监管机构以后允许基金投资其它品种，基金管理人在履 行适当程序后，可以将其纳入投资范围。 在建仓完成后，本基金投资于标的指数成份股、备选成份股的资产比 例不低于基金资产净值的90%。 本基金的标的指数为纳斯达克100指数（Nasdaq-100 Index）及其未来 可能发生的变更。 本基金主要采取完全复制策略，即按照标的指数的成份股构成及其权 重构建基金股票投资组合，并根据标的指数成份股及其权重的变动进 行相应调整。但因特殊情况（如成份股长期停牌、成份股发生变更、 成份股权重由于自由流通量发生变化、成份股公司行为、市场流动性 不足等）导致本基金管理人无法按照标的指数构成及权重进行同步调 整时，基金管理人将对投资组合进行优化，尽量降低跟踪误差。 在正常",
+            "投资目标": "当及时报告中国证监会；基 其他 金份额持有人数量连续20个工作日达不到200人，或连续20个工作 日基金资产净值低于5000万元，基金管理人应当及时向中国证监会报 告，说明出现上述情况的原因并提出解决方案。 二、基金投资与净值表现 (一) 投资目标与投资策略 详见本基金招募说明书（更新）“四、基金的投资”。 投资目标 紧密跟踪标的指数，追求跟踪偏离度及跟踪误差的最小化。 本基金投资于标的指数成份股、备选成份股、境外交易的跟踪同一标 的指数的公募基金（包括ETF）、依法发行或上市的其他股票、固定收 投资范围 益类资产、银行存款、货币市场工具、股指期货等金融衍生品和法律 法规或中国证监会允许基金投资的其他金融工具，但须符合中国证监 1/7 会的相关规定。 如法律法规或监管机构以后允许基金投资其它品种，基金管理人在履 行适当程序后，可以将其纳入投资范围。 在建仓完成后，本基金投资于标的指数成份股、备选成份股的资产比 例不低于基金资产净值的90%。 本基金的标的指数为纳斯达克100指数（Nasdaq-100 Index）及其未来 可能发生的变更。 本基金主要采取完全复制策略，即按照标的指数的成份股构成及其权 重构建基金股票投资组合，并根据标的指数成份股及其权重的变动进 行相应调整。但因特殊情况（如成份股长期停牌、成份股发生变更、 成份股权重由于自由流通量发生变化、成份股公司行为、市场流动性 不足等）导致本基金管理人无法按照标的指"
+          }
+        }
+      }
+    },
+    {
+      "code": "159941",
+      "basic": {
+        "source_url": "https://fundf10.eastmoney.com/jbgk_159941.html",
+        "raw": {
+          "path": "data/raw/carrier/159941_eastmoney_basic.html",
+          "bytes": 48933,
+          "sha256": "d22597b2a7c3244442bac81aa4d724256bf4c9df62427ed27017273c8895752c",
+          "cache_reused": true
+        },
+        "fund_full_name": "广发纳斯达克100交易型开放式指数证券投资基金",
+        "fund_short_name": "纳指ETF广发",
+        "fund_type": "指数型-海外股票",
+        "issue_date": "2015年05月20日",
+        "inception_and_initial_scale": "2015年06月10日 / 2.631亿份",
+        "net_asset_scale": "276.25亿元（截止至：2026年03月31日）",
+        "share_scale": "224.0971亿份（截止至：2026年03月31日）",
+        "manager_company": "广发基金",
+        "trustee": "中国银行",
+        "management_fee_rate": 0.008,
+        "custody_fee_rate": 0.002,
+        "benchmark": "汇率调整后的纳斯达克100指数(Nasdaq-100 Index)收益率",
+        "tracking_index": "纳斯达克100指数"
+      },
+      "quote": {
+        "source_url": "https://push2.eastmoney.com/api/qt/stock/get",
+        "raw": {
+          "path": "data/raw/carrier/159941_eastmoney_quote.json",
+          "bytes": 182,
+          "sha256": "831fa6371716a69448f2a6fafb692ab37ae33d810f4223a09cfc26fc9378da7c",
+          "cache_reused": true
+        },
+        "code": "159941",
+        "name": "纳指ETF广发",
+        "latest_price_cny": 1.561,
+        "latest_volume_shares": null,
+        "latest_amount_cny": null,
+        "current_market_cap_cny": 35121579284.736
+      },
+      "market": {
+        "price_row_count": 2676,
+        "first_price_date": "2015-07-13",
+        "last_price_date": "2026-07-17",
+        "nav_row_count": 2671,
+        "first_nav_date": "2015-06-09",
+        "last_nav_date": "2026-07-15",
+        "same_label_price_nav_common_dates": 2103,
+        "latest_same_label_close_nav_gap": 0.10590631364562109,
+        "max_same_label_close_nav_gap": 2.917186986526454,
+        "min_same_label_close_nav_gap": -0.09311399346198468,
+        "average_amount_20d_cny": 1597480113.9605498,
+        "average_amount_60d_cny": 1886408664.3161001,
+        "latest_nav_subscription_status": "场内买入",
+        "latest_nav_redemption_status": "场内卖出",
+        "gap_limitation": "same-label close/NAV gap is not an intraday premium because QDII NAV has overseas-market timing lag",
+        "adjusted_unadjusted_date_match": true
+      },
+      "adjusted_price_manifest": {
+        "source_url": "http://push2his.eastmoney.com/api/qt/stock/kline/get",
+        "raw": {
+          "path": "data/raw/carrier/159941_eastmoney_kline_fqt1.json",
+          "bytes": 209098,
+          "sha256": "ec9050d17d0a4feb1713f40c7842eba6eeb6933e202064b7bf20e2ca4b6777ef",
+          "cache_reused": true
+        },
+        "row_count": 2676
+      },
+      "unadjusted_price_manifest": {
+        "source_url": "http://push2his.eastmoney.com/api/qt/stock/kline/get",
+        "raw": {
+          "path": "data/raw/carrier/159941_eastmoney_kline_fqt0.json",
+          "bytes": 209240,
+          "sha256": "deb42b19b6bf2562fa99afd9d5319844e03c69c7a8e29c829f76112035457cf4",
+          "cache_reused": true
+        },
+        "row_count": 2676
+      },
+      "nav_manifest": {
+        "source_url": "https://fund.eastmoney.com/pingzhongdata/159941.js?v=20260718",
+        "raw": {
+          "path": "data/raw/carrier/159941_eastmoney_pingzhongdata.js",
+          "bytes": 414007,
+          "sha256": "5dfa5e49aaf93a4afa624cba73b5b023b458ef6277cf58617b8c28ba8ebb79ee",
+          "cache_reused": true
+        },
+        "latest_status_source_url": "https://api.fund.eastmoney.com/f10/lsjz",
+        "latest_status_raw": {
+          "path": "data/raw/carrier/159941_eastmoney_nav_latest.json",
+          "bytes": 4220,
+          "sha256": "ac37ac1b30c6521409d32200cfc9e933bc10d81f80d406b2224ea4ac279e9f08",
+          "cache_reused": true
+        },
+        "row_count": 2671,
+        "reported_total_count": 2671
+      },
+      "official_sse": null
+    },
+    {
+      "code": "513300",
+      "basic": {
+        "source_url": "https://fundf10.eastmoney.com/jbgk_513300.html",
+        "raw": {
+          "path": "data/raw/carrier/513300_eastmoney_basic.html",
+          "bytes": 45503,
+          "sha256": "0056054deaa52f1a635b165b5e7c6eff0f655e05d922e6dd3aeff86a26eab38f",
+          "cache_reused": true
+        },
+        "fund_full_name": "华夏纳斯达克100交易型开放式指数证券投资基金(QDII)",
+        "fund_short_name": "纳斯达克ETF华夏",
+        "fund_type": "指数型-海外股票",
+        "issue_date": "2020年10月14日",
+        "inception_and_initial_scale": "2020年10月22日 / 7.072亿份",
+        "net_asset_scale": "105.26亿元（截止至：2026年03月31日）",
+        "share_scale": "51.4942亿份（截止至：2026年03月31日）",
+        "manager_company": "华夏基金",
+        "trustee": "工商银行",
+        "management_fee_rate": 0.006,
+        "custody_fee_rate": 0.002,
+        "benchmark": "纳斯达克100指数收益率",
+        "tracking_index": "纳斯达克100指数"
+      },
+      "quote": {
+        "source_url": "https://push2.eastmoney.com/api/qt/stock/get",
+        "raw": {
+          "path": "data/raw/carrier/513300_eastmoney_quote.json",
+          "bytes": 194,
+          "sha256": "0c2d7f3b45d501b7aada1bb0d305327a17941ab07dca0c338d7c585b03828828",
+          "cache_reused": true
+        },
+        "code": "513300",
+        "name": "纳斯达克ETF华夏",
+        "latest_price_cny": 2.567,
+        "latest_volume_shares": null,
+        "latest_amount_cny": null,
+        "current_market_cap_cny": 13382209813.248001
+      },
+      "market": {
+        "price_row_count": 1382,
+        "first_price_date": "2020-11-05",
+        "last_price_date": "2026-07-17",
+        "nav_row_count": 1389,
+        "first_nav_date": "2020-10-21",
+        "last_nav_date": "2026-07-15",
+        "same_label_price_nav_common_dates": 1088,
+        "latest_same_label_close_nav_gap": 0.09912119354179438,
+        "max_same_label_close_nav_gap": 0.1295641225493136,
+        "min_same_label_close_nav_gap": -0.06603107344632764,
+        "average_amount_20d_cny": 438796158.6,
+        "average_amount_60d_cny": 633334852.7333333,
+        "latest_nav_subscription_status": "场内买入",
+        "latest_nav_redemption_status": "场内卖出",
+        "gap_limitation": "same-label close/NAV gap is not an intraday premium because QDII NAV has overseas-market timing lag",
+        "adjusted_unadjusted_date_match": true
+      },
+      "adjusted_price_manifest": {
+        "source_url": "http://push2his.eastmoney.com/api/qt/stock/kline/get",
+        "raw": {
+          "path": "data/raw/carrier/513300_eastmoney_kline_fqt1.json",
+          "bytes": 110693,
+          "sha256": "d13ef25f44d4a206564e4bdd934b4c5f157f0aec6ac455cdfcabe279b5288d4e",
+          "cache_reused": true
+        },
+        "row_count": 1382
+      },
+      "unadjusted_price_manifest": {
+        "source_url": "http://push2his.eastmoney.com/api/qt/stock/kline/get",
+        "raw": {
+          "path": "data/raw/carrier/513300_eastmoney_kline_fqt0.json",
+          "bytes": 110693,
+          "sha256": "936c7e50ffa92c44a3d17d1cf701c1bbac989d1f2b5e8f3eeb0faf9c300708e6",
+          "cache_reused": true
+        },
+        "row_count": 1382
+      },
+      "nav_manifest": {
+        "source_url": "https://fund.eastmoney.com/pingzhongdata/513300.js?v=20260718",
+        "raw": {
+          "path": "data/raw/carrier/513300_eastmoney_pingzhongdata.js",
+          "bytes": 219039,
+          "sha256": "a84ebb5337f40e3de8118bf540b9eb4df9e842f16bf45768321ab91651f81cef",
+          "cache_reused": true
+        },
+        "latest_status_source_url": "https://api.fund.eastmoney.com/f10/lsjz",
+        "latest_status_raw": {
+          "path": "data/raw/carrier/513300_eastmoney_nav_latest.json",
+          "bytes": 4219,
+          "sha256": "6c027a02854b1b18ebd677f8059a2a6d54384cd3ccb9f7838fefb3de09059ecf",
+          "cache_reused": true
+        },
+        "row_count": 1389,
+        "reported_total_count": 1389
+      },
+      "official_sse": {
+        "overview_source_url": "https://query.sse.com.cn/commonSoaQuery.do?isPagination=false&sqlId=FUND_LIST&fundType=&fundCode=513300",
+        "overview_raw": {
+          "path": "data/raw/carrier/513300_sse_overview.json",
+          "bytes": 1188,
+          "sha256": "bba698cc3527c4fbd13ff5a264db62453780139b67ba4da80233ca4852b1d6aa"
+        },
+        "overview": {
+          "listingDate": "20201105",
+          "LAW_FIRM": "",
+          "CONTACT_MOBILE": "",
+          "subClass": "33",
+          "fundManager": "赵宗庭",
+          "companyName": "华夏基金管理有限公司",
+          "INDEX_NAME": "纳斯达克100指数",
+          "fundAbbr": "纳斯达克",
+          "fundType": "00",
+          "fundCode": "513300",
+          "INDEX_CODE": "NDX",
+          "secNameFull": "纳斯达克ETF华夏",
+          "TRUSTEE_NAME": "中国工商银行股份有限公司"
+        },
+        "scale_source_url": "https://query.sse.com.cn/commonQuery.do?isPagination=false&sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_SEARCH_L&SEC_CODE=513300&STAT_DATE=2026-07-17",
+        "scale_raw": {
+          "path": "data/raw/carrier/513300_sse_scale.json",
+          "bytes": 670,
+          "sha256": "f38dbef55033e5cfa8cc1720722318c643acf1e94a203641fc0e7eee347d0372"
+        },
+        "scale": {
+          "STAT_DATE": "2026-07-17",
+          "ETF_TYPE": "跨境",
+          "SEC_CODE": "513300",
+          "SEC_NAME": "纳斯达克",
+          "TOT_VOL": "521692.1",
+          "FUND_EXPANSION_ABBR": "纳斯达克ETF华夏"
+        },
+        "announcements_source_url": "https://query.sse.com.cn/commonQuery.do?isPagination=true&pageHelp.pageSize=200&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&type=inParams&sqlId=COMMON_PL_JJXX_JJGG_L&TITLE=&SECURITY_CODE=513300&ORG_BULLETIN_TYPE=&OTHER_TYPE=&START_DATE=2025-01-01&END_DATE=2026-07-18",
+        "announcements_raw": {
+          "path": "data/raw/carrier/513300_sse_announcements.json",
+          "bytes": 134464,
+          "sha256": "58b3b995020345b2f086235600d7f5fea605507730d4b9356eba785945b6da8e"
+        },
+        "announcement_count_returned": 200,
+        "premium_warning_count_since_2025": 183,
+        "latest_premium_warning": {
+          "date": "2026-07-17",
+          "title": "华夏纳斯达克100交易型开放式指数证券投资基金（QDII）午间收盘二级市场交易价格溢价风险提示公告",
+          "source_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-07-17/513300_20260717_AMAT.pdf",
+          "raw": {
+            "path": "data/raw/carrier/513300_latest_premium_warning.pdf",
+            "bytes": 276258,
+            "sha256": "27e8b921fea87b9c2bced002df33a606421f12fdc75ec2b8918b3cab6052462b"
+          },
+          "excerpt": "华夏纳斯达克 100交易型开放式指数证券投资基金（QDII）午间收盘二级市场 交易价格溢价风险提示公告 截至 2026 年 7 月 17日上海证券交易所午间收盘，华夏基金管理有限公 司（以下简称“本公司”）旗下华夏纳斯达克 100交易型开放式指数证券投资 基金（QDII）（扩位简称：纳斯达克ETF华夏，交易代码：513300，以下简称 “本基金”）二级市场交易价格明显高于基金份额参考净值，出现较大幅度溢 价。特此提示投资者关注二级市场交易价格溢价风险，投资者如果盲目投资， 可能遭受重大损失。若本基金后续二级市场交易价格溢价幅度未有效回落，本 基金有权采取向上海证券交易所申请盘中临时停牌、延长停牌时间等措施以向 市场警示风险。为保护投资者利益，本公司特向投资者提示如下： 一、本基金为交易型开放式基金，投资者可在二级市场交易本基金，也可 以申购、赎回本基金。本基金二级市场的交易价格，除了有基金份额净值变化 的风险外，还会受到市场供求关系、系统性风险、流动性风险等其他因素的影 响，可能使投资人面临损失。 二、截至目前，本基金运作正常且无应披露而未披露的重大信息，基金管 理人将严格按照法律法规及基金合同的规定进行投资运作，履行信息披露义 务。 风险提示：基金管理人承诺以诚实信用、勤勉尽责的原则管理和运用基金 资产，但不保证基金一定盈利，也不保证最低收益。基金的过往业绩及其净值 高低并不预示其未来业绩表现。基金管理人提醒投资者基金投资的“买者自 负”原则，在做出投资决策后，基金运营状况与基金净值变化引致的投资风 险，由投资者自行负担。投资者在投资基金之前，请仔细阅读本基金的基金合 同、招募说明书、基金产品资料概要等法律文件，全面认识基金的风险收益特 征和产品特性，充分考虑自身的风险承受能力，在了解产品情况、听取销售机 构适当性匹配意见的基础上，理性判断市场，谨慎做出投资决策。基金具体风 险评级结果以销售机构提供的评级结果为准。 特此公告 华夏基金管理有限公司 二〇二六年七月十七日"
+        },
+        "product_summary_query_source_url": "https://query.sse.com.cn/commonQuery.do?isPagination=true&pageHelp.pageSize=50&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&type=inParams&sqlId=COMMON_PL_JJXX_JJGG_L&TITLE=%E5%9F%BA%E9%87%91%E4%BA%A7%E5%93%81%E8%B5%84%E6%96%99%E6%A6%82%E8%A6%81&SECURITY_CODE=513300&ORG_BULLETIN_TYPE=&OTHER_TYPE=&START_DATE=2024-01-01&END_DATE=2026-07-18",
+        "product_summary_query_raw": {
+          "path": "data/raw/carrier/513300_sse_product_summary_query.json",
+          "bytes": 3576,
+          "sha256": "7c907448612a82beab43ab3651100eed6c6be5c637a1185fe58bd859b8aee32e"
+        },
+        "product_summary_count": 5,
+        "latest_product_summary": {
+          "date": "2026-05-29",
+          "title": "华夏纳斯达克100交易型开放式指数证券投资基金（QDII）基金产品资料概要更新",
+          "source_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-05-29/513300_20260529_QAS5.pdf",
+          "raw": {
+            "path": "data/raw/carrier/513300_latest_product_summary.pdf",
+            "bytes": 202119,
+            "sha256": "657160a8e7e6d70d1d424e83e380a37246153fff9727f927ebf2f045bb36ca2a"
+          },
+          "keyword_evidence": {
+            "管理费率": "息披露费可能与预估值存在差异， 最终实际金额以基金定期报告披露为准。 (三) 基金运作综合费用测算 若投资者认购/申购本基金份额，在持有期间，投资者需支出的运作费率如下表： 基金运作综合费率（年化） 0.80% 注：①基金运作综合费率=固定管理费率+托管费率+销售服务费率（若有）+其他运作费 用合计占基金每日平均资产净值的比例（年化），以百分比形式列示，保留到小数点后2 位。基金运作综合费用包含由基金资产承担的费用，如管理费、托管费、销售服务费（若 有）、审计费用、信息披露费、银行间账户维护费、银行汇划费等费用，不包括基金交 易产生的证券交易费用、税金及附加、信用减值损失（若有）等。审计费用、信息披露 费、银行间账户维护费、银行汇划费等其他运作费用，根据最近一次基金年报披露的其 他费用金额，除以基金每日平均资产净值计算年费率。基金每日平均资产净值=基金每日 资产净值合计/当年天数（保留两位小数，按当年自然天数计算，当年成立的基金，按当 年实际运作天数计算）。 4 / 6 ②基金管理费率、托管费率、销售服务费率（若有）为基金现行费率，其他运作费用以 最近一次基金年报披露的相关数据为基准测算。 ③其他运作费用合计占基金每日平均资产净值的比例（年化）系根据历史数据测算，计 算结果受基金日均规模影响，实际年化费率与测算数据可能存在差异，敬请投资者留意。 ④自 2025 年3月21日起，指数许可使用费由基金管理人承担，不从基金财产",
+            "托管费率": "能与预估值存在差异， 最终实际金额以基金定期报告披露为准。 (三) 基金运作综合费用测算 若投资者认购/申购本基金份额，在持有期间，投资者需支出的运作费率如下表： 基金运作综合费率（年化） 0.80% 注：①基金运作综合费率=固定管理费率+托管费率+销售服务费率（若有）+其他运作费 用合计占基金每日平均资产净值的比例（年化），以百分比形式列示，保留到小数点后2 位。基金运作综合费用包含由基金资产承担的费用，如管理费、托管费、销售服务费（若 有）、审计费用、信息披露费、银行间账户维护费、银行汇划费等费用，不包括基金交 易产生的证券交易费用、税金及附加、信用减值损失（若有）等。审计费用、信息披露 费、银行间账户维护费、银行汇划费等其他运作费用，根据最近一次基金年报披露的其 他费用金额，除以基金每日平均资产净值计算年费率。基金每日平均资产净值=基金每日 资产净值合计/当年天数（保留两位小数，按当年自然天数计算，当年成立的基金，按当 年实际运作天数计算）。 4 / 6 ②基金管理费率、托管费率、销售服务费率（若有）为基金现行费率，其他运作费用以 最近一次基金年报披露的相关数据为基准测算。 ③其他运作费用合计占基金每日平均资产净值的比例（年化）系根据历史数据测算，计 算结果受基金日均规模影响，实际年化费率与测算数据可能存在差异，敬请投资者留意。 ④自 2025 年3月21日起，指数许可使用费由基金管理人承担，不从基金财产中列支。 ",
+            "标的指数": "个开放日 开始担任本基金 2020-10-22 基金经理的日期 基金经理 赵宗庭 证券从业日期 2008-06-27 其他 场内简称：纳斯达克（扩位证券简称：纳斯达克ETF华夏） 二、基金投资与净值表现 (一) 投资目标与投资策略 紧密跟踪标的指数，追求跟踪偏离度和跟踪误差的最小化，本基金力争 投资目标 日均跟踪偏离度的绝对值不超过0.2%，年跟踪误差不超过2%。 本基金的标的指数为纳斯达克100指数。本基金主要投资于标的指数成 份股、备选成份股。此外，为更好地实现投资目标，本基金可参与其他 境外市场投资工具和境内市场投资工具投资。 境外市场投资工具包括已与中国证监会签署双边监管合作谅解备忘录 的国家或地区证券监管机构登记注册的公募基金(包括交易型开放式基 金(ETF))；已与中国证监会签署双边监管合作谅解备忘录的国家或地区 证券市场挂牌交易的普通股、优先股、全球存托凭证和美国存托凭证、 投资范围 房地产信托凭证；政府债券、公司债券、可转换债券、住房按揭支持证 券、资产支持证券以及经中国证监会认可的国际金融组织发行的证券； 银行存款、可转让存单、银行承兑汇票、银行票据、商业票据、回购协 议、短期政府债券等货币市场工具；与固定收益、股权、信用、商品指 数、基金等标的物挂钩的结构性投资产品；远期合约、互换及经中国证 监会认可的境外交易所上市交易的权证、期权、期货等金融衍生产品； 以及法律法规或中国证监会允许基金投资的其他金融",
+            "投资目标": "式 普通开放式 开放频率 每个开放日 开始担任本基金 2020-10-22 基金经理的日期 基金经理 赵宗庭 证券从业日期 2008-06-27 其他 场内简称：纳斯达克（扩位证券简称：纳斯达克ETF华夏） 二、基金投资与净值表现 (一) 投资目标与投资策略 紧密跟踪标的指数，追求跟踪偏离度和跟踪误差的最小化，本基金力争 投资目标 日均跟踪偏离度的绝对值不超过0.2%，年跟踪误差不超过2%。 本基金的标的指数为纳斯达克100指数。本基金主要投资于标的指数成 份股、备选成份股。此外，为更好地实现投资目标，本基金可参与其他 境外市场投资工具和境内市场投资工具投资。 境外市场投资工具包括已与中国证监会签署双边监管合作谅解备忘录 的国家或地区证券监管机构登记注册的公募基金(包括交易型开放式基 金(ETF))；已与中国证监会签署双边监管合作谅解备忘录的国家或地区 证券市场挂牌交易的普通股、优先股、全球存托凭证和美国存托凭证、 投资范围 房地产信托凭证；政府债券、公司债券、可转换债券、住房按揭支持证 券、资产支持证券以及经中国证监会认可的国际金融组织发行的证券； 银行存款、可转让存单、银行承兑汇票、银行票据、商业票据、回购协 议、短期政府债券等货币市场工具；与固定收益、股权、信用、商品指 数、基金等标的物挂钩的结构性投资产品；远期合约、互换及经中国证 监会认可的境外交易所上市交易的权证、期权、期货等金融衍生产品； 以及法律法规或中国"
+          }
+        }
+      }
+    },
+    {
+      "code": "513110",
+      "basic": {
+        "source_url": "https://fundf10.eastmoney.com/jbgk_513110.html",
+        "raw": {
+          "path": "data/raw/carrier/513110_eastmoney_basic.html",
+          "bytes": 55052,
+          "sha256": "bce402a78194fd27ea617eeb49155cb06fa84979944203ed142a956eaccd47c6",
+          "cache_reused": true
+        },
+        "fund_full_name": "华泰柏瑞纳斯达克100交易型开放式指数证券投资基金(QDII)",
+        "fund_short_name": "纳指ETF华泰柏瑞",
+        "fund_type": "指数型-海外股票",
+        "issue_date": "2023年02月15日",
+        "inception_and_initial_scale": "2023年03月01日 / 5.714亿份",
+        "net_asset_scale": "39.62亿元（截止至：2026年03月31日）",
+        "share_scale": "21.0044亿份（截止至：2026年03月31日）",
+        "manager_company": "华泰柏瑞基金",
+        "trustee": "交通银行",
+        "management_fee_rate": 0.008,
+        "custody_fee_rate": 0.002,
+        "benchmark": "纳斯达克100指数收益率(使用估值汇率折算)",
+        "tracking_index": "纳斯达克100指数"
+      },
+      "quote": {
+        "source_url": "https://push2.eastmoney.com/api/qt/stock/get",
+        "raw": {
+          "path": "data/raw/carrier/513110_eastmoney_quote.json",
+          "bytes": 186,
+          "sha256": "ae7ae29494e38864078033cc1e444302fcb44a03ba8aca3a30a1ce9354f990c1",
+          "cache_reused": true
+        },
+        "code": "513110",
+        "name": "纳指ETF华泰柏瑞",
+        "latest_price_cny": 2.352,
+        "latest_volume_shares": null,
+        "latest_amount_cny": null,
+        "current_market_cap_cny": 5100159138.816
+      },
+      "market": {
+        "price_row_count": 807,
+        "first_price_date": "2023-03-20",
+        "last_price_date": "2026-07-17",
+        "nav_row_count": 814,
+        "first_nav_date": "2023-02-28",
+        "last_nav_date": "2026-07-15",
+        "same_label_price_nav_common_dates": 633,
+        "latest_same_label_close_nav_gap": 0.08945969884853855,
+        "max_same_label_close_nav_gap": 0.10631243729005813,
+        "min_same_label_close_nav_gap": -0.062421659563800413,
+        "average_amount_20d_cny": 271856419.1,
+        "average_amount_60d_cny": 335618344.01666665,
+        "latest_nav_subscription_status": "场内买入",
+        "latest_nav_redemption_status": "场内卖出",
+        "gap_limitation": "same-label close/NAV gap is not an intraday premium because QDII NAV has overseas-market timing lag",
+        "adjusted_unadjusted_date_match": true
+      },
+      "adjusted_price_manifest": {
+        "source_url": "http://push2his.eastmoney.com/api/qt/stock/kline/get",
+        "raw": {
+          "path": "data/raw/carrier/513110_eastmoney_kline_fqt1.json",
+          "bytes": 64416,
+          "sha256": "3555876828bb8bbf21bceb78d3d406dbbeba03190b9cd241c04c440b397fc353",
+          "cache_reused": true
+        },
+        "row_count": 807
+      },
+      "unadjusted_price_manifest": {
+        "source_url": "http://push2his.eastmoney.com/api/qt/stock/kline/get",
+        "raw": {
+          "path": "data/raw/carrier/513110_eastmoney_kline_fqt0.json",
+          "bytes": 64416,
+          "sha256": "3555876828bb8bbf21bceb78d3d406dbbeba03190b9cd241c04c440b397fc353",
+          "cache_reused": true
+        },
+        "row_count": 807
+      },
+      "nav_manifest": {
+        "source_url": "https://fund.eastmoney.com/pingzhongdata/513110.js?v=20260718",
+        "raw": {
+          "path": "data/raw/carrier/513110_eastmoney_pingzhongdata.js",
+          "bytes": 133593,
+          "sha256": "5cae8ee047fdd17ebef6c86fedb2e3582000e33ec9446f75bd82824fea664125",
+          "cache_reused": true
+        },
+        "latest_status_source_url": "https://api.fund.eastmoney.com/f10/lsjz",
+        "latest_status_raw": {
+          "path": "data/raw/carrier/513110_eastmoney_nav_latest.json",
+          "bytes": 4223,
+          "sha256": "84511c043a7233d3424e1ff7d01fd4fffe9a4df7357afef60541eabe12d7ceb8",
+          "cache_reused": true
+        },
+        "row_count": 814,
+        "reported_total_count": 814
+      },
+      "official_sse": {
+        "overview_source_url": "https://query.sse.com.cn/commonSoaQuery.do?isPagination=false&sqlId=FUND_LIST&fundType=&fundCode=513110",
+        "overview_raw": {
+          "path": "data/raw/carrier/513110_sse_overview.json",
+          "bytes": 1200,
+          "sha256": "e242418b2f5302c0507f57e1328c726d47a9087aec33eb8808e8c949bf999efb"
+        },
+        "overview": {
+          "listingDate": "20230320",
+          "LAW_FIRM": "",
+          "CONTACT_MOBILE": "",
+          "subClass": "33",
+          "fundManager": "柳军、李沐阳",
+          "companyName": "华泰柏瑞基金管理有限公司",
+          "INDEX_NAME": "纳斯达克100指数",
+          "fundAbbr": "纳指100",
+          "fundType": "00",
+          "fundCode": "513110",
+          "INDEX_CODE": "NDX",
+          "secNameFull": "纳指ETF华泰柏瑞",
+          "TRUSTEE_NAME": "交通银行股份有限公司"
+        },
+        "scale_source_url": "https://query.sse.com.cn/commonQuery.do?isPagination=false&sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_SEARCH_L&SEC_CODE=513110&STAT_DATE=2026-07-17",
+        "scale_raw": {
+          "path": "data/raw/carrier/513110_sse_scale.json",
+          "bytes": 667,
+          "sha256": "9cdf987bd6636f3fd55a832aa67b98336cc690cab835229336933bfa9c05f3cd"
+        },
+        "scale": {
+          "STAT_DATE": "2026-07-17",
+          "ETF_TYPE": "跨境",
+          "SEC_CODE": "513110",
+          "SEC_NAME": "纳指100",
+          "TOT_VOL": "217043.5",
+          "FUND_EXPANSION_ABBR": "纳指ETF华泰柏瑞"
+        },
+        "announcements_source_url": "https://query.sse.com.cn/commonQuery.do?isPagination=true&pageHelp.pageSize=200&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&type=inParams&sqlId=COMMON_PL_JJXX_JJGG_L&TITLE=&SECURITY_CODE=513110&ORG_BULLETIN_TYPE=&OTHER_TYPE=&START_DATE=2025-01-01&END_DATE=2026-07-18",
+        "announcements_raw": {
+          "path": "data/raw/carrier/513110_sse_announcements.json",
+          "bytes": 149894,
+          "sha256": "b98bf4fbf1cee36ec2e0a8d2b88325be800866bdb0391e8696f88d441ba2d9c8"
+        },
+        "announcement_count_returned": 200,
+        "premium_warning_count_since_2025": 189,
+        "latest_premium_warning": {
+          "date": "2026-07-17",
+          "title": "华泰柏瑞基金管理有限公司关于华泰柏瑞纳斯达克100交易型开放式指数证券投资基金（QDII）二级市场交易价格溢价风险提示公告",
+          "source_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-07-17/513110_20260717_XPRF.pdf",
+          "raw": {
+            "path": "data/raw/carrier/513110_latest_premium_warning.pdf",
+            "bytes": 113665,
+            "sha256": "dd18fbe33f0f2c1e1d2a2d48167e4ae46aca2ca04fec6b74fe461bc39ad47e26"
+          },
+          "excerpt": "华泰柏瑞基金管理有限公司 关于华泰柏瑞纳斯达克 100 交易型开放式指数证券投资基金（QDII） 二级市场交易价格溢价风险提示公告 近期，华泰柏瑞基金管理有限公司（以下简称“本公司”）旗下华泰柏瑞纳斯达克100 交易型开放式指数证券投资基金（QDII）（扩位证券简称：纳指ETF华泰柏瑞，交易代码： 513110，以下简称“本基金”）二级市场交易价格明显高于基金份额参考净值，出现较大 幅度溢价。特此提示投资者关注二级市场交易价格溢价风险，投资者如果盲目投资，可能 遭受重大损失。若本基金后续二级市场交易价格溢价幅度未有效回落，本基金有权采取向 上海证券交易所申请盘中临时停牌、延长停牌时间等措施以向市场警示风险，具体以届时 公告为准。 本公司特向投资者提示如下： 一、本基金为交易型开放式基金，投资者可在二级市场交易本基金，也可以申购、赎回 本基金。本基金二级市场的交易价格，除了有基金份额净值变化的风险外，还会受 到市场供求关系、系统性风险、流动性风险等其他因素的影响，可能使投资人面临 损失。 二、本基金为QDII基金，通过QDII投资额度投资于境外市场将受到额度制约，外汇额 度、市场波动等因素均会影响本基金的折溢价，折溢价水平的变化也会对投资者的 实际投资收益产生影响。敬请投资者关注二级市场交易价格溢价风险。 三、截至目前，本基金运作正常且无应披露而未披露的重大信息，基金管理人将严格按 照法律法规及基金合同的规定进行投资运作，履行信息披露义务。 风险提示： 基金管理人承诺以诚实信用、勤勉尽责的原则管理和运用基金资产，但不保证基金一定 盈利，也不保证最低收益。基金的过往业绩及其净值高低并不预示其未来业绩表现。基金 管理人提醒投资者基金投资的“买者自负”原则。 投资者投资本基金前应认真阅读基金合同、招募说明书等法律文件，了解拟投资基金的 风险收益特征，并根据自身投资目的、投资期限、投资经验、资产状况等判断基金是否和 投资者的风险承受能力相匹配。 特此公告。 华泰柏瑞基金管理有限公司 2026年7月17日"
+        },
+        "product_summary_query_source_url": "https://query.sse.com.cn/commonQuery.do?isPagination=true&pageHelp.pageSize=50&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&type=inParams&sqlId=COMMON_PL_JJXX_JJGG_L&TITLE=%E5%9F%BA%E9%87%91%E4%BA%A7%E5%93%81%E8%B5%84%E6%96%99%E6%A6%82%E8%A6%81&SECURITY_CODE=513110&ORG_BULLETIN_TYPE=&OTHER_TYPE=&START_DATE=2024-01-01&END_DATE=2026-07-18",
+        "product_summary_query_raw": {
+          "path": "data/raw/carrier/513110_sse_product_summary_query.json",
+          "bytes": 3636,
+          "sha256": "3536aa8cb887036190a39253b76a122f8ee193fb604e05b0fc6e325fd0b17e74"
+        },
+        "product_summary_count": 5,
+        "latest_product_summary": {
+          "date": "2026-03-18",
+          "title": "华泰柏瑞纳斯达克100交易型开放式指数证券投资基金（QDII）基金产品资料概要更新",
+          "source_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-03-18/513110_20260318_VEFR.pdf",
+          "raw": {
+            "path": "data/raw/carrier/513110_latest_product_summary.pdf",
+            "bytes": 284298,
+            "sha256": "22174548b18cf00ec8d54e2a0a61d94bd4961ddb786c790c45a29dcf7bd9a051"
+          },
+          "keyword_evidence": {
+            "管理费率": "体承担费用，非单个份额类别费用，且年金额为预估值，最终实际金额 以基金定期报告披露为准。 (三) 基金运作综合费用测算 若投资者认购/申购本基金份额，在持有期间，投资者需支出的运作费率如下表： 基金运作综合费率（年化） 1.04% 注：基金管理费率、托管费率、销售服务费率（若有）为基金现行费率，其他运作费用以最近一次基金年 报披露的相关数据为基准测算。 四、 风险揭示与重要提示 (一) 风险揭示 本基金不提供任何保证。投资者可能损失本金。 第 4页 共 5页 华泰柏瑞纳斯达克100交易型开放式指数证券投资基金（QDII）基金产品资料概要更新 投资有风险，投资者购买基金时应认真阅读本基金的《招募说明书》等销售文件。 投资于本基金的主要风险包括：标的指数回报与股票市场平均回报偏离的风险、标的指数波动的风险、 基金投资组合回报与标的指数回报偏离的风险、跟踪误差控制未达约定目标的风险、指数编制机构停止服 务的风险、成份股停牌的风险、标的指数变更的风险、基金份额二级市场交易价格折溢价的风险、参考IOPV 决策和IOPV计算错误的风险、退市风险、投资者申购和赎回失败的风险、基金管理人代理申赎投资者买券 卖券的风险、第三方机构服务的风险、管理风险与操作风险、技术风险、流动性风险、境内资产支持证券 的投资风险、股指期货的投资风险、股票期权投资风险、国债期货的投资风险、存托凭证投资风险、参与 境内融资及转融通业务的风险、海外投资风险、会计",
+            "托管费率": "，非单个份额类别费用，且年金额为预估值，最终实际金额 以基金定期报告披露为准。 (三) 基金运作综合费用测算 若投资者认购/申购本基金份额，在持有期间，投资者需支出的运作费率如下表： 基金运作综合费率（年化） 1.04% 注：基金管理费率、托管费率、销售服务费率（若有）为基金现行费率，其他运作费用以最近一次基金年 报披露的相关数据为基准测算。 四、 风险揭示与重要提示 (一) 风险揭示 本基金不提供任何保证。投资者可能损失本金。 第 4页 共 5页 华泰柏瑞纳斯达克100交易型开放式指数证券投资基金（QDII）基金产品资料概要更新 投资有风险，投资者购买基金时应认真阅读本基金的《招募说明书》等销售文件。 投资于本基金的主要风险包括：标的指数回报与股票市场平均回报偏离的风险、标的指数波动的风险、 基金投资组合回报与标的指数回报偏离的风险、跟踪误差控制未达约定目标的风险、指数编制机构停止服 务的风险、成份股停牌的风险、标的指数变更的风险、基金份额二级市场交易价格折溢价的风险、参考IOPV 决策和IOPV计算错误的风险、退市风险、投资者申购和赎回失败的风险、基金管理人代理申赎投资者买券 卖券的风险、第三方机构服务的风险、管理风险与操作风险、技术风险、流动性风险、境内资产支持证券 的投资风险、股指期货的投资风险、股票期权投资风险、国债期货的投资风险、存托凭证投资风险、参与 境内融资及转融通业务的风险、海外投资风险、会计核算风险、",
+            "标的指数": " 人或者基金资产净值低于 5000 万元情形的， 本基金将根据基金合同的约定进行基金财产清算并终止，而无需召开基金份额持有人 大会。 法律法规或中国证监会另有规定时，从其规定。 二、 基金投资与净值表现 (一) 投资目标与投资策略 紧密跟踪标的指数表现，追求跟踪偏离度和跟踪误差的最小化。本基金力争将日均跟踪 投资目标 偏离度控制在0.2%以内，年化跟踪误差控制在2%以内。 本基金主要投资于标的指数成份股和备选成份股（含存托凭证）。 为更好地实现投资目标，本基金还可投资于境外市场和境内市场依法发行的金融工具， 投资范围 其中境外市场投资工具包括在已与中国证监会签署双边监管合作谅解备忘录的国家或 地区证券监管机构登记注册的跟踪同一标的指数的公募基金（包括开放式基金和交易型 华泰柏瑞纳斯达克100交易型开放式指数证券投资基金（QDII）基金产品资料概要更新 开放式指数基金（ETF））；已与中国证监会签署双边监管合作谅解备忘录的国家或地区 证券市场挂牌交易的普通股、优先股、存托凭证（包括全球存托凭证、美国存托凭证等）、 房地产信托凭证；政府债券、公司债券、可转换债券、住房按揭支持证券、资产支持证 券等及经中国证监会认可的国际金融组织发行的证券；银行存款、可转让存单、银行承 兑汇票、银行票据、商业票据、回购协议、短期政府债券等货币市场工具；与固定收益、 股权、信用、商品指数、基金等标的物挂钩的结构性投资产品；远期合约、互换及经中 ",
+            "投资目标": "金份额持有人数量不满 200 人或者基金资产净值低于 5000 万元情形的， 本基金将根据基金合同的约定进行基金财产清算并终止，而无需召开基金份额持有人 大会。 法律法规或中国证监会另有规定时，从其规定。 二、 基金投资与净值表现 (一) 投资目标与投资策略 紧密跟踪标的指数表现，追求跟踪偏离度和跟踪误差的最小化。本基金力争将日均跟踪 投资目标 偏离度控制在0.2%以内，年化跟踪误差控制在2%以内。 本基金主要投资于标的指数成份股和备选成份股（含存托凭证）。 为更好地实现投资目标，本基金还可投资于境外市场和境内市场依法发行的金融工具， 投资范围 其中境外市场投资工具包括在已与中国证监会签署双边监管合作谅解备忘录的国家或 地区证券监管机构登记注册的跟踪同一标的指数的公募基金（包括开放式基金和交易型 华泰柏瑞纳斯达克100交易型开放式指数证券投资基金（QDII）基金产品资料概要更新 开放式指数基金（ETF））；已与中国证监会签署双边监管合作谅解备忘录的国家或地区 证券市场挂牌交易的普通股、优先股、存托凭证（包括全球存托凭证、美国存托凭证等）、 房地产信托凭证；政府债券、公司债券、可转换债券、住房按揭支持证券、资产支持证 券等及经中国证监会认可的国际金融组织发行的证券；银行存款、可转让存单、银行承 兑汇票、银行票据、商业票据、回购协议、短期政府债券等货币市场工具；与固定收益、 股权、信用、商品指数、基金等标的物挂钩的结构性投资"
+          }
+        }
+      }
+    },
+    {
+      "code": "513500",
+      "basic": {
+        "source_url": "https://fundf10.eastmoney.com/jbgk_513500.html",
+        "raw": {
+          "path": "data/raw/carrier/513500_eastmoney_basic.html",
+          "bytes": 48690,
+          "sha256": "fc12e8f3918c6c942efc3a2e5b6a8a148bde351aa506b42441df223f3a3c2eac",
+          "cache_reused": true
+        },
+        "fund_full_name": "博时标普500交易型开放式指数证券投资基金",
+        "fund_short_name": "标普500ETF博时",
+        "fund_type": "指数型-海外股票",
+        "issue_date": "2013年11月04日",
+        "inception_and_initial_scale": "2013年12月05日 / 5.650亿份",
+        "net_asset_scale": "209.41亿元（截止至：2026年03月31日）",
+        "share_scale": "98.1064亿份（截止至：2026年03月31日）",
+        "manager_company": "博时基金",
+        "trustee": "工商银行",
+        "management_fee_rate": 0.006,
+        "custody_fee_rate": 0.002,
+        "benchmark": "标普500指数(S&P 500 Index(NTR,Net total Return))(经估值汇率调整,以人民币计价)",
+        "tracking_index": "标准普尔500指数"
+      },
+      "quote": {
+        "source_url": "https://push2.eastmoney.com/api/qt/stock/get",
+        "raw": {
+          "path": "data/raw/carrier/513500_eastmoney_quote.json",
+          "bytes": 185,
+          "sha256": "d332c02c8ade96b68fd84facc6b0efdf5c702e457890783342fd737c8c36fc2c",
+          "cache_reused": true
+        },
+        "code": "513500",
+        "name": "标普500ETF博时",
+        "latest_price_cny": 2.503,
+        "latest_volume_shares": null,
+        "latest_amount_cny": null,
+        "current_market_cap_cny": 25176772395.776
+      },
+      "market": {
+        "price_row_count": 3038,
+        "first_price_date": "2014-01-15",
+        "last_price_date": "2026-07-17",
+        "nav_row_count": 2969,
+        "first_nav_date": "2013-12-04",
+        "last_nav_date": "2026-07-15",
+        "same_label_price_nav_common_dates": 2348,
+        "latest_same_label_close_nav_gap": 0.05941657714238491,
+        "max_same_label_close_nav_gap": 0.9642344153978739,
+        "min_same_label_close_nav_gap": -0.06283280085197018,
+        "average_amount_20d_cny": 384349439.1,
+        "average_amount_60d_cny": 391932571.51666665,
+        "latest_nav_subscription_status": "场内买入",
+        "latest_nav_redemption_status": "场内卖出",
+        "gap_limitation": "same-label close/NAV gap is not an intraday premium because QDII NAV has overseas-market timing lag",
+        "adjusted_unadjusted_date_match": true
+      },
+      "adjusted_price_manifest": {
+        "source_url": "http://push2his.eastmoney.com/api/qt/stock/kline/get",
+        "raw": {
+          "path": "data/raw/carrier/513500_eastmoney_kline_fqt1.json",
+          "bytes": 239050,
+          "sha256": "fc2aea7c69ea6f0be8bc26e6a3b3da05d7900e6fd13300f6f965c4df42a0c51f",
+          "cache_reused": true
+        },
+        "row_count": 3038
+      },
+      "unadjusted_price_manifest": {
+        "source_url": "http://push2his.eastmoney.com/api/qt/stock/kline/get",
+        "raw": {
+          "path": "data/raw/carrier/513500_eastmoney_kline_fqt0.json",
+          "bytes": 239143,
+          "sha256": "6631cbeb2caddb39272a9ea9f70f69cd61ff7882d186e2ffec9c64a817050ccb",
+          "cache_reused": true
+        },
+        "row_count": 3038
+      },
+      "nav_manifest": {
+        "source_url": "https://fund.eastmoney.com/pingzhongdata/513500.js?v=20260718",
+        "raw": {
+          "path": "data/raw/carrier/513500_eastmoney_pingzhongdata.js",
+          "bytes": 460982,
+          "sha256": "a3dbc96b1ae98389075abc94ac9b255f9c9a6b69d1b66c40da2e48e5da89ef7c",
+          "cache_reused": true
+        },
+        "latest_status_source_url": "https://api.fund.eastmoney.com/f10/lsjz",
+        "latest_status_raw": {
+          "path": "data/raw/carrier/513500_eastmoney_nav_latest.json",
+          "bytes": 4219,
+          "sha256": "8d6f5b9af6d79176ffae7fabbe9d573bf50cf5076400432c28a3657e70b087a2",
+          "cache_reused": true
+        },
+        "row_count": 2969,
+        "reported_total_count": 2969
+      },
+      "official_sse": {
+        "overview_source_url": "https://query.sse.com.cn/commonSoaQuery.do?isPagination=false&sqlId=FUND_LIST&fundType=&fundCode=513500",
+        "overview_raw": {
+          "path": "data/raw/carrier/513500_sse_overview.json",
+          "bytes": 1170,
+          "sha256": "3d37b039d36f1f3f58ec5f642a50f4ea124018f7f3c9780f33277655606f1aff"
+        },
+        "overview": {
+          "listingDate": "20140115",
+          "LAW_FIRM": "",
+          "CONTACT_MOBILE": "",
+          "subClass": "33",
+          "fundManager": "万琼",
+          "companyName": "博时基金管理有限公司",
+          "INDEX_NAME": "标准普尔500指数",
+          "fundAbbr": "标普500",
+          "fundType": "00",
+          "fundCode": "513500",
+          "INDEX_CODE": "SPX",
+          "secNameFull": "标普500ETF博时",
+          "TRUSTEE_NAME": "中国工商银行股份有限公司"
+        },
+        "scale_source_url": "https://query.sse.com.cn/commonQuery.do?isPagination=false&sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_SEARCH_L&SEC_CODE=513500&STAT_DATE=2026-07-17",
+        "scale_raw": {
+          "path": "data/raw/carrier/513500_sse_scale.json",
+          "bytes": 666,
+          "sha256": "4cb462bb0819e379210b12ae91d60821c323e44931a40178da3de903c02d0172"
+        },
+        "scale": {
+          "STAT_DATE": "2026-07-17",
+          "ETF_TYPE": "跨境",
+          "SEC_CODE": "513500",
+          "SEC_NAME": "标普500",
+          "TOT_VOL": "1006063.86",
+          "FUND_EXPANSION_ABBR": "标普500ETF博时"
+        },
+        "announcements_source_url": "https://query.sse.com.cn/commonQuery.do?isPagination=true&pageHelp.pageSize=200&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&type=inParams&sqlId=COMMON_PL_JJXX_JJGG_L&TITLE=&SECURITY_CODE=513500&ORG_BULLETIN_TYPE=&OTHER_TYPE=&START_DATE=2025-01-01&END_DATE=2026-07-18",
+        "announcements_raw": {
+          "path": "data/raw/carrier/513500_sse_announcements.json",
+          "bytes": 116342,
+          "sha256": "d185b238f7ba84c8a1b8cd9804dbd2ef8fbb786672829c2c0ab4f61acd1246ca"
+        },
+        "announcement_count_returned": 200,
+        "premium_warning_count_since_2025": 181,
+        "latest_premium_warning": {
+          "date": "2026-07-17",
+          "title": "博时标普500交易型开放式指数证券投资基金溢价风险提示公告",
+          "source_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-07-17/513500_20260717_R6BM.pdf",
+          "raw": {
+            "path": "data/raw/carrier/513500_latest_premium_warning.pdf",
+            "bytes": 67210,
+            "sha256": "de6b40fc1cc5b79226ad03eb67b5d84079483d5ae59735f6ecac9a4c2ce813d3"
+          },
+          "excerpt": "博时标普 500交易型开放式指数证券投资基金溢价风险提示 公告 近期，博时基金管理有限公司（以下简称“基金管理人”）旗下博时标普 500交易型开放式指数证券投资基金（以下简称“本基金”，扩位简称：标普500ETF 博时，交易所代码：513500）在二级市场的交易价格出现较大幅度的溢价，交易 价格偏离基金份额参考净值的幅度较大。特此提示投资者关注二级市场交易价格 溢价风险，投资者如果盲目投资，可能遭受重大损失。若本基金后续二级市场 交易价格溢价幅度未有效回落，本基金有权采取向上海证券交易所申请盘中临 时停牌、延长停牌时间等措施以向市场警示风险，具体以届时公告为准。为保 护投资者利益，本公司特向投资者提示如下： 一、本基金二级市场的交易价格，除了有基金份额净值变化的风险外，还会 受到市场供求关系、系统性风险、流动性风险等其他因素的影响，可能使投资人 面临损失。 二、截至目前，本基金运作正常且无应披露而未披露的重大信息，基金管理 人将严格按照法律法规及基金合同的规定进行投资运作，履行信息披露义务。 风险提示：基金管理人承诺以诚实信用、勤勉尽责的原则管理和运用基金资 产，但不保证基金一定盈利，也不保证最低收益。投资者投资于基金时应认真阅 读基金的《基金合同》和《招募说明书》。敬请投资者注意投资风险。 特此公告。 博时基金管理有限公司 2026年7月17日"
+        },
+        "product_summary_query_source_url": "https://query.sse.com.cn/commonQuery.do?isPagination=true&pageHelp.pageSize=50&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&type=inParams&sqlId=COMMON_PL_JJXX_JJGG_L&TITLE=%E5%9F%BA%E9%87%91%E4%BA%A7%E5%93%81%E8%B5%84%E6%96%99%E6%A6%82%E8%A6%81&SECURITY_CODE=513500&ORG_BULLETIN_TYPE=&OTHER_TYPE=&START_DATE=2024-01-01&END_DATE=2026-07-18",
+        "product_summary_query_raw": {
+          "path": "data/raw/carrier/513500_sse_product_summary_query.json",
+          "bytes": 4002,
+          "sha256": "514b33738b635c7e2321ed0d202815692ff42948d0939fc04a26f5a7dfb99b80"
+        },
+        "product_summary_count": 6,
+        "latest_product_summary": {
+          "date": "2026-06-26",
+          "title": "博时标普500交易型开放式指数证券投资基金基金产品资料概要更新",
+          "source_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-06-26/513500_20260626_PDT5.pdf",
+          "raw": {
+            "path": "data/raw/carrier/513500_latest_product_summary.pdf",
+            "bytes": 930447,
+            "sha256": "d2fac0792a833fb71c5be594f6001a72a52e707d9c27117199ed30375b7c9435"
+          },
+          "keyword_evidence": {
+            "管理费率": "份额类别费用，且年金额为预估值，最终实际金额以 基金定期报告披露为准。 （三） 基金运作综合费用测算 若投资者认购/申购本基金份额，在持有期间，投资者需支出的运作费率如下表： 基金运作综合费率（年化） 基金运作综合费率 0.80% 注：基金管理费率、托管费率为基金现行费率，其他运作费用以最近一次基金年报披露的相关数据为基准测算。 四、风险揭示与重要提示 （一） 风险揭示 本基金不提供任何保证。投资者可能损失投资本金。 投资有风险，投资者购买基金时应认真阅读本基金的《招募说明书》等销售文件。 投资者应认真阅读《基金合同》、《招募说明书》等法律文件，及时关注本公司出具的适当性意见，各销售机构 关于适当性的意见不必然一致，本公司的适当性匹配意见并不表明对基金的风险和收益做出实质性判断或者保证。 基金合同中关于基金风险收益特征与基金风险等级因考虑因素不同而存在差异。投资者应了解基金的风险收益情况， 结合自身投资目的、期限、投资经验及风险承受能力谨慎决策并自行承担风险，不应采信不符合法律法规要求的销 售行为及违规宣传推介材料。 1、本基金的特有风险（1）指数化投资风险：1）标的指数相关风险：标的指数回报与股票市场平均回报偏离 的风险、标的指数波动的风险、指数编制的风险、标的指数变更的风险、指数编制机构停止服务的风险、跟踪误差 控制未达约定目标的风险、成份股停牌的风险、成份股退市的风险、指数许可到期的风险2）基金投资组合回报与 标的",
+            "托管费率": "用，且年金额为预估值，最终实际金额以 基金定期报告披露为准。 （三） 基金运作综合费用测算 若投资者认购/申购本基金份额，在持有期间，投资者需支出的运作费率如下表： 基金运作综合费率（年化） 基金运作综合费率 0.80% 注：基金管理费率、托管费率为基金现行费率，其他运作费用以最近一次基金年报披露的相关数据为基准测算。 四、风险揭示与重要提示 （一） 风险揭示 本基金不提供任何保证。投资者可能损失投资本金。 投资有风险，投资者购买基金时应认真阅读本基金的《招募说明书》等销售文件。 投资者应认真阅读《基金合同》、《招募说明书》等法律文件，及时关注本公司出具的适当性意见，各销售机构 关于适当性的意见不必然一致，本公司的适当性匹配意见并不表明对基金的风险和收益做出实质性判断或者保证。 基金合同中关于基金风险收益特征与基金风险等级因考虑因素不同而存在差异。投资者应了解基金的风险收益情况， 结合自身投资目的、期限、投资经验及风险承受能力谨慎决策并自行承担风险，不应采信不符合法律法规要求的销 售行为及违规宣传推介材料。 1、本基金的特有风险（1）指数化投资风险：1）标的指数相关风险：标的指数回报与股票市场平均回报偏离 的风险、标的指数波动的风险、指数编制的风险、标的指数变更的风险、指数编制机构停止服务的风险、跟踪误差 控制未达约定目标的风险、成份股停牌的风险、成份股退市的风险、指数许可到期的风险2）基金投资组合回报与 标的指数回报偏",
+            "标的指数": "经理 万琼 证券从业日期 2007-03-01 场内简称 标普500 扩位简称 标普500ETF博时 二、基金投资与净值表现 (一) 投资目标与投资策略 敬请投资者阅读更新的《招募说明书》中“基金的投资”章节了解详细情况 投资目标 紧密跟踪标的指数，追求跟踪偏离度和跟踪误差的最小化。 本基金主要投资于标的指数成份股、备选成份股、境外上市交易的跟踪同一标的指数的 公募基金。 为了更好地实现投资目标，本基金还可投资于依法发行或上市的其他股票、固定收益类 证券、银行存款、货币市场工具、跟踪同一标的指数的股指期货等金融衍生工具、法律 投资范围 法规或中国证监会允许基金投资的其他金融工具，但须符合中国证监会的相关规定。其 中，本基金投资于标的指数成份股及备选成份股的比例不低于基金资产净值的90%。 本基金根据相关法律法规或中国证监会要求履行相关手续后，还可以投资于法律法规或 中国证监会未来允许基金投资的其他金融工具，但须符合中国证监会的相关规定。 1 / 5 本基金主要采取完全复制法实现对标的指数的紧密跟踪。 同时，为了更好地实现本基金的投资目标，本基金可适当借出证券。为了减轻由于现金 拖累产生的跟踪误差，本基金将用少量资产投资跟踪同一标的指数的股指期货，以达到 最有效跟踪标的指数的投资目标。 主要投资策略 在正常市场情况下，本基金的风险控制目标是追求日均跟踪偏离度的绝对值不超过 0.2%，年跟踪误差不超过2%。如因标的指数编制规",
+            "投资目标": "普通开放式 开放频率 每个开放日开放申购、赎回 开始担任本基金基金 2015-10-08 经理的日期 基金经理 万琼 证券从业日期 2007-03-01 场内简称 标普500 扩位简称 标普500ETF博时 二、基金投资与净值表现 (一) 投资目标与投资策略 敬请投资者阅读更新的《招募说明书》中“基金的投资”章节了解详细情况 投资目标 紧密跟踪标的指数，追求跟踪偏离度和跟踪误差的最小化。 本基金主要投资于标的指数成份股、备选成份股、境外上市交易的跟踪同一标的指数的 公募基金。 为了更好地实现投资目标，本基金还可投资于依法发行或上市的其他股票、固定收益类 证券、银行存款、货币市场工具、跟踪同一标的指数的股指期货等金融衍生工具、法律 投资范围 法规或中国证监会允许基金投资的其他金融工具，但须符合中国证监会的相关规定。其 中，本基金投资于标的指数成份股及备选成份股的比例不低于基金资产净值的90%。 本基金根据相关法律法规或中国证监会要求履行相关手续后，还可以投资于法律法规或 中国证监会未来允许基金投资的其他金融工具，但须符合中国证监会的相关规定。 1 / 5 本基金主要采取完全复制法实现对标的指数的紧密跟踪。 同时，为了更好地实现本基金的投资目标，本基金可适当借出证券。为了减轻由于现金 拖累产生的跟踪误差，本基金将用少量资产投资跟踪同一标的指数的股指期货，以达到 最有效跟踪标的指数的投资目标。 主要投资策略 在正常市场情况下，"
+          }
+        }
+      }
+    },
+    {
+      "code": "159612",
+      "basic": {
+        "source_url": "https://fundf10.eastmoney.com/jbgk_159612.html",
+        "raw": {
+          "path": "data/raw/carrier/159612_eastmoney_basic.html",
+          "bytes": 51285,
+          "sha256": "f38aa5f1a4b8dae8f6b750664eaf84f31a559d58c940c45c96023dfb99e4048b",
+          "cache_reused": true
+        },
+        "fund_full_name": "国泰标普500交易型开放式指数证券投资基金(QDII)",
+        "fund_short_name": "标普500ETF国泰",
+        "fund_type": "指数型-海外股票",
+        "issue_date": "2022年04月18日",
+        "inception_and_initial_scale": "2022年05月09日 / 2.479亿份",
+        "net_asset_scale": "7.45亿元（截止至：2026年03月31日）",
+        "share_scale": "4.449亿份（截止至：2026年03月31日）",
+        "manager_company": "国泰基金",
+        "trustee": "招商银行",
+        "management_fee_rate": 0.006,
+        "custody_fee_rate": 0.0015,
+        "benchmark": "标普500指数收益率(经估值汇率调整)",
+        "tracking_index": "标准普尔500指数"
+      },
+      "quote": {
+        "source_url": "https://push2.eastmoney.com/api/qt/stock/get",
+        "raw": {
+          "path": "data/raw/carrier/159612_eastmoney_quote.json",
+          "bytes": 181,
+          "sha256": "dd5274220e6027af45ba0d6a3cb7bc923865e7627116e7c37c7ab9fb88828d6f",
+          "cache_reused": true
+        },
+        "code": "159612",
+        "name": "标普500ETF国泰",
+        "latest_price_cny": 1.967,
+        "latest_volume_shares": null,
+        "latest_amount_cny": null,
+        "current_market_cap_cny": 875115656.352
+      },
+      "market": {
+        "price_row_count": 1008,
+        "first_price_date": "2022-05-20",
+        "last_price_date": "2026-07-17",
+        "nav_row_count": 1021,
+        "first_nav_date": "2022-05-08",
+        "last_nav_date": "2026-07-15",
+        "same_label_price_nav_common_dates": 795,
+        "latest_same_label_close_nav_gap": 0.05717595030009481,
+        "max_same_label_close_nav_gap": 0.24095751676969623,
+        "min_same_label_close_nav_gap": -0.054878048780487854,
+        "average_amount_20d_cny": 27603166.7388,
+        "average_amount_60d_cny": 37054771.363649994,
+        "latest_nav_subscription_status": "暂停申购",
+        "latest_nav_redemption_status": "场内卖出",
+        "gap_limitation": "same-label close/NAV gap is not an intraday premium because QDII NAV has overseas-market timing lag",
+        "adjusted_unadjusted_date_match": true
+      },
+      "adjusted_price_manifest": {
+        "source_url": "http://push2his.eastmoney.com/api/qt/stock/kline/get",
+        "raw": {
+          "path": "data/raw/carrier/159612_eastmoney_kline_fqt1.json",
+          "bytes": 79935,
+          "sha256": "a17356cfff0fcdd34b37d7cc19f936251702e7209486e19cd088b0daa2b06bd7",
+          "cache_reused": true
+        },
+        "row_count": 1008
+      },
+      "unadjusted_price_manifest": {
+        "source_url": "http://push2his.eastmoney.com/api/qt/stock/kline/get",
+        "raw": {
+          "path": "data/raw/carrier/159612_eastmoney_kline_fqt0.json",
+          "bytes": 79935,
+          "sha256": "4dcff08dc2d18806eee14c2e73a3f1a5e2b88e55f765e265611bca38ea172d53",
+          "cache_reused": true
+        },
+        "row_count": 1008
+      },
+      "nav_manifest": {
+        "source_url": "https://fund.eastmoney.com/pingzhongdata/159612.js?v=20260718",
+        "raw": {
+          "path": "data/raw/carrier/159612_eastmoney_pingzhongdata.js",
+          "bytes": 163828,
+          "sha256": "0d4bb337c031a8d591cfaeb0774728a60d48254bef0972850fd3e5259308bda4",
+          "cache_reused": true
+        },
+        "latest_status_source_url": "https://api.fund.eastmoney.com/f10/lsjz",
+        "latest_status_raw": {
+          "path": "data/raw/carrier/159612_eastmoney_nav_latest.json",
+          "bytes": 4224,
+          "sha256": "61fdd580ef91771685b3bf22efd6c372e40714c1071480eece3b58547c1b97b5",
+          "cache_reused": true
+        },
+        "row_count": 1021,
+        "reported_total_count": 1021
+      },
+      "official_sse": null
+    },
+    {
+      "code": "513650",
+      "basic": {
+        "source_url": "https://fundf10.eastmoney.com/jbgk_513650.html",
+        "raw": {
+          "path": "data/raw/carrier/513650_eastmoney_basic.html",
+          "bytes": 56151,
+          "sha256": "ab6b082d535775ffefc20f242558436c364edd57e7adb8ad9415dcd30e85d197",
+          "cache_reused": true
+        },
+        "fund_full_name": "南方标普500交易型开放式指数证券投资基金(QDII)",
+        "fund_short_name": "标普500ETF南方",
+        "fund_type": "指数型-海外股票",
+        "issue_date": "2023年01月30日",
+        "inception_and_initial_scale": "2023年03月23日 / 4.207亿份",
+        "net_asset_scale": "45.75亿元（截止至：2026年03月31日）",
+        "share_scale": "28.1073亿份（截止至：2026年03月31日）",
+        "manager_company": "南方基金",
+        "trustee": "招商银行",
+        "management_fee_rate": 0.006,
+        "custody_fee_rate": 0.0015,
+        "benchmark": "经汇率调整后的标普500指数收益率",
+        "tracking_index": "标准普尔500指数"
+      },
+      "quote": {
+        "source_url": "https://push2.eastmoney.com/api/qt/stock/get",
+        "raw": {
+          "path": "data/raw/carrier/513650_eastmoney_quote.json",
+          "bytes": 179,
+          "sha256": "80073de2f15ef80bf9ad90928878346e020e510122017a0dcdbb3e70ab61b145",
+          "cache_reused": true
+        },
+        "code": "513650",
+        "name": "标普500ETF南方",
+        "latest_price_cny": 1.884,
+        "latest_volume_shares": null,
+        "latest_amount_cny": null,
+        "current_market_cap_cny": 8085626856.0
+      },
+      "market": {
+        "price_row_count": 796,
+        "first_price_date": "2023-04-04",
+        "last_price_date": "2026-07-17",
+        "nav_row_count": 802,
+        "first_nav_date": "2023-03-22",
+        "last_nav_date": "2026-07-15",
+        "same_label_price_nav_common_dates": 624,
+        "latest_same_label_close_nav_gap": 0.04780508980411313,
+        "max_same_label_close_nav_gap": 0.07916036059748621,
+        "min_same_label_close_nav_gap": -0.0464690815953166,
+        "average_amount_20d_cny": 317559895.1,
+        "average_amount_60d_cny": 334435332.93333334,
+        "latest_nav_subscription_status": "场内买入",
+        "latest_nav_redemption_status": "场内卖出",
+        "gap_limitation": "same-label close/NAV gap is not an intraday premium because QDII NAV has overseas-market timing lag",
+        "adjusted_unadjusted_date_match": true
+      },
+      "adjusted_price_manifest": {
+        "source_url": "http://push2his.eastmoney.com/api/qt/stock/kline/get",
+        "raw": {
+          "path": "data/raw/carrier/513650_eastmoney_kline_fqt1.json",
+          "bytes": 63147,
+          "sha256": "5c1b08f5bced1e8d92e2f47f6bf17ca6056c0d59636b3bd5805e7380f940b9af",
+          "cache_reused": true
+        },
+        "row_count": 796
+      },
+      "unadjusted_price_manifest": {
+        "source_url": "http://push2his.eastmoney.com/api/qt/stock/kline/get",
+        "raw": {
+          "path": "data/raw/carrier/513650_eastmoney_kline_fqt0.json",
+          "bytes": 63147,
+          "sha256": "274e363f6792323dd722e366d1fd965ea372a793c86ddf779355d647b93c21e2",
+          "cache_reused": true
+        },
+        "row_count": 796
+      },
+      "nav_manifest": {
+        "source_url": "https://fund.eastmoney.com/pingzhongdata/513650.js?v=20260718",
+        "raw": {
+          "path": "data/raw/carrier/513650_eastmoney_pingzhongdata.js",
+          "bytes": 132045,
+          "sha256": "22c077b2a70d8f5a021013bb93ce51acf55738d2e75ea7703d79377a7f0561e9",
+          "cache_reused": true
+        },
+        "latest_status_source_url": "https://api.fund.eastmoney.com/f10/lsjz",
+        "latest_status_raw": {
+          "path": "data/raw/carrier/513650_eastmoney_nav_latest.json",
+          "bytes": 4222,
+          "sha256": "65531fe7aec22af4ff406c4a553d4bc80d1c177226b5cdb47adb8449d4e383b0",
+          "cache_reused": true
+        },
+        "row_count": 802,
+        "reported_total_count": 802
+      },
+      "official_sse": {
+        "overview_source_url": "https://query.sse.com.cn/commonSoaQuery.do?isPagination=false&sqlId=FUND_LIST&fundType=&fundCode=513650",
+        "overview_raw": {
+          "path": "data/raw/carrier/513650_sse_overview.json",
+          "bytes": 1182,
+          "sha256": "add74f30e7d1e72700a5c076a8dfebf6b09d4349b266e1f65df108df8b3d90d2"
+        },
+        "overview": {
+          "listingDate": "20230404",
+          "LAW_FIRM": "",
+          "CONTACT_MOBILE": "",
+          "subClass": "33",
+          "fundManager": "王鑫、张其思",
+          "companyName": "南方基金管理股份有限公司",
+          "INDEX_NAME": "标普500指数",
+          "fundAbbr": "标普ETF",
+          "fundType": "00",
+          "fundCode": "513650",
+          "INDEX_CODE": "SPX",
+          "secNameFull": "标普500ETF南方",
+          "TRUSTEE_NAME": "招商银行股份有限公司"
+        },
+        "scale_source_url": "https://query.sse.com.cn/commonQuery.do?isPagination=false&sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_SEARCH_L&SEC_CODE=513650&STAT_DATE=2026-07-17",
+        "scale_raw": {
+          "path": "data/raw/carrier/513650_sse_scale.json",
+          "bytes": 664,
+          "sha256": "a2ef59f073a34b0bb7bc61529db4d013325da052e1f53286f559b3ed3eed6b0e"
+        },
+        "scale": {
+          "STAT_DATE": "2026-07-17",
+          "ETF_TYPE": "跨境",
+          "SEC_CODE": "513650",
+          "SEC_NAME": "标普ETF",
+          "TOT_VOL": "430173.4",
+          "FUND_EXPANSION_ABBR": "标普500ETF南方"
+        },
+        "announcements_source_url": "https://query.sse.com.cn/commonQuery.do?isPagination=true&pageHelp.pageSize=200&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&type=inParams&sqlId=COMMON_PL_JJXX_JJGG_L&TITLE=&SECURITY_CODE=513650&ORG_BULLETIN_TYPE=&OTHER_TYPE=&START_DATE=2025-01-01&END_DATE=2026-07-18",
+        "announcements_raw": {
+          "path": "data/raw/carrier/513650_sse_announcements.json",
+          "bytes": 145204,
+          "sha256": "f17359ad64b72229a802a1a81e6baa261d0ec5446d95c2374233e535f853f4c7"
+        },
+        "announcement_count_returned": 200,
+        "premium_warning_count_since_2025": 164,
+        "latest_premium_warning": {
+          "date": "2026-07-17",
+          "title": "南方基金管理股份有限公司关于南方标普500交易型开放式指数证券投资基金（QDII）午间收盘二级市场交易价格溢价风险提示公告",
+          "source_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-07-17/513650_20260717_VK45.pdf",
+          "raw": {
+            "path": "data/raw/carrier/513650_latest_premium_warning.pdf",
+            "bytes": 62127,
+            "sha256": "82dc3166cca67cbacb6a82c30503ff41bd484c4b6ccadc7efdc4ad8898f0398a"
+          },
+          "excerpt": "南方基金管理股份有限公司关于南方标普 500 交易型开放 式指数证券投资基金（QDII）午间收盘二级市场交易价格 溢价风险提示公告 截至2026年7月17日上海证券交易所午间收盘，南方基金管理股份有限公司（以下简 称“本基金管理人”）旗下南方标普500交易型开放式指数证券投资基金（QDII）（场内简 称：标普ETF；标普500ETF南方，交易代码：513650，以下简称“本基金”）二级市场交 易价格明显高于基金份额参考净值，出现较大幅度溢价。特此提示投资者关注二级市场交易 价格溢价风险，投资者如果盲目投资，可能遭受重大损失。若本基金后续二级市场交易价格 溢价幅度未有效回落，本基金有权采取向上海证券交易所申请盘中临时停牌、延长停牌时间、 连续停牌等措施以向市场警示风险，具体以届时公告为准。现特向投资者提示如下： 1、本基金为交易型开放式基金，投资者可以在二级市场交易本基金，也可以申购、赎 回本基金。本基金二级市场的交易价格，除了有基金份额净值变化的风险外，还会受到市场 供求关系、系统性风险、流动性风险等其他因素的影响，可能使投资人面临损失。 2、截至目前，本基金运作正常且无应披露而未披露的重大信息。本基金管理人将严格 按照法律法规及基金合同的相关规定进行投资运作，履行信息披露义务。 风险提示：基金管理人承诺以诚实信用、勤勉尽责的原则管理和运用基金资产，但不 保证基金一定盈利，也不保证最低收益。销售机构根据法规要求对投资者类别、风险承受 能力和基金的风险等级进行划分，并提出适当性匹配意见。投资者在投资基金前应认真阅 读《基金合同》和更新的《招募说明书》等基金法律文件，全面认识基金产品的风险收益 特征，在了解产品情况及听取销售机构适当性意见的基础上，根据自身的风险承受能力、 投资期限和投资目标，对基金投资作出独立决策，选择合适的基金产品。基金管理人提醒 投资者基金投资的“买者自负”原则，在投资者作出投资决策后，基金运营状况与基金净 值变化引致的投资风险，由投资者自行负责。 敬请投资者注意投资风险。 特此公告。 南方基金管理股份有限公司 2026年7月17日"
+        },
+        "product_summary_query_source_url": "https://query.sse.com.cn/commonQuery.do?isPagination=true&pageHelp.pageSize=50&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&type=inParams&sqlId=COMMON_PL_JJXX_JJGG_L&TITLE=%E5%9F%BA%E9%87%91%E4%BA%A7%E5%93%81%E8%B5%84%E6%96%99%E6%A6%82%E8%A6%81&SECURITY_CODE=513650&ORG_BULLETIN_TYPE=&OTHER_TYPE=&START_DATE=2024-01-01&END_DATE=2026-07-18",
+        "product_summary_query_raw": {
+          "path": "data/raw/carrier/513650_sse_product_summary_query.json",
+          "bytes": 5522,
+          "sha256": "706b374b179198ae5ab60b17f0b151ec477d4d48d6d8d5c89de81687138d47f3"
+        },
+        "product_summary_count": 8,
+        "latest_product_summary": {
+          "date": "2026-01-14",
+          "title": "南方标普500交易型开放式指数证券投资基金（QDII）基金产品资料概要（更新）",
+          "source_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-01-14/513650_20260114_CMDA.pdf",
+          "raw": {
+            "path": "data/raw/carrier/513650_latest_product_summary.pdf",
+            "bytes": 271185,
+            "sha256": "aa0630341d2f2606ae8fb5d13f7384044aa99a75a7376f2bcc537bbf52d81910"
+          },
+          "keyword_evidence": {
+            "管理费率": "额为基金整体承担费用，非单个份额类别费用，且年金额为预估值，最 终实际金额以基金定期报告披露为准。 （三） 基金运作综合费用测算 若投资者申购本基金份额，在持有期间，投资者需支出的运作费率如下表： 基金运作综合费率（年化） 0.76% 基金管理费率、托管费率、销售服务费率（若有）为基金现行费率，其他运作费用以最 近一次基金年报披露的相关数据为基准测算。 四、风险揭示与重要提示 （一） 风险揭示 本基金不提供任何保证。投资者可能损失本金。 投资有风险，投资者购买基金时应认真阅读本基金的《招募说明书》等销售文件。 （一）本基金特有的风险 1、投资于境外市场的风险 本基金为境内募集和上市交易、投资于境外证券市场、跟踪特定指数的交易型开放式指 数基金，境外证券交易所、期货交易所、证券与期货登记结算机构的交易规则、业务规则和 市场惯例与境内有较大差异，基金管理人和相关市场参与主体涉及跨境业务的处理能力、经 验、系统等有待验证，从而导致本基金的运作可能受到影响而带来风险。 此外，境外投资受到各个国家/地区宏观经济运行情况、货币政策、财政政策、产业政 策、税法、汇率、交易规则、结算、托管以及其他运作风险等多种因素的影响，上述因素的 波动和变化可能会使基金资产面临潜在风险。 （1）国家风险及全球证券市场风险 由于本基金投资于境内外证券市场，本基金受到各个国家或地区宏观经济运行情况、货 币政策、财政政策、产业政策、税法、汇率、交易规则、结",
+            "托管费率": "体承担费用，非单个份额类别费用，且年金额为预估值，最 终实际金额以基金定期报告披露为准。 （三） 基金运作综合费用测算 若投资者申购本基金份额，在持有期间，投资者需支出的运作费率如下表： 基金运作综合费率（年化） 0.76% 基金管理费率、托管费率、销售服务费率（若有）为基金现行费率，其他运作费用以最 近一次基金年报披露的相关数据为基准测算。 四、风险揭示与重要提示 （一） 风险揭示 本基金不提供任何保证。投资者可能损失本金。 投资有风险，投资者购买基金时应认真阅读本基金的《招募说明书》等销售文件。 （一）本基金特有的风险 1、投资于境外市场的风险 本基金为境内募集和上市交易、投资于境外证券市场、跟踪特定指数的交易型开放式指 数基金，境外证券交易所、期货交易所、证券与期货登记结算机构的交易规则、业务规则和 市场惯例与境内有较大差异，基金管理人和相关市场参与主体涉及跨境业务的处理能力、经 验、系统等有待验证，从而导致本基金的运作可能受到影响而带来风险。 此外，境外投资受到各个国家/地区宏观经济运行情况、货币政策、财政政策、产业政 策、税法、汇率、交易规则、结算、托管以及其他运作风险等多种因素的影响，上述因素的 波动和变化可能会使基金资产面临潜在风险。 （1）国家风险及全球证券市场风险 由于本基金投资于境内外证券市场，本基金受到各个国家或地区宏观经济运行情况、货 币政策、财政政策、产业政策、税法、汇率、交易规则、结算、托管以",
+            "标的指数": "1亿元情形的，基金合同应当终止，无 需召开基金份额持有人大会。 二、基金投资与净值表现 （一） 投资目标与投资策略 注:详见《南方标普500交易型开放式指数证券投资基金（QDII）招募说明书》第十二 部分“基金的投资”。 投资目标 紧密跟踪标的指数，追求跟踪偏离度和跟踪误差最小化。 投资范围 本基金标的指数为标普500指数，及其未来可能发生的变更。 1 南方标普500交易型开放式指数证券投资基金（QDII）基金产品资料概要（更新） 本基金主要投资于标的指数成份股、备选成份股（包括已与中国证监会 签署双边监管合作谅解备忘录的国家或地区证券市场挂牌交易的普通股、 优先股、全球存托凭证和美国存托凭证、房地产信托凭证等（下同））， 与标的指数相关的公募基金、上市交易型基金（含ETF，下同）、中国证 监会允许投资的结构性产品及金融衍生产品等。此外，为更好地实现投 资目标，本基金可参与其他境外市场投资工具和境内市场投资工具投资。 境内市场投资工具包括少量非成份股（包含主板、创业板及其他经中国 证监会核准或注册发行的股票以及存托凭证（下同））、衍生工具（股指 期货、股票期权等）、债券（包括国债、金融债、企业债、公司债、政府 机构债券、地方政府债券、次级债、可转换债券、可交换债券、央行票 据、中期票据、短期融资券、超短期融资券等）、资产支持证券、债券回 购、银行存款（包括协议存款、定期存款及其他银行存款）、同业存单、 货币市场工具以及中",
+            "投资目标": "需召开基金份额持有人大会。如本基金在《基金合同》 生效2年后继续存续的，连续30个工作日出现基金份额持有人数量不 满200人或者基金资产净值低于1亿元情形的，基金合同应当终止，无 需召开基金份额持有人大会。 二、基金投资与净值表现 （一） 投资目标与投资策略 注:详见《南方标普500交易型开放式指数证券投资基金（QDII）招募说明书》第十二 部分“基金的投资”。 投资目标 紧密跟踪标的指数，追求跟踪偏离度和跟踪误差最小化。 投资范围 本基金标的指数为标普500指数，及其未来可能发生的变更。 1 南方标普500交易型开放式指数证券投资基金（QDII）基金产品资料概要（更新） 本基金主要投资于标的指数成份股、备选成份股（包括已与中国证监会 签署双边监管合作谅解备忘录的国家或地区证券市场挂牌交易的普通股、 优先股、全球存托凭证和美国存托凭证、房地产信托凭证等（下同））， 与标的指数相关的公募基金、上市交易型基金（含ETF，下同）、中国证 监会允许投资的结构性产品及金融衍生产品等。此外，为更好地实现投 资目标，本基金可参与其他境外市场投资工具和境内市场投资工具投资。 境内市场投资工具包括少量非成份股（包含主板、创业板及其他经中国 证监会核准或注册发行的股票以及存托凭证（下同））、衍生工具（股指 期货、股票期权等）、债券（包括国债、金融债、企业债、公司债、政府 机构债券、地方政府债券、次级债、可转换债券、可交换债券、央行票 据、中"
+          }
+        }
+      }
+    },
+    {
+      "code": "159655",
+      "basic": {
+        "source_url": "https://fundf10.eastmoney.com/jbgk_159655.html",
+        "raw": {
+          "path": "data/raw/carrier/159655_eastmoney_basic.html",
+          "bytes": 53235,
+          "sha256": "b5612dd00b7ec2ea5e9c990242cf6d9d5c5a926269d002203232427159d1ee1b",
+          "cache_reused": true
+        },
+        "fund_full_name": "华夏标普500交易型开放式指数证券投资基金(QDII)",
+        "fund_short_name": "标普500ETF华夏",
+        "fund_type": "指数型-海外股票",
+        "issue_date": "2022年08月30日",
+        "inception_and_initial_scale": "2022年10月12日 / 2.051亿份",
+        "net_asset_scale": "33.86亿元（截止至：2026年03月31日）",
+        "share_scale": "20.6714亿份（截止至：2026年03月31日）",
+        "manager_company": "华夏基金",
+        "trustee": "招商银行",
+        "management_fee_rate": 0.006,
+        "custody_fee_rate": 0.0015,
+        "benchmark": "经估值汇率调整后的标普500指数收益率",
+        "tracking_index": "标准普尔500指数"
+      },
+      "quote": {
+        "source_url": "https://push2.eastmoney.com/api/qt/stock/get",
+        "raw": {
+          "path": "data/raw/carrier/159655_eastmoney_quote.json",
+          "bytes": 181,
+          "sha256": "90435c505b423ea90873f04da776c81b040a584325d64a5433fff51c750d7f7f",
+          "cache_reused": true
+        },
+        "code": "159655",
+        "name": "标普500ETF华夏",
+        "latest_price_cny": 1.902,
+        "latest_volume_shares": null,
+        "latest_amount_cny": null,
+        "current_market_cap_cny": 4062944062.08
+      },
+      "market": {
+        "price_row_count": 905,
+        "first_price_date": "2022-10-25",
+        "last_price_date": "2026-07-17",
+        "nav_row_count": 912,
+        "first_nav_date": "2022-10-11",
+        "last_nav_date": "2026-07-15",
+        "same_label_price_nav_common_dates": 712,
+        "latest_same_label_close_nav_gap": 0.04713169943441953,
+        "max_same_label_close_nav_gap": 0.1700369816665357,
+        "min_same_label_close_nav_gap": -0.05691503986802304,
+        "average_amount_20d_cny": 105149115.33094999,
+        "average_amount_60d_cny": 116411762.67411666,
+        "latest_nav_subscription_status": "场内买入",
+        "latest_nav_redemption_status": "场内卖出",
+        "gap_limitation": "same-label close/NAV gap is not an intraday premium because QDII NAV has overseas-market timing lag",
+        "adjusted_unadjusted_date_match": true
+      },
+      "adjusted_price_manifest": {
+        "source_url": "http://push2his.eastmoney.com/api/qt/stock/kline/get",
+        "raw": {
+          "path": "data/raw/carrier/159655_eastmoney_kline_fqt1.json",
+          "bytes": 71119,
+          "sha256": "ce4a0d6ef7d3409d33c352461f89420c336f39234dfb742dd7889dcd210b8217",
+          "cache_reused": true
+        },
+        "row_count": 905
+      },
+      "unadjusted_price_manifest": {
+        "source_url": "http://push2his.eastmoney.com/api/qt/stock/kline/get",
+        "raw": {
+          "path": "data/raw/carrier/159655_eastmoney_kline_fqt0.json",
+          "bytes": 71119,
+          "sha256": "f96e08af2babcb086cc2614e00667d84b8ad34b73b215cf1cae16567c484abee",
+          "cache_reused": true
+        },
+        "row_count": 905
+      },
+      "nav_manifest": {
+        "source_url": "https://fund.eastmoney.com/pingzhongdata/159655.js?v=20260718",
+        "raw": {
+          "path": "data/raw/carrier/159655_eastmoney_pingzhongdata.js",
+          "bytes": 147577,
+          "sha256": "8b4cebec55f58e0f5b5fcf7994ddff22d21b62f66aa4f50cf6bc2e2efe122853",
+          "cache_reused": true
+        },
+        "latest_status_source_url": "https://api.fund.eastmoney.com/f10/lsjz",
+        "latest_status_raw": {
+          "path": "data/raw/carrier/159655_eastmoney_nav_latest.json",
+          "bytes": 4223,
+          "sha256": "6b878d81a7ad746deca218708e1522c7d0444bf2b55649fa0db516d0d3fc6a73",
+          "cache_reused": true
+        },
+        "row_count": 912,
+        "reported_total_count": 912
+      },
+      "official_sse": null
+    }
+  ],
+  "candidate_count": 8,
+  "successful_candidate_count": 8,
+  "sse_official_identity_count": 5,
+  "errors": [],
+  "private_history_path": "data/private/carrier_history.json",
+  "private_history_sha256": "ce3b42d589da66d2f102516ce4cfcc1aa01006f757aee0a4a992a5be1765b1ce",
+  "credentials_saved": false,
+  "historical_strategy_results_generated": false,
+  "real_money_allowed": false
+}

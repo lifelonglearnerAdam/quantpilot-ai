@@ -37,6 +37,7 @@ import {
 
 import type { ResearchCatalog } from '@client/src/api/market-research';
 import { etfAuditResult } from '@client/src/features/research-workspace/etf-audit-result';
+import CrossBorderSection from '@client/src/features/research-workspace/CrossBorderSection';
 import { formatCurrency } from '@client/src/features/starter-lab/simulation';
 import type { ExperienceMode, SandboxSettings } from '@client/src/features/starter-lab/types';
 import type {
@@ -56,6 +57,7 @@ export type WorkspaceSection =
   | 'committee'
   | 'research'
   | 'etf-audit'
+  | 'cross-border'
   | 'portfolio'
   | 'risk'
   | 'execution'
@@ -86,6 +88,8 @@ const fallbackAssets: ResearchCatalog['assets'] = [
   { symbol: 'GOLD_ETF', name: '黄金 ETF（518880）', market: '上海证券交易所', assetType: 'etf', currency: 'CNY', description: '人民币黄金公开基准。' },
   { symbol: 'CSI500', name: '中证500 ETF（510500）', market: '上海证券交易所', assetType: 'etf', currency: 'CNY', description: '可交易的中盘宽基ETF。' },
   { symbol: 'SSE50', name: '上证50 ETF（510050）', market: '上海证券交易所', assetType: 'etf', currency: 'CNY', description: '可交易的大盘蓝筹ETF。' },
+  { symbol: 'SP500_QDII', name: '标普500 QDII ETF（513650）', market: '上海证券交易所', assetType: 'etf', currency: 'CNY', description: '跨境ETF；严格溢价门禁未通过。' },
+  { symbol: 'NASDAQ100_QDII', name: '纳指100 QDII ETF（513100）', market: '上海证券交易所', assetType: 'etf', currency: 'CNY', description: '跨境ETF；严格溢价门禁未通过。' },
 ];
 
 const fallbackStrategies: ResearchCatalog['strategies'] = [
@@ -106,6 +110,7 @@ const moduleCards: Array<{
   { section: 'committee', title: '投资委员会', detail: '围绕同一份真实结果提出支持与反对意见', icon: BrainCircuit, tone: 'violet' },
   { section: 'research', title: '策略实验室', detail: '运行十年回测、样本外考试和参数稳定性检查', icon: FlaskConical, tone: 'green' },
   { section: 'etf-audit', title: 'ETF轮动验收', detail: '查看冻结参数的一次性最终考试与否决证据', icon: ClipboardCheck, tone: 'red' },
+  { section: 'cross-border', title: '跨境ETF研究', detail: '纳指与标普的费用、溢价、黄金基准和反过拟合', icon: Globe2, tone: 'cyan' },
   { section: 'portfolio', title: '组合管理', detail: '对照单资产、黄金、现金与固定再平衡方案', icon: WalletCards, tone: 'amber' },
   { section: 'risk', title: '风险指挥中心', detail: '查看真实回撤和明确标注的假设压力情景', icon: ShieldAlert, tone: 'red' },
   { section: 'execution', title: '模拟与执行', detail: '检查交易日志、换手、手续费和滑点', icon: Activity, tone: 'blue' },
@@ -308,7 +313,7 @@ function DashboardSection(props: ResearchWorkspaceProps) {
       </section>
 
       <section className="rw-panel">
-        <header className="rw-panel-head"><div><span>OPERATING SYSTEM</span><h3>七个入口都已接入可用内容</h3><p>所有模块围绕可追溯的真实回测或锁定审计工作，避免各页面各说各话。</p></div><Workflow size={20} /></header>
+        <header className="rw-panel-head"><div><span>OPERATING SYSTEM</span><h3>八个入口都已接入可用内容</h3><p>所有模块围绕可追溯的真实回测或锁定审计工作，避免各页面各说各话。</p></div><Workflow size={20} /></header>
         <div className="rw-module-grid">{moduleCards.map(({ section, title, detail, icon: Icon, tone }) => <button key={section} className={tone} onClick={() => onNavigate(section)}><span><Icon size={19} /></span><div><b>{title}</b><small>{detail}</small></div><ArrowRight size={16} /></button>)}</div>
       </section>
 
@@ -343,7 +348,7 @@ function MarketSection({ overview, overviewLoading, onRefreshOverview }: Researc
         <article className="rw-panel rw-disclosure"><ShieldCheck size={19} /><div><h3>数据边界</h3><p>{overview.disclosure}</p><small>本页生成时间：{new Date(overview.generatedAt).toLocaleString('zh-CN')}</small></div></article>
       </> : <EmptyResearch loading={overviewLoading} error={null} onRun={() => void onRefreshOverview()} />}
       <section className="rw-two-col">
-        <article className="rw-panel"><header className="rw-panel-head"><div><span>已接入</span><h3>首批公开市场</h3></div><Database size={20} /></header><ul className="rw-checklist"><li><CheckCircle2 />沪深300、中证500、上证50可交易ETF日线</li><li><CheckCircle2 />华安黄金 ETF 前复权日线</li><li><CheckCircle2 />在线源失败时使用带SHA-256校验的公开行情快照</li><li><CheckCircle2 />每条结果记录抓取时间、来源和快照截止日</li></ul></article>
+        <article className="rw-panel"><header className="rw-panel-head"><div><span>已接入</span><h3>首批公开市场</h3></div><Database size={20} /></header><ul className="rw-checklist"><li><CheckCircle2 />沪深300、中证500、上证50可交易ETF日线</li><li><CheckCircle2 />标普500与纳指100境内QDII日线及失败关闭提示</li><li><CheckCircle2 />华安黄金 ETF 前复权日线</li><li><CheckCircle2 />在线源失败时使用带SHA-256校验的公开行情快照</li><li><CheckCircle2 />每条结果记录抓取时间、来源和快照截止日</li></ul></article>
         <article className="rw-panel"><header className="rw-panel-head"><div><span>尚未伪装完成</span><h3>需要合规授权后再做</h3></div><FileWarning size={20} /></header><ul className="rw-checklist muted"><li><AlertTriangle />实时 Level-2 与逐笔成交</li><li><AlertTriangle />付费研报、电话会议全文与新闻版权</li><li><AlertTriangle />卫星、航运和供应链另类数据</li><li><AlertTriangle />机构订单流与券商专有数据</li></ul></article>
       </section>
     </div>
@@ -567,6 +572,7 @@ export default function ResearchWorkspace(props: ResearchWorkspaceProps) {
   if (props.section === 'committee') return <CommitteeSection {...props} />;
   if (props.section === 'research') return <ResearchSection {...props} />;
   if (props.section === 'etf-audit') return <EtfAuditSection {...props} />;
+  if (props.section === 'cross-border') return <CrossBorderSection request={props.request} onRequestChange={props.onRequestChange} onRun={props.onRun} onNavigate={props.onNavigate} />;
   if (props.section === 'portfolio') return <PortfolioSection {...props} />;
   if (props.section === 'risk') return <RiskSection {...props} />;
   if (props.section === 'execution') return <ExecutionSection {...props} />;

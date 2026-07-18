@@ -66,6 +66,7 @@ const navigation: Array<{
   { section: 'committee', label: '投资委员会', icon: BrainCircuit },
   { section: 'research', label: '策略实验室', icon: FlaskConical },
   { section: 'etf-audit', label: 'ETF轮动验收', icon: ClipboardCheck },
+  { section: 'cross-border', label: '跨境ETF研究', icon: Globe2 },
   { section: 'portfolio', label: '组合管理', icon: WalletCards },
   { section: 'risk', label: '风险中心', icon: ShieldAlert },
   { section: 'execution', label: '模拟与执行', icon: Activity },

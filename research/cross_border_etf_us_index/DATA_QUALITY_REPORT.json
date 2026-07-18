@@ -1,0 +1,522 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-07-18T22:21:01.773469+08:00",
+  "as_of": "2026-07-18",
+  "research_lock": {
+    "passed": true,
+    "lock_sha256": "0ce5ec4213eeed2e4f7a51b51897f89203814dddf4d26a161f56fb8f8cfd3755",
+    "locked_files_checked": 5,
+    "historical_returns_viewed_before_lock": false,
+    "errors": []
+  },
+  "coverage": {
+    "candidate_count": 8,
+    "official_exchange_identity_count": 5,
+    "official_fee_evidence_count": 5,
+    "adjusted_price_history_count": 8,
+    "nav_history_count": 8,
+    "exact_time_aligned_iopv_count": 0,
+    "benchmark_symbol_count": 5,
+    "shenzhen_official_verification_pending_codes": [
+      "159941",
+      "159612",
+      "159655"
+    ]
+  },
+  "candidates": [
+    {
+      "code": "513100",
+      "exchange": "XSHG",
+      "name": "纳指ETF国泰",
+      "index_family": "NASDAQ-100",
+      "official_identity_verified": true,
+      "official_fee_evidence_verified": true,
+      "third_party_index_match": true,
+      "management_fee_rate": 0.006,
+      "custody_fee_rate": 0.002,
+      "management_plus_custody_rate": 0.008,
+      "current_market_cap_cny": 19942987882.496002,
+      "official_share_count_implied_market_cap_cny": 19942988034.2,
+      "average_amount_20d_cny": 665012421.65,
+      "premium_warning_count_since_2025": 189,
+      "adjusted_price": {
+        "row_count": 3202,
+        "strictly_increasing": true,
+        "duplicate_count": 0,
+        "future_date_count": 0,
+        "first_date": "2013-05-15",
+        "last_date": "2026-07-17"
+      },
+      "unadjusted_price": {
+        "row_count": 3202,
+        "strictly_increasing": true,
+        "duplicate_count": 0,
+        "future_date_count": 0,
+        "first_date": "2013-05-15",
+        "last_date": "2026-07-17"
+      },
+      "nav": {
+        "row_count": 3173,
+        "strictly_increasing": true,
+        "duplicate_count": 0,
+        "future_date_count": 0,
+        "first_date": "2013-04-24",
+        "last_date": "2026-07-15"
+      },
+      "adjusted_unadjusted_date_match": true,
+      "ohlcv": {
+        "negative_numeric_rows": 0,
+        "zero_close_rows": 0,
+        "invalid_ohlc_range_rows": 0,
+        "extreme_adjusted_daily_moves_over_35pct": []
+      },
+      "same_label_nav_unit_discontinuities": [
+        {
+          "date": "2022-01-12",
+          "same_label_close_nav_gap": 4.145688800792865,
+          "abrupt_change_over_30pct": true
+        },
+        {
+          "date": "2022-01-17",
+          "same_label_close_nav_gap": 0.024242424242424176,
+          "abrupt_change_over_30pct": true
+        }
+      ],
+      "exact_time_aligned_iopv_coverage": 0.0,
+      "same_label_close_nav_is_intraday_premium": false,
+      "price_only_research_eligible": true,
+      "current_buy_eligible": false,
+      "fail_reasons": [
+        "exact time-aligned IOPV is unavailable; 2% buy gate cannot be evaluated"
+      ]
+    },
+    {
+      "code": "159941",
+      "exchange": "XSHE",
+      "name": "纳指ETF广发",
+      "index_family": "NASDAQ-100",
+      "official_identity_verified": false,
+      "official_fee_evidence_verified": false,
+      "third_party_index_match": true,
+      "management_fee_rate": 0.008,
+      "custody_fee_rate": 0.002,
+      "management_plus_custody_rate": 0.01,
+      "current_market_cap_cny": 35121579284.736,
+      "official_share_count_implied_market_cap_cny": null,
+      "average_amount_20d_cny": 1597480113.9605498,
+      "premium_warning_count_since_2025": null,
+      "adjusted_price": {
+        "row_count": 2676,
+        "strictly_increasing": true,
+        "duplicate_count": 0,
+        "future_date_count": 0,
+        "first_date": "2015-07-13",
+        "last_date": "2026-07-17"
+      },
+      "unadjusted_price": {
+        "row_count": 2676,
+        "strictly_increasing": true,
+        "duplicate_count": 0,
+        "future_date_count": 0,
+        "first_date": "2015-07-13",
+        "last_date": "2026-07-17"
+      },
+      "nav": {
+        "row_count": 2671,
+        "strictly_increasing": true,
+        "duplicate_count": 0,
+        "future_date_count": 0,
+        "first_date": "2015-06-09",
+        "last_date": "2026-07-15"
+      },
+      "adjusted_unadjusted_date_match": true,
+      "ohlcv": {
+        "negative_numeric_rows": 0,
+        "zero_close_rows": 0,
+        "invalid_ohlc_range_rows": 0,
+        "extreme_adjusted_daily_moves_over_35pct": []
+      },
+      "same_label_nav_unit_discontinuities": [
+        {
+          "date": "2022-07-04",
+          "same_label_close_nav_gap": 2.917186986526454,
+          "abrupt_change_over_30pct": true
+        },
+        {
+          "date": "2022-07-05",
+          "same_label_close_nav_gap": -0.017246989912138022,
+          "abrupt_change_over_30pct": true
+        }
+      ],
+      "exact_time_aligned_iopv_coverage": 0.0,
+      "same_label_close_nav_is_intraday_premium": false,
+      "price_only_research_eligible": false,
+      "current_buy_eligible": false,
+      "fail_reasons": [
+        "official exchange identity/index evidence pending",
+        "official product fee evidence pending",
+        "exact time-aligned IOPV is unavailable; 2% buy gate cannot be evaluated"
+      ]
+    },
+    {
+      "code": "513300",
+      "exchange": "XSHG",
+      "name": "纳斯达克ETF华夏",
+      "index_family": "NASDAQ-100",
+      "official_identity_verified": true,
+      "official_fee_evidence_verified": true,
+      "third_party_index_match": true,
+      "management_fee_rate": 0.006,
+      "custody_fee_rate": 0.002,
+      "management_plus_custody_rate": 0.008,
+      "current_market_cap_cny": 13372583850.752,
+      "official_share_count_implied_market_cap_cny": 13391836207.0,
+      "average_amount_20d_cny": 438796158.6,
+      "premium_warning_count_since_2025": 183,
+      "adjusted_price": {
+        "row_count": 1382,
+        "strictly_increasing": true,
+        "duplicate_count": 0,
+        "future_date_count": 0,
+        "first_date": "2020-11-05",
+        "last_date": "2026-07-17"
+      },
+      "unadjusted_price": {
+        "row_count": 1382,
+        "strictly_increasing": true,
+        "duplicate_count": 0,
+        "future_date_count": 0,
+        "first_date": "2020-11-05",
+        "last_date": "2026-07-17"
+      },
+      "nav": {
+        "row_count": 1389,
+        "strictly_increasing": true,
+        "duplicate_count": 0,
+        "future_date_count": 0,
+        "first_date": "2020-10-21",
+        "last_date": "2026-07-15"
+      },
+      "adjusted_unadjusted_date_match": true,
+      "ohlcv": {
+        "negative_numeric_rows": 0,
+        "zero_close_rows": 0,
+        "invalid_ohlc_range_rows": 0,
+        "extreme_adjusted_daily_moves_over_35pct": []
+      },
+      "same_label_nav_unit_discontinuities": [],
+      "exact_time_aligned_iopv_coverage": 0.0,
+      "same_label_close_nav_is_intraday_premium": false,
+      "price_only_research_eligible": true,
+      "current_buy_eligible": false,
+      "fail_reasons": [
+        "exact time-aligned IOPV is unavailable; 2% buy gate cannot be evaluated"
+      ]
+    },
+    {
+      "code": "513110",
+      "exchange": "XSHG",
+      "name": "纳指ETF华泰柏瑞",
+      "index_family": "NASDAQ-100",
+      "official_identity_verified": true,
+      "official_fee_evidence_verified": true,
+      "third_party_index_match": true,
+      "management_fee_rate": 0.008,
+      "custody_fee_rate": 0.002,
+      "management_plus_custody_rate": 0.01,
+      "current_market_cap_cny": 5102511138.816,
+      "official_share_count_implied_market_cap_cny": 5104863120.0,
+      "average_amount_20d_cny": 271856419.1,
+      "premium_warning_count_since_2025": 189,
+      "adjusted_price": {
+        "row_count": 807,
+        "strictly_increasing": true,
+        "duplicate_count": 0,
+        "future_date_count": 0,
+        "first_date": "2023-03-20",
+        "last_date": "2026-07-17"
+      },
+      "unadjusted_price": {
+        "row_count": 807,
+        "strictly_increasing": true,
+        "duplicate_count": 0,
+        "future_date_count": 0,
+        "first_date": "2023-03-20",
+        "last_date": "2026-07-17"
+      },
+      "nav": {
+        "row_count": 814,
+        "strictly_increasing": true,
+        "duplicate_count": 0,
+        "future_date_count": 0,
+        "first_date": "2023-02-28",
+        "last_date": "2026-07-15"
+      },
+      "adjusted_unadjusted_date_match": true,
+      "ohlcv": {
+        "negative_numeric_rows": 0,
+        "zero_close_rows": 0,
+        "invalid_ohlc_range_rows": 0,
+        "extreme_adjusted_daily_moves_over_35pct": []
+      },
+      "same_label_nav_unit_discontinuities": [],
+      "exact_time_aligned_iopv_coverage": 0.0,
+      "same_label_close_nav_is_intraday_premium": false,
+      "price_only_research_eligible": true,
+      "current_buy_eligible": false,
+      "fail_reasons": [
+        "exact time-aligned IOPV is unavailable; 2% buy gate cannot be evaluated"
+      ]
+    },
+    {
+      "code": "513500",
+      "exchange": "XSHG",
+      "name": "标普500ETF博时",
+      "index_family": "S&P 500",
+      "official_identity_verified": true,
+      "official_fee_evidence_verified": true,
+      "third_party_index_match": true,
+      "management_fee_rate": 0.006,
+      "custody_fee_rate": 0.002,
+      "management_plus_custody_rate": 0.008,
+      "current_market_cap_cny": 25176772395.776,
+      "official_share_count_implied_market_cap_cny": 25181778415.8,
+      "average_amount_20d_cny": 384349439.1,
+      "premium_warning_count_since_2025": 181,
+      "adjusted_price": {
+        "row_count": 3038,
+        "strictly_increasing": true,
+        "duplicate_count": 0,
+        "future_date_count": 0,
+        "first_date": "2014-01-15",
+        "last_date": "2026-07-17"
+      },
+      "unadjusted_price": {
+        "row_count": 3038,
+        "strictly_increasing": true,
+        "duplicate_count": 0,
+        "future_date_count": 0,
+        "first_date": "2014-01-15",
+        "last_date": "2026-07-17"
+      },
+      "nav": {
+        "row_count": 2969,
+        "strictly_increasing": true,
+        "duplicate_count": 0,
+        "future_date_count": 0,
+        "first_date": "2013-12-04",
+        "last_date": "2026-07-15"
+      },
+      "adjusted_unadjusted_date_match": true,
+      "ohlcv": {
+        "negative_numeric_rows": 0,
+        "zero_close_rows": 0,
+        "invalid_ohlc_range_rows": 0,
+        "extreme_adjusted_daily_moves_over_35pct": []
+      },
+      "same_label_nav_unit_discontinuities": [
+        {
+          "date": "2022-03-28",
+          "same_label_close_nav_gap": 0.9642344153978739,
+          "abrupt_change_over_30pct": true
+        },
+        {
+          "date": "2022-03-30",
+          "same_label_close_nav_gap": 0.022810890360559277,
+          "abrupt_change_over_30pct": true
+        }
+      ],
+      "exact_time_aligned_iopv_coverage": 0.0,
+      "same_label_close_nav_is_intraday_premium": false,
+      "price_only_research_eligible": true,
+      "current_buy_eligible": false,
+      "fail_reasons": [
+        "exact time-aligned IOPV is unavailable; 2% buy gate cannot be evaluated"
+      ]
+    },
+    {
+      "code": "159612",
+      "exchange": "XSHE",
+      "name": "标普500ETF国泰",
+      "index_family": "S&P 500",
+      "official_identity_verified": false,
+      "official_fee_evidence_verified": false,
+      "third_party_index_match": true,
+      "management_fee_rate": 0.006,
+      "custody_fee_rate": 0.0015,
+      "management_plus_custody_rate": 0.0075,
+      "current_market_cap_cny": 875115656.352,
+      "official_share_count_implied_market_cap_cny": null,
+      "average_amount_20d_cny": 27603166.7388,
+      "premium_warning_count_since_2025": null,
+      "adjusted_price": {
+        "row_count": 1008,
+        "strictly_increasing": true,
+        "duplicate_count": 0,
+        "future_date_count": 0,
+        "first_date": "2022-05-20",
+        "last_date": "2026-07-17"
+      },
+      "unadjusted_price": {
+        "row_count": 1008,
+        "strictly_increasing": true,
+        "duplicate_count": 0,
+        "future_date_count": 0,
+        "first_date": "2022-05-20",
+        "last_date": "2026-07-17"
+      },
+      "nav": {
+        "row_count": 1021,
+        "strictly_increasing": true,
+        "duplicate_count": 0,
+        "future_date_count": 0,
+        "first_date": "2022-05-08",
+        "last_date": "2026-07-15"
+      },
+      "adjusted_unadjusted_date_match": true,
+      "ohlcv": {
+        "negative_numeric_rows": 0,
+        "zero_close_rows": 0,
+        "invalid_ohlc_range_rows": 0,
+        "extreme_adjusted_daily_moves_over_35pct": []
+      },
+      "same_label_nav_unit_discontinuities": [],
+      "exact_time_aligned_iopv_coverage": 0.0,
+      "same_label_close_nav_is_intraday_premium": false,
+      "price_only_research_eligible": false,
+      "current_buy_eligible": false,
+      "fail_reasons": [
+        "official exchange identity/index evidence pending",
+        "official product fee evidence pending",
+        "exact time-aligned IOPV is unavailable; 2% buy gate cannot be evaluated"
+      ]
+    },
+    {
+      "code": "513650",
+      "exchange": "XSHG",
+      "name": "标普500ETF南方",
+      "index_family": "S&P 500",
+      "official_identity_verified": true,
+      "official_fee_evidence_verified": true,
+      "third_party_index_match": true,
+      "management_fee_rate": 0.006,
+      "custody_fee_rate": 0.0015,
+      "management_plus_custody_rate": 0.0075,
+      "current_market_cap_cny": 8085626856.0,
+      "official_share_count_implied_market_cap_cny": 8104466856.0,
+      "average_amount_20d_cny": 317559895.1,
+      "premium_warning_count_since_2025": 164,
+      "adjusted_price": {
+        "row_count": 796,
+        "strictly_increasing": true,
+        "duplicate_count": 0,
+        "future_date_count": 0,
+        "first_date": "2023-04-04",
+        "last_date": "2026-07-17"
+      },
+      "unadjusted_price": {
+        "row_count": 796,
+        "strictly_increasing": true,
+        "duplicate_count": 0,
+        "future_date_count": 0,
+        "first_date": "2023-04-04",
+        "last_date": "2026-07-17"
+      },
+      "nav": {
+        "row_count": 802,
+        "strictly_increasing": true,
+        "duplicate_count": 0,
+        "future_date_count": 0,
+        "first_date": "2023-03-22",
+        "last_date": "2026-07-15"
+      },
+      "adjusted_unadjusted_date_match": true,
+      "ohlcv": {
+        "negative_numeric_rows": 0,
+        "zero_close_rows": 0,
+        "invalid_ohlc_range_rows": 0,
+        "extreme_adjusted_daily_moves_over_35pct": []
+      },
+      "same_label_nav_unit_discontinuities": [],
+      "exact_time_aligned_iopv_coverage": 0.0,
+      "same_label_close_nav_is_intraday_premium": false,
+      "price_only_research_eligible": true,
+      "current_buy_eligible": false,
+      "fail_reasons": [
+        "exact time-aligned IOPV is unavailable; 2% buy gate cannot be evaluated"
+      ]
+    },
+    {
+      "code": "159655",
+      "exchange": "XSHE",
+      "name": "标普500ETF华夏",
+      "index_family": "S&P 500",
+      "official_identity_verified": false,
+      "official_fee_evidence_verified": false,
+      "third_party_index_match": true,
+      "management_fee_rate": 0.006,
+      "custody_fee_rate": 0.0015,
+      "management_plus_custody_rate": 0.0075,
+      "current_market_cap_cny": 4062944062.08,
+      "official_share_count_implied_market_cap_cny": null,
+      "average_amount_20d_cny": 105149115.33094999,
+      "premium_warning_count_since_2025": null,
+      "adjusted_price": {
+        "row_count": 905,
+        "strictly_increasing": true,
+        "duplicate_count": 0,
+        "future_date_count": 0,
+        "first_date": "2022-10-25",
+        "last_date": "2026-07-17"
+      },
+      "unadjusted_price": {
+        "row_count": 905,
+        "strictly_increasing": true,
+        "duplicate_count": 0,
+        "future_date_count": 0,
+        "first_date": "2022-10-25",
+        "last_date": "2026-07-17"
+      },
+      "nav": {
+        "row_count": 912,
+        "strictly_increasing": true,
+        "duplicate_count": 0,
+        "future_date_count": 0,
+        "first_date": "2022-10-11",
+        "last_date": "2026-07-15"
+      },
+      "adjusted_unadjusted_date_match": true,
+      "ohlcv": {
+        "negative_numeric_rows": 0,
+        "zero_close_rows": 0,
+        "invalid_ohlc_range_rows": 0,
+        "extreme_adjusted_daily_moves_over_35pct": []
+      },
+      "same_label_nav_unit_discontinuities": [],
+      "exact_time_aligned_iopv_coverage": 0.0,
+      "same_label_close_nav_is_intraday_premium": false,
+      "price_only_research_eligible": false,
+      "current_buy_eligible": false,
+      "fail_reasons": [
+        "official exchange identity/index evidence pending",
+        "official product fee evidence pending",
+        "exact time-aligned IOPV is unavailable; 2% buy gate cannot be evaluated"
+      ]
+    }
+  ],
+  "quality_gate": {
+    "status": "partial_price_only",
+    "historical_price_only_research_authorized": true,
+    "historical_premium_aware_research_authorized": false,
+    "forward_observation_authorized": false,
+    "real_money_allowed": false,
+    "limitations": [
+      "same-label QDII close/NAV gaps are not intraday premiums",
+      "exact historical IOPV coverage is zero",
+      "Shenzhen official identity and product evidence remains pending",
+      "NAV unit/share-conversion discontinuities make raw historical close/NAV maxima unreliable",
+      "Yahoo benchmark data is a third-party comparator, not an official index total-return source"
+    ]
+  },
+  "credentials_saved": false
+}

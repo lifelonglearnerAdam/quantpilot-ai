@@ -66,6 +66,8 @@ research/joinquant_etf_value_fundamental/data/raw/
 research/joinquant_etf_value_fundamental/data/manual_reports/
 research/joinquant_etf_value_fundamental/data/manual_joinquant_export/
 research/joinquant_etf_value_fundamental/data/private_joinquant/
+research/cross_border_etf_us_index/data/raw/
+research/cross_border_etf_us_index/data/private/
 
 # swc wasm
 .swc

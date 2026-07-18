@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-07-18T20:40:00+08:00",
+  "purpose": "identity and current-size discovery before historical performance research",
+  "source": "Eastmoney public quote API; third-party discovery only, official verification pending",
+  "price_scale": "raw f43 divided by 1000 gives CNY per share",
+  "return_data_viewed": false,
+  "candidates": [
+    {"code": "513100", "exchange": "XSHG", "name": "纳指ETF国泰", "index_family": "NASDAQ-100", "current_price_cny": 2.107, "current_market_cap_cny": 19942987882.496004},
+    {"code": "159941", "exchange": "XSHE", "name": "纳指ETF广发", "index_family": "NASDAQ-100", "current_price_cny": 1.561, "current_market_cap_cny": 35121579284.736},
+    {"code": "513300", "exchange": "XSHG", "name": "纳斯达克ETF华夏", "index_family": "NASDAQ-100", "current_price_cny": 2.567, "current_market_cap_cny": 13372583850.752},
+    {"code": "513110", "exchange": "XSHG", "name": "纳指ETF华泰柏瑞", "index_family": "NASDAQ-100", "current_price_cny": 2.352, "current_market_cap_cny": 5102511138.816},
+    {"code": "513500", "exchange": "XSHG", "name": "标普500ETF博时", "index_family": "S&P 500", "current_price_cny": 2.503, "current_market_cap_cny": 25176772395.776},
+    {"code": "159612", "exchange": "XSHE", "name": "标普500ETF国泰", "index_family": "S&P 500", "current_price_cny": 1.967, "current_market_cap_cny": 875115656.352},
+    {"code": "513650", "exchange": "XSHG", "name": "标普500ETF南方", "index_family": "S&P 500", "current_price_cny": 1.884, "current_market_cap_cny": 8085626856.0},
+    {"code": "159655", "exchange": "XSHE", "name": "标普500ETF华夏", "index_family": "S&P 500", "current_price_cny": 1.902, "current_market_cap_cny": 4062944062.08}
+  ],
+  "direct_market_comparators": [
+    {"symbol": "QQQM", "index_family": "NASDAQ-100", "role": "low-expense direct-market comparator, not currently executable"},
+    {"symbol": "VOO", "index_family": "S&P 500", "role": "low-expense direct-market comparator, not currently executable"},
+    {"symbol": "QQQ", "index_family": "NASDAQ-100", "role": "long-history proxy comparator"},
+    {"symbol": "SPY", "index_family": "S&P 500", "role": "long-history proxy comparator"}
+  ],
+  "credentials_saved": false,
+  "real_money_allowed": false
+}
+

@@ -16,6 +16,7 @@
     "gen:db-schema": "npx -y @lark-apaas/db-schema-sync@latest --output server/database/schema.ts --export-custom-types",
     "gen:openapi": "echo 'UNSUPPORTED, SKIP'",
     "update:market-snapshots": "node ./scripts/update-market-snapshots.mjs",
+    "export:cross-border": "node ./scripts/export-cross-border-audit.mjs",
     "build": "./scripts/build.sh",
     "build:local": "node ./scripts/build.js",
     "build:prod": "npm run build:server && npm run build:client",

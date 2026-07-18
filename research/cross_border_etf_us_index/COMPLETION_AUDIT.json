@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-07-18T22:21:09.723872+08:00",
+  "status": "research_complete_gate_failed",
+  "checks": {
+    "research_lock_integrity": true,
+    "locked_before_returns": true,
+    "required_reports_present": true,
+    "price_only_label_present": true,
+    "premium_gate_not_misrepresented": true,
+    "anti_overfit_failed_honestly": true,
+    "forward_gate_closed": true,
+    "no_future_log_created": true,
+    "raw_private_files_excluded": true,
+    "public_snapshot_excludes_private_history": true,
+    "real_money_denied_everywhere": true
+  },
+  "missing_files": [],
+  "privacy_leaks": [],
+  "selected_carriers": {
+    "S&P 500": "513650",
+    "NASDAQ-100": "513100"
+  },
+  "common_trading_days": 796,
+  "rolling_three_year_windows": 1,
+  "null_trials": 200,
+  "forward_observation_authorized": false,
+  "real_money_allowed": false
+}

@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-07-18T21:19:43.168792+08:00",
+  "research_lock": {
+    "passed": true,
+    "lock_sha256": "0ce5ec4213eeed2e4f7a51b51897f89203814dddf4d26a161f56fb8f8cfd3755",
+    "locked_files_checked": 5,
+    "historical_returns_viewed_before_lock": false,
+    "errors": []
+  },
+  "source_role": "third-party historical comparator requiring independent verification",
+  "manifests": [
+    {
+      "symbol": "QQQ",
+      "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/QQQ?period1=1356998400&period2=1784505600&interval=1d&events=div%2Csplits",
+      "raw_path": "data/raw/benchmarks/QQQ_yahoo_chart.json",
+      "raw_sha256": "24e23661a8b49540a94139982ff2ef7236bac48e36b2b18cd44768e71f228dc4",
+      "raw_bytes": 375451,
+      "cache_reused": false,
+      "currency": "USD",
+      "exchange": "NasdaqGM",
+      "row_count": 3405,
+      "first_date": "2013-01-02",
+      "last_date": "2026-07-17",
+      "adjusted_close_coverage": 1.0
+    },
+    {
+      "symbol": "SPY",
+      "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1356998400&period2=1784505600&interval=1d&events=div%2Csplits",
+      "raw_path": "data/raw/benchmarks/SPY_yahoo_chart.json",
+      "raw_sha256": "65c3c9a3721faaf2161e63603c37f05c5b8036fc01cdf7fb27306cd0aa412304",
+      "raw_bytes": 376137,
+      "cache_reused": false,
+      "currency": "USD",
+      "exchange": "NYSEArca",
+      "row_count": 3405,
+      "first_date": "2013-01-02",
+      "last_date": "2026-07-17",
+      "adjusted_close_coverage": 1.0
+    },
+    {
+      "symbol": "VOO",
+      "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/VOO?period1=1356998400&period2=1784505600&interval=1d&events=div%2Csplits",
+      "raw_path": "data/raw/benchmarks/VOO_yahoo_chart.json",
+      "raw_sha256": "506114d227b6ab1a395f831d316b84652d7135dc1822ebe2333fce6907a66a80",
+      "raw_bytes": 371966,
+      "cache_reused": false,
+      "currency": "USD",
+      "exchange": "NYSEArca",
+      "row_count": 3405,
+      "first_date": "2013-01-02",
+      "last_date": "2026-07-17",
+      "adjusted_close_coverage": 1.0
+    },
+    {
+      "symbol": "QQQM",
+      "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/QQQM?period1=1356998400&period2=1784505600&interval=1d&events=div%2Csplits",
+      "raw_path": "data/raw/benchmarks/QQQM_yahoo_chart.json",
+      "raw_sha256": "28e42a773c72084dcb2f120e809b3bfb16d25adc8bae6483a66c8f5cf43f1f16",
+      "raw_bytes": 160436,
+      "cache_reused": false,
+      "currency": "USD",
+      "exchange": "NasdaqGM",
+      "row_count": 1446,
+      "first_date": "2020-10-13",
+      "last_date": "2026-07-17",
+      "adjusted_close_coverage": 1.0
+    },
+    {
+      "symbol": "CNY=X",
+      "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/CNY=X?period1=1356998400&period2=1784505600&interval=1d&events=div%2Csplits",
+      "raw_path": "data/raw/benchmarks/CNY_X_yahoo_chart.json",
+      "raw_sha256": "c73817116fa1d51b35fa198fd3aae46f65d3ecaf63798a9d4ff1b936d2f5e7d4",
+      "raw_bytes": 364307,
+      "cache_reused": false,
+      "currency": "CNY",
+      "exchange": "CCY",
+      "row_count": 3525,
+      "first_date": "2013-01-01",
+      "last_date": "2026-07-18",
+      "adjusted_close_coverage": 1.0
+    }
+  ],
+  "successful_symbol_count": 5,
+  "errors": [],
+  "private_history_path": "data/private/benchmark_history.json",
+  "private_history_sha256": "7ef7c0fcae3ae805cfd5f97d36ede6c8f5d95884e30aa0015aff9b199c00f56f",
+  "account_or_credentials_used": false,
+  "historical_strategy_results_generated": false,
+  "real_money_allowed": false
+}
