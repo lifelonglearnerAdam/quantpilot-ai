@@ -38,6 +38,7 @@ interface SnapshotManifest {
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const CACHE_TTL_MS = 10 * 60 * 1000;
 const UPSTREAM_TIMEOUT_MS = 10_000;
+const AUTO_REFRESH_MS = 10 * 60 * 1000;
 
 function finiteNumber(value: unknown): number | null {
   const parsed = typeof value === 'number' ? value : Number.parseFloat(String(value));
@@ -97,6 +98,14 @@ export class MarketDataService {
   private readonly cache = new Map<string, CacheEntry>();
   private snapshotManifest: SnapshotManifest | null = null;
 
+  constructor() {
+    const autoRefreshTimer = setInterval(() => {
+      this.cache.clear();
+      void this.overview().catch(() => undefined);
+    }, AUTO_REFRESH_MS);
+    autoRefreshTimer.unref();
+  }
+
   catalog() {
     return Object.values(ASSET_CATALOG).map(({ eastmoneySecId: _eastmoney, yahooSymbol: _yahoo, ...asset }) => asset);
   }
@@ -136,7 +145,8 @@ export class MarketDataService {
     return value;
   }
 
-  async overview(): Promise<MarketOverview> {
+  async overview(forceRefresh = false): Promise<MarketOverview> {
+    if (forceRefresh) this.cache.clear();
     const endDate = new Date().toISOString().slice(0, 10);
     const startDate = new Date(Date.now() - 430 * 86_400_000).toISOString().slice(0, 10);
     const symbols = Object.keys(ASSET_CATALOG) as MarketSymbol[];
@@ -155,6 +165,7 @@ export class MarketDataService {
           twentyDayChangePercent: null,
           oneYearChangePercent: null,
           provider: null,
+          sourceUrl: null,
           status: 'unavailable',
           message: (result.reason as Error).message,
         };
@@ -171,13 +182,21 @@ export class MarketDataService {
         twentyDayChangePercent: percentChange(latest.close, bars.at(-21)?.close ?? bars[0]?.close),
         oneYearChangePercent: percentChange(latest.close, bars.at(-253)?.close ?? bars[0]?.close),
         provider: source.providerLabel,
+        sourceUrl: source.sourceUrl,
         status: 'available',
       };
     });
+    const generatedAt = new Date().toISOString();
     return {
-      generatedAt: new Date().toISOString(),
+      generatedAt,
       snapshots,
       disclosure: '本页是交易日日线快照，不是盘中实时行情。服务端使用10分钟缓存；公开行情源失败时可能回退到更早的校验快照。交易前应核对交易所或持牌数据源。',
+      autoRefresh: {
+        enabled: true,
+        intervalMinutes: AUTO_REFRESH_MS / 60_000,
+        nextRefreshAt: new Date(Date.parse(generatedAt) + AUTO_REFRESH_MS).toISOString(),
+        sourceMode: 'public_daily',
+      },
     };
   }
 

@@ -13,8 +13,8 @@ export class MarketResearchController {
   }
 
   @Get('overview')
-  overview() {
-    return this.research.overview();
+  overview(@Query('force') force = '0') {
+    return this.research.overview(force === '1');
   }
 
   @Get('history')
@@ -31,4 +31,3 @@ export class MarketResearchController {
     return this.research.backtest(body);
   }
 }
-

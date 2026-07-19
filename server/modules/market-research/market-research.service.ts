@@ -25,8 +25,8 @@ export class MarketResearchService {
     };
   }
 
-  overview() {
-    return this.marketData.overview();
+  overview(forceRefresh = false) {
+    return this.marketData.overview(forceRefresh);
   }
 
   history(symbol: string, startDate: string, endDate: string) {
@@ -51,4 +51,3 @@ export class MarketResearchService {
     });
   }
 }
-

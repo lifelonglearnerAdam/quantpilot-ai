@@ -1,4 +1,5 @@
 import { runBacktestEngine } from '../../server/modules/market-research/backtest-engine';
+import { MARKET_SYMBOLS } from '../../server/modules/market-research/asset-catalog';
 import {
   MarketDataService,
   parseEastmoneyKlines,
@@ -64,6 +65,10 @@ describe('market research engine', () => {
   const assetBars = makeBars(1_200, 0.00015);
   const goldBars = makeBars(1_200, 0.0025, 0);
 
+  it('uses one catalog-derived symbol whitelist for HTTP validation', () => {
+    expect(MARKET_SYMBOLS).toEqual(['CSI300', 'GOLD_ETF', 'CSI500', 'SSE50', 'SP500_QDII', 'NASDAQ100_QDII']);
+  });
+
   it('parses Eastmoney daily rows into auditable OHLCV bars', () => {
     const bars = parseEastmoneyKlines([
       '2026-07-17,4661.62,4529.10,4663.53,4492.09,302629886,920822412822.00,3.65,-3.60,-169.33,0.90',
@@ -118,6 +123,10 @@ describe('market research engine', () => {
     expect(result.data.outOfSampleDays / result.data.tradingDays).toBeLessThan(0.31);
     expect(result.validation.find((check) => check.name === '未来数据隔离')?.status).toBe('pass');
     expect(result.sensitivity).toHaveLength(3);
+    expect(result.priceSeries.length).toBeLessThanOrEqual(650);
+    expect(result.priceSeries.at(-1)?.date).toBe(assetBars.at(-1)?.date);
+    expect(result.factorAnalysis.observations.map((factor) => factor.id)).toEqual(expect.arrayContaining(['momentum20', 'trend200', 'volatility20', 'liquidity20']));
+    expect(result.factorAnalysis.tests.every((test) => test.positiveObservations + test.negativeObservations > 0)).toBe(true);
   });
 
   it('keeps the gold comparison honest when the strategy underperforms', () => {

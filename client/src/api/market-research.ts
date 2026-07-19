@@ -24,8 +24,8 @@ export async function getResearchCatalog(): Promise<ResearchCatalog> {
   return response.data;
 }
 
-export async function getMarketOverview(): Promise<MarketOverview> {
-  const response = await axiosForBackend({ url: '/api/market-research/overview', method: 'GET' });
+export async function getMarketOverview(forceRefresh = false): Promise<MarketOverview> {
+  const response = await axiosForBackend({ url: '/api/market-research/overview', method: 'GET', params: forceRefresh ? { force: '1' } : undefined });
   return response.data;
 }
 
@@ -37,4 +37,3 @@ export async function runMarketBacktest(request: BacktestRequest): Promise<Backt
   });
   return response.data;
 }
-

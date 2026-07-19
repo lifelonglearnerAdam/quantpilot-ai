@@ -17,6 +17,7 @@ import type {
   ValidationCheck,
 } from '@shared/market-research.interface';
 import { ASSET_CATALOG, STRATEGIES } from './asset-catalog';
+import { analyzeFactors } from './factor-analysis';
 
 interface SimulationPoint {
   date: string;
@@ -598,6 +599,15 @@ export function runBacktestEngine(input: EngineInput): BacktestResult {
       phase: index < splitIndex ? 'research' : 'out_of_sample',
     };
   });
+  const priceSeries = indices.map((index) => ({
+    date: assetBars[index].date,
+    open: round(assetBars[index].open),
+    high: round(assetBars[index].high),
+    low: round(assetBars[index].low),
+    close: round(assetBars[index].close),
+    volume: round(assetBars[index].volume),
+  }));
+  const factorAnalysis = analyzeFactors(assetBars, fullCurve, request, execution.estimatedTotalCost);
   const endingValue = simulation.points.at(-1)!.value;
   const committee = buildCommittee(strategyMetrics, assetBenchmark, goldBenchmark, execution, sensitivity, request.initialCapital);
   committee.push({
@@ -645,6 +655,8 @@ export function runBacktestEngine(input: EngineInput): BacktestResult {
     },
     execution,
     curve: indices.map((index) => fullCurve[index]),
+    priceSeries,
+    factorAnalysis,
     trades: simulation.trades.slice(-300),
     sensitivity,
     validation,

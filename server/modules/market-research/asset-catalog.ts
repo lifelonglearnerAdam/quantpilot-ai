@@ -63,6 +63,8 @@ export const ASSET_CATALOG: Record<MarketSymbol, AssetDefinition> = {
   },
 };
 
+export const MARKET_SYMBOLS = Object.keys(ASSET_CATALOG) as MarketSymbol[];
+
 export const STRATEGIES: Record<StrategyId, {
   name: string;
   description: string;

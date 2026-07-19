@@ -49,6 +49,7 @@ export interface MarketSnapshot {
   twentyDayChangePercent: number | null;
   oneYearChangePercent: number | null;
   provider: string | null;
+  sourceUrl: string | null;
   status: 'available' | 'unavailable';
   message?: string;
 }
@@ -57,6 +58,12 @@ export interface MarketOverview {
   generatedAt: string;
   snapshots: MarketSnapshot[];
   disclosure: string;
+  autoRefresh: {
+    enabled: boolean;
+    intervalMinutes: number;
+    nextRefreshAt: string;
+    sourceMode: 'public_daily';
+  };
 }
 
 export interface BacktestRequest {
@@ -152,6 +159,50 @@ export interface StressTestResult {
   assumptions: string;
 }
 
+export interface FactorObservation {
+  id: string;
+  label: string;
+  value: number | null;
+  unit: string;
+  status: 'support' | 'challenge' | 'neutral';
+  interpretation: string;
+}
+
+export interface FactorTest {
+  id: string;
+  label: string;
+  lookbackDays: number;
+  forwardDays: number;
+  positiveObservations: number;
+  negativeObservations: number;
+  positiveAverageForwardReturnPercent: number;
+  negativeAverageForwardReturnPercent: number;
+  advantagePercent: number;
+  warning: string;
+}
+
+export interface FactorAnalysis {
+  asOf: string;
+  method: string;
+  observations: FactorObservation[];
+  tests: FactorTest[];
+  decomposition: {
+    averageInvestedPercent: number;
+    averageCashPercent: number;
+    estimatedCostPercent: number;
+  };
+  warnings: string[];
+}
+
+export interface MarketChartPoint {
+  date: string;
+  open: number;
+  high: number;
+  low: number;
+  close: number;
+  volume: number;
+}
+
 export interface BacktestResult {
   runId: string;
   generatedAt: string;
@@ -195,6 +246,8 @@ export interface BacktestResult {
     estimatedTotalCost: number;
   };
   curve: EquityPoint[];
+  priceSeries: MarketChartPoint[];
+  factorAnalysis: FactorAnalysis;
   trades: TradeRecord[];
   sensitivity: SensitivityResult[];
   validation: ValidationCheck[];

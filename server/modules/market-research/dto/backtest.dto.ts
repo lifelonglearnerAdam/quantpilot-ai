@@ -2,10 +2,11 @@ import { Type } from 'class-transformer';
 import { IsIn, IsNumber, IsString, Matches, Max, Min } from 'class-validator';
 
 import type { BacktestRequest, MarketSymbol, StrategyId } from '@shared/market-research.interface';
+import { MARKET_SYMBOLS } from '../asset-catalog';
 
 export class BacktestBody implements BacktestRequest {
   @Type(() => String)
-  @IsIn(['CSI300', 'GOLD_ETF', 'CSI500', 'SSE50'])
+  @IsIn(MARKET_SYMBOLS)
   symbol!: MarketSymbol;
 
   @Type(() => String)

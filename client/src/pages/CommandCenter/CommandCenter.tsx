@@ -170,10 +170,10 @@ export default function CommandCenter() {
     if (!experiencePayload?.onboardingCompleted) setShowWizard(true);
   }, [cloud.session, experiencePayload?.onboardingCompleted, onboardingPrompted]);
 
-  const refreshOverview = useCallback(async () => {
+  const refreshOverview = useCallback(async (forceRefresh = false) => {
     setOverviewLoading(true);
     try {
-      setOverview(await getMarketOverview());
+      setOverview(await getMarketOverview(forceRefresh));
     } catch (overviewError) {
       toast.error(`行情概览读取失败：${readableError(overviewError)}`);
     } finally {
@@ -186,6 +186,8 @@ export default function CommandCenter() {
     getResearchCatalog().then(setCatalog).catch(() => {
       toast.warning('标的目录暂时不可用，已使用内置白名单');
     });
+    const timer = window.setInterval(() => void refreshOverview(), 10 * 60 * 1000);
+    return () => window.clearInterval(timer);
   }, [refreshOverview]);
 
   const runResearch = useCallback(async (override?: BacktestRequest) => {
@@ -386,7 +388,7 @@ export default function CommandCenter() {
           error={error}
           onRequestChange={setRequest}
           onRun={runResearch}
-          onRefreshOverview={refreshOverview}
+          onRefreshOverview={() => refreshOverview(true)}
           onNavigate={openSection}
           sandbox={sandbox}
           sandboxSaving={sandboxSaving}

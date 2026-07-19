@@ -46,6 +46,7 @@ import type { ExperienceMode, SandboxSettings } from '@client/src/features/start
 import type {
   BacktestRequest,
   BacktestResult,
+  FactorObservation,
   MarketOverview,
   MetricSet,
   ValidationStatus,
@@ -173,6 +174,8 @@ const marketResearchResources = [
   { name: 'S&P Dow Jones Indices', label: '官方指数页', detail: '核对标普500方法与指数资料', href: 'https://www.spglobal.com/spdji/en/indices/equity/sp-500/' },
   { name: 'FRED', label: '公开宏观数据', detail: '利率、通胀与经济周期研究', href: 'https://fred.stlouisfed.org/' },
   { name: 'PandaAiquant', label: '开源项目', detail: '借鉴策略入口和运行流程，不采信收益宣传', href: 'https://github.com/PandaAI/PandaAiquant' },
+  { name: 'QuantGPT', label: '开源因子智能体', detail: '借鉴因子研究任务拆分，不复制未经验证结论', href: 'https://github.com/Miasyster/QuantGPT' },
+  { name: 'Microsoft Qlib', label: '开源量化研究', detail: '借鉴数据、因子、模型和回测的分层架构', href: 'https://github.com/microsoft/qlib' },
 ] as const;
 
 const moduleCards: Array<{
@@ -342,6 +345,85 @@ function EquityChart({ result, compact = false }: { result: BacktestResult; comp
       {result.strategy.id === 'buy_hold' && <p className="rw-chart-overlap-note"><CheckCircle2 size={13} />当前策略就是买入持有，因此“策略”和“标的持有”会几乎重合；两者差异主要来自手续费与滑点。可切换“相对标的”查看差值。</p>}
       <Suspense fallback={<div className="rw-chart-loading" style={{ height }}><LoaderCircle className="spin" size={20} />正在加载图表</div>}><LightChart option={option} height={height} /></Suspense>
     </div>
+  );
+}
+
+type MarketChartView = 'candle' | 'returns' | 'volume';
+
+function MarketPriceChart({ result }: { result: BacktestResult }) {
+  const [view, setView] = useState<MarketChartView>('candle');
+  const series = result.priceSeries;
+  const option = useMemo(() => {
+    const categories = series.map((point) => point.date);
+    const base = series[0]?.close ?? 1;
+    const commonAxis = { type: 'category' as const, data: categories, axisLabel: { color: '#71847c', fontSize: 10, hideOverlap: true }, axisLine: { lineStyle: { color: '#34443e' } } };
+    if (view === 'returns') {
+      return {
+        animation: false,
+        grid: { left: 18, right: 18, top: 25, bottom: 28, containLabel: true },
+        xAxis: commonAxis,
+        yAxis: { type: 'value', axisLabel: { color: '#71847c', formatter: '{value}%' }, splitLine: { lineStyle: { color: 'rgba(115,138,129,.12)' } } },
+        tooltip: { trigger: 'axis', formatter: (params: Array<{ axisValue: string; value: number }>) => `${params[0]?.axisValue ?? ''}<br/>累计价格变化：${(params[0]?.value ?? 0).toFixed(2)}%` },
+        series: [{ type: 'line', data: series.map((point) => (point.close / base - 1) * 100), showSymbol: false, lineStyle: { color: '#6fc9ff', width: 2 }, areaStyle: { color: 'rgba(111,201,255,.08)' } }],
+      };
+    }
+    if (view === 'volume') {
+      return {
+        animation: false,
+        grid: { left: 18, right: 18, top: 25, bottom: 28, containLabel: true },
+        xAxis: commonAxis,
+        yAxis: { type: 'value', axisLabel: { color: '#71847c', formatter: (value: number) => value >= 1e8 ? `${(value / 1e8).toFixed(1)}亿` : `${(value / 1e4).toFixed(0)}万` }, splitLine: { lineStyle: { color: 'rgba(115,138,129,.12)' } } },
+        tooltip: { trigger: 'axis' },
+        series: [{ type: 'bar', data: series.map((point) => point.volume), itemStyle: { color: '#6fc9ff', opacity: .62 } }],
+      };
+    }
+    return {
+      animation: false,
+      grid: { left: 18, right: 18, top: 25, bottom: 28, containLabel: true },
+      xAxis: commonAxis,
+      yAxis: { type: 'value', scale: true, axisLabel: { color: '#71847c' }, splitLine: { lineStyle: { color: 'rgba(115,138,129,.12)' } } },
+      tooltip: { trigger: 'axis' },
+      series: [{ type: 'candlestick', data: series.map((point) => [point.open, point.close, point.low, point.high]), itemStyle: { color: '#b6f36b', color0: '#ff8979', borderColor: '#b6f36b', borderColor0: '#ff8979' } }],
+    };
+  }, [series, view]);
+  return (
+    <section className="rw-panel rw-price-panel">
+      <header className="rw-panel-head"><div><span>MARKET STRUCTURE</span><h3>真实价格、成交量与累计变化</h3><p>使用同一份复权日线；不把指数曲线伪装成逐笔行情。</p></div><BarChart3 size={20} /></header>
+      <div className="rw-price-tools" role="group" aria-label="价格图表视图">
+        {([['candle', 'K线'], ['returns', '累计变化'], ['volume', '成交量']] as const).map(([id, label]) => <button key={id} className={view === id ? 'active' : ''} onClick={() => setView(id)}>{label}</button>)}
+        <span>样本点 {series.length} · 截至 {result.data.actualEndDate}</span>
+      </div>
+      <Suspense fallback={<div className="rw-chart-loading" style={{ height: 300 }}><LoaderCircle className="spin" size={20} />正在加载价格图</div>}><LightChart option={option} height={300} /></Suspense>
+    </section>
+  );
+}
+
+function factorTone(status: FactorObservation['status']) {
+  return status === 'support' ? 'support' : status === 'challenge' ? 'challenge' : 'neutral';
+}
+
+function formatFactorValue(observation: FactorObservation) {
+  if (observation.value === null) return '—';
+  if (observation.id === 'liquidity20') return observation.value >= 100_000_000 ? `¥${(observation.value / 100_000_000).toFixed(2)}亿` : `¥${(observation.value / 10_000).toFixed(0)}万`;
+  return `${observation.value > 0 ? '+' : ''}${observation.value.toFixed(2)}${observation.unit}`;
+}
+
+function FactorAnalysisPanel({ result }: { result: BacktestResult }) {
+  const analysis = result.factorAnalysis;
+  return (
+    <section className="rw-panel rw-factor-panel">
+      <header className="rw-panel-head"><div><span>FACTOR LAB · {analysis.asOf}</span><h3>因子分析：解释行情，不承诺预测</h3><p>{analysis.method}</p></div><Radar size={20} /></header>
+      <div className="rw-factor-observations">
+        {analysis.observations.map((observation) => <article key={observation.id} className={factorTone(observation.status)}><span>{observation.label}</span><strong>{formatFactorValue(observation)}</strong><small>{observation.interpretation}</small></article>)}
+      </div>
+      <div className="rw-factor-decomposition">
+        <div><span>平均投入</span><b>{analysis.decomposition.averageInvestedPercent}%</b></div>
+        <div><span>平均现金</span><b>{analysis.decomposition.averageCashPercent}%</b></div>
+        <div><span>成本拖累</span><b>{analysis.decomposition.estimatedCostPercent}%</b></div>
+      </div>
+      <div className="rw-table-wrap"><table className="rw-table rw-factor-table"><thead><tr><th>历史条件分组</th><th>正信号样本</th><th>负信号样本</th><th>正信号未来收益</th><th>负信号未来收益</th><th>差值</th></tr></thead><tbody>{analysis.tests.map((test) => <tr key={test.id}><td>{test.label}<small>{test.warning}</small></td><td>{test.positiveObservations}</td><td>{test.negativeObservations}</td><td className={metricTone(test.positiveAverageForwardReturnPercent)}>{signedPercent(test.positiveAverageForwardReturnPercent)}</td><td className={metricTone(test.negativeAverageForwardReturnPercent)}>{signedPercent(test.negativeAverageForwardReturnPercent)}</td><td className={metricTone(test.advantagePercent)}>{signedPercent(test.advantagePercent)}</td></tr>)}</tbody></table></div>
+      <div className="rw-factor-warnings"><AlertTriangle size={15} /><div>{analysis.warnings.map((warning) => <p key={warning}>{warning}</p>)}</div></div>
+    </section>
   );
 }
 
@@ -538,7 +620,7 @@ function MarketSection({ overview, overviewLoading, onRefreshOverview }: Researc
         <div><Clock3 size={16} /><span>数据频率<b>交易日日线</b></span></div>
         <div><RefreshCw size={16} /><span>刷新策略<b>10分钟缓存</b></span></div>
         <div><AlertTriangle size={16} /><span>实时状态<b>非盘中实时</b></span></div>
-        <p>当前源最新交易日：{latestTradingDate}。页面刷新时间不等于成交时间，请以卡片日期为准。</p>
+        <p>当前源最新交易日：{latestTradingDate}。后台每 {overview?.autoRefresh.intervalMinutes ?? 10} 分钟预热公开日线；页面刷新时间不等于成交时间，请以卡片日期为准。</p>
       </section>
       {overview ? <>
         <section className="rw-market-grid">
@@ -552,7 +634,7 @@ function MarketSection({ overview, overviewLoading, onRefreshOverview }: Researc
                 <span>20 日<b className={metricTone(snapshot.twentyDayChangePercent ?? 0)}>{snapshot.twentyDayChangePercent === null ? '—' : signedPercent(snapshot.twentyDayChangePercent)}</b></span>
                 <span>约 1 年<b className={metricTone(snapshot.oneYearChangePercent ?? 0)}>{snapshot.oneYearChangePercent === null ? '—' : signedPercent(snapshot.oneYearChangePercent)}</b></span>
               </div>
-              <footer>{snapshot.date ?? snapshot.message ?? '未取得行情'}{snapshot.fetchedAt ? ` · 源更新 ${new Date(snapshot.fetchedAt).toLocaleString('zh-CN')}` : ''}</footer>
+              <footer><span>{snapshot.date ?? snapshot.message ?? '未取得行情'}{snapshot.fetchedAt ? ` · 源更新 ${new Date(snapshot.fetchedAt).toLocaleString('zh-CN')}` : ''}</span>{snapshot.sourceUrl && <a href={snapshot.sourceUrl} target="_blank" rel="noreferrer">核对源数据 <ExternalLink size={12} /></a>}</footer>
             </article>
           ))}
         </section>
@@ -598,7 +680,7 @@ function ResearchSection(props: ResearchWorkspaceProps) {
   const { result, loading, error } = props;
   return (
     <div className="rw-stack">
-      <section className="rw-section-title"><div><span>STRATEGY LAB</span><h2>策略实验室 · 真实行情与防过拟合审计</h2><p>默认十年区间。系统不会为了跑赢黄金自动移动开始日期、筛选参数或删除难看的阶段。</p></div></section>
+      <section className="rw-section-title"><div><span>STRATEGY LAB</span><h2>策略实验室 · 真实行情、因子分析与防过拟合审计</h2><p>默认十年区间。系统不会为了跑赢黄金自动移动开始日期、筛选参数或删除难看的阶段。</p></div></section>
       <StrategyTemplateRail request={props.request} onRequestChange={props.onRequestChange} onRun={props.onRun} />
       <BacktestControls {...props} />
       {!result ? <EmptyResearch loading={loading} error={error} onRun={() => void props.onRun()} /> : <>
@@ -613,6 +695,8 @@ function ResearchSection(props: ResearchWorkspaceProps) {
           <MetricCard label="样本外 Sharpe" value={result.metrics.outOfSample.sharpe.toFixed(2)} detail={`波动率 ${result.metrics.outOfSample.volatilityPercent}%`} />
         </section>
         <section className="rw-panel rw-chart-panel" data-tour="result-explanation"><header className="rw-panel-head"><div><span>EQUITY CURVE</span><h3>全历史净值与样本外分界</h3></div><LineChart size={20} /></header><EquityChart result={result} /></section>
+        <MarketPriceChart result={result} />
+        <FactorAnalysisPanel result={result} />
         <section className="rw-panel" data-tour="benchmark-comparison"><header className="rw-panel-head"><div><span>BASELINE TEST</span><h3>最后 30% 样本外：谁真正更好？</h3></div><Scale size={20} /></header><MetricsTable result={result} /><div className="rw-honest-line"><AlertOctagon size={18} /><p>{result.comparison.honestConclusion}</p></div></section>
         <section className="rw-two-col">
           <article className="rw-panel" data-tour="strategy-health"><header className="rw-panel-head"><div><span>ANTI-OVERFIT REPORT</span><h3>反过拟合检查</h3></div><ShieldCheck size={20} /></header><ValidationList result={result} /></article>
