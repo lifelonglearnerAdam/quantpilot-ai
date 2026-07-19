@@ -6,6 +6,7 @@ import {
   parseEastmoneyKlines,
   parseSnapshotCsv,
 } from '../../server/modules/market-research/market-data.service';
+import { MarketIntelligenceService, parseFeedDocument } from '../../server/modules/market-research/market-intelligence.service';
 import type {
   BacktestRequest,
   DataSourceInfo,
@@ -77,6 +78,33 @@ describe('market research engine', () => {
     expect(coverage.feeds.find((feed) => feed.id === 'finnhub-transcripts')?.status).toBe('license_required');
     expect(coverage.feeds.find((feed) => feed.id === 'broker-private-order-flow')?.status).toBe('private_unavailable');
     expect(JSON.stringify(coverage)).not.toContain('do-not-leak');
+  });
+
+  it('parses RSS and Atom news with a structured XML parser', () => {
+    const rss = parseFeedDocument('<?xml version="1.0"?><rss><channel><item><title>War risk moves markets</title><link>https://example.test/rss</link><description>Public summary</description><pubDate>Sun, 19 Jul 2026 12:00:00 GMT</pubDate></item></channel></rss>');
+    const atom = parseFeedDocument('<?xml version="1.0"?><feed><entry><title>NVIDIA files an update</title><link rel="alternate" href="https://example.test/atom"/><summary>Regulatory filing</summary><updated>2026-07-19T12:01:00Z</updated></entry></feed>');
+    expect(rss[0]).toMatchObject({ title: 'War risk moves markets', url: 'https://example.test/rss' });
+    expect(atom[0]).toMatchObject({ title: 'NVIDIA files an update', url: 'https://example.test/atom' });
+  });
+
+  it('aggregates public intelligence and classifies major events without paid full text', async () => {
+    const originalFetch = global.fetch;
+    global.fetch = jest.fn().mockImplementation(async (input: string | URL | Request) => {
+      const url = String(input);
+      const text = url.includes('gdeltproject')
+        ? JSON.stringify({ articles: [{ title: 'Sanctions and missile attack raise oil price risk', url: 'https://example.test/event', seendate: '20260719T120000Z' }] })
+        : '<?xml version="1.0"?><rss><channel><item><title>Microsoft earnings guidance update</title><link>https://example.test/company</link><description>Official public summary</description><pubDate>Sun, 19 Jul 2026 12:00:00 GMT</pubDate></item></channel></rss>';
+      return { ok: true, status: 200, text: async () => text } as unknown as Response;
+    });
+    try {
+      const feed = await new MarketIntelligenceService().getFeed(true);
+      expect(feed.items.some((item) => item.impact === 'critical')).toBe(true);
+      expect(feed.items.some((item) => item.entities.includes('Microsoft'))).toBe(true);
+      expect(feed.autoRefresh.clientPollSeconds).toBe(60);
+      expect(feed.sources.every((sourceStatus) => sourceStatus.status === 'available')).toBe(true);
+    } finally {
+      global.fetch = originalFetch;
+    }
   });
 
   it('parses Eastmoney daily rows into auditable OHLCV bars', () => {

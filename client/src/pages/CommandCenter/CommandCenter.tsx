@@ -25,6 +25,7 @@ import { toast } from 'sonner';
 
 import {
   getDataCoverage,
+  getMarketIntelligence,
   getMarketOverview,
   getResearchCatalog,
   runMarketBacktest,
@@ -53,6 +54,7 @@ import type {
   BacktestRequest,
   BacktestResult,
   DataCoverage,
+  MarketIntelligenceFeed,
   MarketOverview,
 } from '@shared/market-research.interface';
 import '@client/src/features/starter-lab/starter-lab.css';
@@ -129,9 +131,11 @@ export default function CommandCenter() {
   const [result, setResult] = useState<BacktestResult | null>(null);
   const [overview, setOverview] = useState<MarketOverview | null>(null);
   const [dataCoverage, setDataCoverage] = useState<DataCoverage | null>(null);
+  const [intelligence, setIntelligence] = useState<MarketIntelligenceFeed | null>(null);
   const [catalog, setCatalog] = useState<ResearchCatalog | null>(null);
   const [loading, setLoading] = useState(false);
   const [overviewLoading, setOverviewLoading] = useState(false);
+  const [intelligenceLoading, setIntelligenceLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [configHydrated, setConfigHydrated] = useState(false);
   const initialRunStarted = useRef(false);
@@ -191,6 +195,17 @@ export default function CommandCenter() {
     }
   }, []);
 
+  const refreshIntelligence = useCallback(async (forceRefresh = false) => {
+    setIntelligenceLoading(true);
+    try {
+      setIntelligence(await getMarketIntelligence(forceRefresh));
+    } catch (intelligenceError) {
+      if (forceRefresh) toast.error(`全球情报刷新失败：${readableError(intelligenceError)}`);
+    } finally {
+      setIntelligenceLoading(false);
+    }
+  }, []);
+
   useEffect(() => {
     void refreshOverview();
     getResearchCatalog().then(setCatalog).catch(() => {
@@ -199,6 +214,12 @@ export default function CommandCenter() {
     const timer = window.setInterval(() => void refreshOverview(), 10 * 60 * 1000);
     return () => window.clearInterval(timer);
   }, [refreshOverview]);
+
+  useEffect(() => {
+    void refreshIntelligence();
+    const timer = window.setInterval(() => void refreshIntelligence(), 60 * 1000);
+    return () => window.clearInterval(timer);
+  }, [refreshIntelligence]);
 
   const runResearch = useCallback(async (override?: BacktestRequest) => {
     const nextRequest = override ?? request;
@@ -392,6 +413,8 @@ export default function CommandCenter() {
           result={result}
           overview={overview}
           dataCoverage={dataCoverage}
+          intelligence={intelligence}
+          intelligenceLoading={intelligenceLoading}
           catalog={catalog}
           request={request}
           loading={loading}
@@ -400,6 +423,7 @@ export default function CommandCenter() {
           onRequestChange={setRequest}
           onRun={runResearch}
           onRefreshOverview={() => refreshOverview(true)}
+          onRefreshIntelligence={refreshIntelligence}
           onNavigate={openSection}
           sandbox={sandbox}
           sandboxSaving={sandboxSaving}

@@ -22,6 +22,11 @@ export class MarketResearchController {
     return this.research.dataCoverage();
   }
 
+  @Get('intelligence')
+  intelligence(@Query('force') force = '0') {
+    return this.research.intelligence(force === '1');
+  }
+
   @Get('history')
   history(
     @Query('symbol') symbol = 'CSI300',

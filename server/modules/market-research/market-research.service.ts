@@ -5,10 +5,14 @@ import { ASSET_CATALOG, STRATEGIES } from './asset-catalog';
 import { runBacktestEngine } from './backtest-engine';
 import { buildDataCoverage } from './data-coverage';
 import { MarketDataService } from './market-data.service';
+import { MarketIntelligenceService } from './market-intelligence.service';
 
 @Injectable()
 export class MarketResearchService {
-  constructor(private readonly marketData: MarketDataService) {}
+  constructor(
+    private readonly marketData: MarketDataService,
+    private readonly marketIntelligence: MarketIntelligenceService,
+  ) {}
 
   catalog() {
     return {
@@ -32,6 +36,10 @@ export class MarketResearchService {
 
   dataCoverage() {
     return buildDataCoverage();
+  }
+
+  intelligence(forceRefresh = false) {
+    return this.marketIntelligence.getFeed(forceRefresh);
   }
 
   history(symbol: string, startDate: string, endDate: string) {

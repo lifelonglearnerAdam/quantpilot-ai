@@ -105,6 +105,55 @@ export interface DataCoverage {
   guardrails: string[];
 }
 
+export type IntelligenceCategory =
+  | 'geopolitical'
+  | 'monetary_policy'
+  | 'regulation'
+  | 'supply_chain'
+  | 'company'
+  | 'market';
+
+export type IntelligenceImpact = 'critical' | 'high' | 'medium';
+
+export interface IntelligenceItem {
+  id: string;
+  title: string;
+  summary: string;
+  url: string;
+  source: string;
+  sourceType: 'official' | 'regulatory' | 'news_index';
+  publishedAt: string;
+  fetchedAt: string;
+  category: IntelligenceCategory;
+  impact: IntelligenceImpact;
+  entities: string[];
+  matchedTerms: string[];
+}
+
+export interface IntelligenceSourceStatus {
+  id: string;
+  name: string;
+  status: 'available' | 'unavailable';
+  fetchedAt: string;
+  itemCount: number;
+  message?: string;
+}
+
+export interface MarketIntelligenceFeed {
+  generatedAt: string;
+  items: IntelligenceItem[];
+  sources: IntelligenceSourceStatus[];
+  trackedEntities: string[];
+  disclosure: string;
+  autoRefresh: {
+    enabled: boolean;
+    serverIntervalMinutes: number;
+    clientPollSeconds: number;
+    nextServerRefreshAt: string;
+    sourceMode: 'near_real_time_public';
+  };
+}
+
 export interface BacktestRequest {
   symbol: MarketSymbol;
   strategy: StrategyId;

@@ -50,6 +50,8 @@ import type {
   DataFeedCategory,
   DataFeedConnector,
   FactorObservation,
+  IntelligenceCategory,
+  MarketIntelligenceFeed,
   MarketOverview,
   MetricSet,
   ValidationStatus,
@@ -76,6 +78,8 @@ interface ResearchWorkspaceProps {
   result: BacktestResult | null;
   overview: MarketOverview | null;
   dataCoverage: DataCoverage | null;
+  intelligence: MarketIntelligenceFeed | null;
+  intelligenceLoading: boolean;
   catalog: ResearchCatalog | null;
   request: BacktestRequest;
   loading: boolean;
@@ -84,6 +88,7 @@ interface ResearchWorkspaceProps {
   onRequestChange: (next: BacktestRequest) => void;
   onRun: (override?: BacktestRequest) => Promise<void>;
   onRefreshOverview: () => Promise<void>;
+  onRefreshIntelligence: (forceRefresh?: boolean) => Promise<void>;
   onNavigate: (section: WorkspaceSection) => void;
   sandbox: SandboxSettings;
   sandboxSaving: boolean;
@@ -639,6 +644,75 @@ const dataCategoryLabels: Record<DataFeedCategory, string> = {
   institutional_flow: '资金流与订单流',
 };
 
+const intelligenceCategoryLabels: Record<IntelligenceCategory, string> = {
+  geopolitical: '战争与地缘',
+  monetary_policy: '央行与宏观',
+  regulation: '监管与政策',
+  supply_chain: '供应链与灾害',
+  company: 'ETF核心公司',
+  market: '市场事件',
+};
+
+const intelligenceImpactLabels = {
+  critical: '重大突发',
+  high: '高影响',
+  medium: '持续跟踪',
+} as const;
+
+type IntelligenceFilter = 'all' | IntelligenceCategory;
+
+function relativeNewsTime(value: string) {
+  const elapsedMinutes = Math.max(0, Math.floor((Date.now() - Date.parse(value)) / 60_000));
+  if (elapsedMinutes < 1) return '刚刚';
+  if (elapsedMinutes < 60) return `${elapsedMinutes} 分钟前`;
+  if (elapsedMinutes < 1_440) return `${Math.floor(elapsedMinutes / 60)} 小时前`;
+  return new Date(value).toLocaleDateString('zh-CN');
+}
+
+function IntelligenceWire({ feed, loading }: { feed: MarketIntelligenceFeed | null; loading: boolean }) {
+  const [filter, setFilter] = useState<IntelligenceFilter>('all');
+  const filters: Array<{ id: IntelligenceFilter; label: string }> = [
+    { id: 'all', label: '全部' },
+    { id: 'geopolitical', label: '战争与地缘' },
+    { id: 'monetary_policy', label: '央行' },
+    { id: 'regulation', label: '监管' },
+    { id: 'supply_chain', label: '供应链' },
+    { id: 'company', label: '核心公司' },
+  ];
+  if (!feed) {
+    return <section className="rw-intelligence-wire rw-intelligence-loading"><LoaderCircle className={loading ? 'spin' : ''} size={22} /><div><b>{loading ? '正在聚合全球事件与公司披露' : '情报流暂时不可用'}</b><p>行情和回测仍可独立使用；系统不会用旧标题伪装成最新新闻。</p></div></section>;
+  }
+  const visibleItems = feed.items.filter((item) => filter === 'all' || item.category === filter).slice(0, 36);
+  const availableSources = feed.sources.filter((source) => source.status === 'available').length;
+  const criticalCount = feed.items.filter((item) => item.impact === 'critical').length;
+  return (
+    <section className="rw-intelligence-wire">
+      <header className="rw-intelligence-head">
+        <div><span><Radar size={13} />LIVE EVENT WIRE</span><h3>全球重大事件与 ETF 核心公司</h3><p>聚合战争、制裁、央行、监管、灾害、供应链以及大型成份公司公开消息；标题点击后直接核对原文。</p></div>
+        <div className="rw-intelligence-health"><b>{availableSources}/{feed.sources.length}</b><span>来源在线</span><em>{criticalCount} 条重大突发</em></div>
+      </header>
+      <div className="rw-intelligence-meta">
+        <span><RefreshCw size={12} />页面每 {feed.autoRefresh.clientPollSeconds} 秒同步</span>
+        <span><Clock3 size={12} />服务端每 {feed.autoRefresh.serverIntervalMinutes} 分钟聚合</span>
+        <span><Globe2 size={12} />{feed.trackedEntities.length} 家核心公司监控</span>
+        <small>更新于 {new Date(feed.generatedAt).toLocaleString('zh-CN')}</small>
+      </div>
+      <div className="rw-intelligence-filters" role="tablist" aria-label="情报分类">
+        {filters.map((item) => <button key={item.id} className={filter === item.id ? 'active' : ''} onClick={() => setFilter(item.id)} role="tab" aria-selected={filter === item.id}>{item.label}<b>{item.id === 'all' ? feed.items.length : feed.items.filter((news) => news.category === item.id).length}</b></button>)}
+      </div>
+      <div className="rw-news-list">
+        {visibleItems.length ? visibleItems.map((item) => (
+          <article key={item.id} className={`rw-news-item ${item.impact}`}>
+            <div className="rw-news-time"><b>{relativeNewsTime(item.publishedAt)}</b><span>{new Date(item.publishedAt).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })}</span></div>
+            <div className="rw-news-copy"><div><em>{intelligenceImpactLabels[item.impact]}</em><span>{intelligenceCategoryLabels[item.category]}</span><small>{item.source}</small></div><a href={item.url} target="_blank" rel="noreferrer">{item.title}<ExternalLink size={13} /></a><p>{item.summary}</p>{item.entities.length > 0 && <footer>{item.entities.map((entity) => <span key={entity}>{entity}</span>)}</footer>}</div>
+          </article>
+        )) : <div className="rw-news-empty"><CheckCircle2 size={18} /><p>当前分类暂无新事件。系统不会为了填满列表重复旧新闻。</p></div>}
+      </div>
+      <footer className="rw-intelligence-disclosure"><AlertTriangle size={14} /><p>{feed.disclosure}</p></footer>
+    </section>
+  );
+}
+
 const dataStatusMeta: Record<DataFeedConnector['status'], { label: string; detail: string }> = {
   configured: { label: '已配置待验收', detail: '已检测到官方 API 配置，仍需字段与时效验收' },
   public_source: { label: '公开可核对', detail: '无需绕过登录或付费墙' },
@@ -682,12 +756,12 @@ function DataCoveragePanel({ coverage }: { coverage: DataCoverage | null }) {
   );
 }
 
-function MarketSection({ overview, dataCoverage, overviewLoading, onRefreshOverview }: ResearchWorkspaceProps) {
+function MarketSection({ overview, dataCoverage, intelligence, intelligenceLoading, overviewLoading, onRefreshOverview, onRefreshIntelligence }: ResearchWorkspaceProps) {
   const weekendClosed = [0, 6].includes(new Date().getDay());
   const latestTradingDate = overview?.snapshots.map((item) => item.date).filter((value): value is string => Boolean(value)).sort().at(-1) ?? '尚未取得';
   return (
     <div className="rw-stack">
-      <section className="rw-section-title"><div><span>GLOBAL MARKET INTELLIGENCE</span><h2>全球情报 · 先从可核验的价格事实开始</h2><p>这里不编造新闻摘要。第一阶段展示真实收盘价、区间变化、日期与来源；宏观、财报和事件图谱会在取得合规数据授权后接入。</p></div><button className="rw-secondary" onClick={() => void onRefreshOverview()} disabled={overviewLoading}>{overviewLoading ? <LoaderCircle className="spin" size={15} /> : <RefreshCw size={15} />}刷新行情</button></section>
+      <section className="rw-section-title"><div><span>GLOBAL MARKET INTELLIGENCE</span><h2>全球情报 · 突发事件、核心公司与真实行情</h2><p>新闻来自公开事件索引、监管披露和公司官方信息流；每条保留发布时间、来源和原文链接，不把未经证实的摘要直接变成交易指令。</p></div><button className="rw-secondary" onClick={() => void Promise.all([onRefreshOverview(), onRefreshIntelligence(true)])} disabled={overviewLoading || intelligenceLoading}>{overviewLoading || intelligenceLoading ? <LoaderCircle className="spin" size={15} /> : <RefreshCw size={15} />}刷新行情与新闻</button></section>
       <section className="rw-market-cadence" aria-label="行情数据频率">
         <div><Landmark size={16} /><span>市场状态<b>{weekendClosed ? '周末休市' : '交易日 · 非实时'}</b></span></div>
         <div><Clock3 size={16} /><span>数据频率<b>交易日日线</b></span></div>
@@ -695,6 +769,7 @@ function MarketSection({ overview, dataCoverage, overviewLoading, onRefreshOverv
         <div><AlertTriangle size={16} /><span>实时状态<b>非盘中实时</b></span></div>
         <p>当前源最新交易日：{latestTradingDate}。后台每 {overview?.autoRefresh.intervalMinutes ?? 10} 分钟预热公开日线；页面刷新时间不等于成交时间，请以卡片日期为准。</p>
       </section>
+      <IntelligenceWire feed={intelligence} loading={intelligenceLoading} />
       {overview ? <>
         <section className="rw-market-grid">
           {overview.snapshots.map((snapshot) => (
