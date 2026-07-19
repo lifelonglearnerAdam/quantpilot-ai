@@ -18,6 +18,7 @@ import type {
 } from '@shared/market-research.interface';
 import { ASSET_CATALOG, STRATEGIES } from './asset-catalog';
 import { analyzeFactors } from './factor-analysis';
+import { buildResearchWorkflow } from './research-workflow';
 
 interface SimulationPoint {
   date: string;
@@ -616,47 +617,52 @@ export function runBacktestEngine(input: EngineInput): BacktestResult {
     conclusion: verdict.title,
     evidence: honestConclusion,
   });
+  const generatedAt = new Date().toISOString();
+  const data: BacktestResult['data'] = {
+    requestedStartDate: request.startDate,
+    requestedEndDate: request.endDate,
+    actualStartDate: assetBars[0].date,
+    actualEndDate: assetBars.at(-1)!.date,
+    tradingDays: assetBars.length,
+    splitDate: assetBars[splitIndex].date,
+    researchDays: splitIndex + 1,
+    outOfSampleDays: assetBars.length - splitIndex,
+    primary: assetSource,
+    goldBenchmark: goldSource,
+    qualityWarnings: [
+      ...(assetSource.provider === 'yahoo' ? ['目标资产使用了故障回退数据源。'] : []),
+      ...(goldSource.provider === 'yahoo' ? ['黄金基准使用了故障回退数据源。'] : []),
+      ...(assetSource.provider === 'snapshot' ? ['目标资产使用带校验的历史快照，最新日期可能早于今天。'] : []),
+      ...(goldSource.provider === 'snapshot' ? ['黄金基准使用带校验的历史快照，最新日期可能早于今天。'] : []),
+      '当前使用指数或 ETF 自身价格，不能据此验证成份股选择中的生存偏差。',
+      '日线回测无法还原盘中排队、涨跌停和部分成交。',
+      ...(isCrossBorderQdii ? ['跨境QDII缺少逐时IOPV；本结果不含真实溢价门禁，只能作纯价格诊断。'] : []),
+    ],
+  };
+  const comparison: BacktestResult['comparison'] = {
+    versusAssetOosCagrPercent: versusAsset,
+    versusGoldOosCagrPercent: versusGold,
+    versusCashOosCagrPercent: versusCash,
+    bestSimpleBenchmark: bestSimple.label,
+    honestConclusion,
+  };
+  const researchWorkflow = buildResearchWorkflow({ metrics: strategyMetrics, comparison, execution, validation, factorAnalysis, verdict, data, generatedAt });
 
   return {
     runId: randomUUID(),
-    generatedAt: new Date().toISOString(),
+    generatedAt,
     request,
     asset: ASSET_CATALOG[request.symbol],
     strategy: { id: request.strategy, ...STRATEGIES[request.strategy] },
-    data: {
-      requestedStartDate: request.startDate,
-      requestedEndDate: request.endDate,
-      actualStartDate: assetBars[0].date,
-      actualEndDate: assetBars.at(-1)!.date,
-      tradingDays: assetBars.length,
-      splitDate: assetBars[splitIndex].date,
-      researchDays: splitIndex + 1,
-      outOfSampleDays: assetBars.length - splitIndex,
-      primary: assetSource,
-      goldBenchmark: goldSource,
-      qualityWarnings: [
-        ...(assetSource.provider === 'yahoo' ? ['目标资产使用了故障回退数据源。'] : []),
-        ...(goldSource.provider === 'yahoo' ? ['黄金基准使用了故障回退数据源。'] : []),
-        ...(assetSource.provider === 'snapshot' ? ['目标资产使用带校验的历史快照，最新日期可能早于今天。'] : []),
-        ...(goldSource.provider === 'snapshot' ? ['黄金基准使用带校验的历史快照，最新日期可能早于今天。'] : []),
-        '当前使用指数或 ETF 自身价格，不能据此验证成份股选择中的生存偏差。',
-        '日线回测无法还原盘中排队、涨跌停和部分成交。',
-        ...(isCrossBorderQdii ? ['跨境QDII缺少逐时IOPV；本结果不含真实溢价门禁，只能作纯价格诊断。'] : []),
-      ],
-    },
+    data,
     metrics: strategyMetrics,
     benchmarks,
-    comparison: {
-      versusAssetOosCagrPercent: versusAsset,
-      versusGoldOosCagrPercent: versusGold,
-      versusCashOosCagrPercent: versusCash,
-      bestSimpleBenchmark: bestSimple.label,
-      honestConclusion,
-    },
+    comparison,
     execution,
     curve: indices.map((index) => fullCurve[index]),
     priceSeries,
     factorAnalysis,
+    researchWorkflow,
     trades: simulation.trades.slice(-300),
     sensitivity,
     validation,

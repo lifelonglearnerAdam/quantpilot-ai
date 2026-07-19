@@ -194,6 +194,37 @@ export interface FactorAnalysis {
   warnings: string[];
 }
 
+export interface ResearchWorkflowStage {
+  id: string;
+  role: string;
+  title: string;
+  status: 'complete' | 'warning' | 'blocked';
+  summary: string;
+  evidence: string[];
+}
+
+export interface ResearchWorkflow {
+  framework: 'trading_agents_inspired';
+  generatedAt: string;
+  stages: ResearchWorkflowStage[];
+  debate: {
+    bull: string;
+    bear: string;
+    judge: string;
+  };
+  portfolioDecision: {
+    action: 'continue_research' | 'simulation_only' | 'reject';
+    label: string;
+    confidencePercent: number;
+    rationale: string;
+    invalidation: string;
+  };
+  memory: {
+    keyLessons: string[];
+    nextReview: string;
+  };
+}
+
 export interface MarketChartPoint {
   date: string;
   open: number;
@@ -248,6 +279,7 @@ export interface BacktestResult {
   curve: EquityPoint[];
   priceSeries: MarketChartPoint[];
   factorAnalysis: FactorAnalysis;
+  researchWorkflow: ResearchWorkflow;
   trades: TradeRecord[];
   sensitivity: SensitivityResult[];
   validation: ValidationCheck[];

@@ -427,6 +427,25 @@ function FactorAnalysisPanel({ result }: { result: BacktestResult }) {
   );
 }
 
+function ResearchWorkflowPanel({ result }: { result: BacktestResult }) {
+  const workflow = result.researchWorkflow;
+  return (
+    <section className="rw-panel rw-workflow-panel">
+      <header className="rw-panel-head"><div><span>TRADINGAGENTS-INSPIRED RESEARCH GRAPH</span><h3>研究委员会：证据如何流到最终决定</h3><p>采用多角色分工与多空辩论；每个节点只引用本次真实回测、因子和数据质量结果。</p></div><Workflow size={20} /></header>
+      <div className="rw-workflow-track">
+        {workflow.stages.map((stage, index) => <div key={stage.id} className={`rw-workflow-stage ${stage.status}`}><span className="rw-workflow-number">{String(index + 1).padStart(2, '0')}</span><div><b>{stage.role}</b><strong>{stage.title}</strong><p>{stage.summary}</p><small>{stage.evidence[0] ?? '暂无证据摘要'}</small></div></div>)}
+      </div>
+      <div className="rw-debate-grid">
+        <article className="bull"><span>看多研究员</span><b>{workflow.debate.bull}</b><p>支持证据只代表值得继续观察，不等于批准交易。</p></article>
+        <article className="bear"><span>看空研究员</span><b>{workflow.debate.bear}</b><p>反方优先寻找基准落后、门禁失败和因子失效。</p></article>
+        <article className="judge"><span>裁判 / 风险官</span><b>{workflow.debate.judge}</b><p>最终决定由样本外、成本、数据质量和权限状态共同决定。</p></article>
+      </div>
+      <div className={`rw-portfolio-decision ${workflow.portfolioDecision.action}`}><div><span>组合经理最终决定</span><h4>{workflow.portfolioDecision.label}</h4><p>{workflow.portfolioDecision.rationale}</p><small>失效条件：{workflow.portfolioDecision.invalidation}</small></div><strong>{workflow.portfolioDecision.confidencePercent}%<small>证据把握</small></strong></div>
+      <div className="rw-research-memory"><div><span>PRIVATE RESEARCH MEMORY</span><b>本次复盘要点</b></div><ul>{workflow.memory.keyLessons.map((lesson) => <li key={lesson}>{lesson}</li>)}</ul><p>下一次优先：{workflow.memory.nextReview}</p></div>
+    </section>
+  );
+}
+
 function SourceStrip({ result }: { result: BacktestResult }) {
   return (
     <div className="rw-source-strip">
@@ -812,6 +831,7 @@ function CommitteeSection({ result, loading, error, onRun }: ResearchWorkspacePr
     <div className="rw-stack">
       <section className="rw-section-title"><div><span>INVESTMENT COMMITTEE</span><h2>投资委员会 · 先摆证据，再下结论</h2><p>当前是规则化证据审阅，不冒充拥有内幕数据的“万能 AI”。每个角色只能引用本次真实回测中可追溯的指标。</p></div></section>
       <SourceStrip result={result} />
+      <ResearchWorkflowPanel result={result} />
       <section className="rw-committee-grid">{result.committee.map((view) => <article key={view.role} className={view.stance}><header><span>{view.role}</span><em>{view.stance === 'support' ? '支持继续研究' : view.stance === 'challenge' ? '提出反对' : '证据不足'}</em></header><h3>{view.conclusion}</h3><p>{view.evidence}</p></article>)}</section>
       <section className={`rw-panel rw-decision ${result.verdict.level}`}><div><span>委员会最终裁决</span><h3>{result.verdict.title}</h3><p>{result.verdict.detail}</p></div><b><LockKeyhole size={16} />不允许真钱自动交易</b></section>
       <section className="rw-two-col"><article className="rw-panel"><header className="rw-panel-head"><div><span>支持证据</span><h3>当前能确认的事实</h3></div><CheckCircle2 size={20} /></header><ul className="rw-evidence-list"><li>使用 {result.data.tradingDays} 个真实交易日</li><li>样本外 Sharpe 为 {result.metrics.outOfSample.sharpe}</li><li>已扣估算交易成本 {compactCurrency(result.execution.estimatedTotalCost)}</li><li>信号执行遵守至少一日延迟</li></ul></article><article className="rw-panel"><header className="rw-panel-head"><div><span>反对证据</span><h3>仍可能错在哪里</h3></div><AlertTriangle size={20} /></header><ul className="rw-evidence-list warning">{result.data.qualityWarnings.map((warning) => <li key={warning}>{warning}</li>)}<li>尚未完成跨国家和滚动窗口复现</li></ul></article></section>
