@@ -12,6 +12,7 @@ import {
   Clock3,
   ClipboardCheck,
   Database,
+  ExternalLink,
   FileWarning,
   FlaskConical,
   Gauge,
@@ -29,10 +30,12 @@ import {
   ShieldAlert,
   ShieldCheck,
   TableProperties,
+  Target,
   TrendingDown,
   TrendingUp,
   WalletCards,
   Workflow,
+  Zap,
 } from 'lucide-react';
 
 import type { ResearchCatalog } from '@client/src/api/market-research';
@@ -99,6 +102,79 @@ const fallbackStrategies: ResearchCatalog['strategies'] = [
   { id: 'monthly_50_30_20', name: '月度再平衡 50 / 30 / 20', description: '目标资产、黄金与现金的固定配置。', parameters: { asset: 50, gold: 30, cash: 20 } },
 ];
 
+type ResearchTemplate = {
+  id: string;
+  title: string;
+  subtitle: string;
+  symbol: BacktestRequest['symbol'];
+  strategy: BacktestRequest['strategy'];
+  startDate: string;
+  holding: string;
+  frequency: string;
+  risk: string;
+  tone: string;
+};
+
+const researchTemplates: ResearchTemplate[] = [
+  {
+    id: 'nasdaq-baseline',
+    title: '纳指100长期观察',
+    subtitle: '先回答长期持有是否已经足够，不主动寻找漂亮参数。',
+    symbol: 'NASDAQ100_QDII',
+    strategy: 'buy_hold',
+    startDate: '2016-01-01',
+    holding: '3年以上',
+    frequency: '一次建仓',
+    risk: 'QDII溢价与汇率',
+    tone: 'cyan',
+  },
+  {
+    id: 'sp500-baseline',
+    title: '标普500简单基准',
+    subtitle: '把复杂策略先和低频持有方案放在同一张成绩单上。',
+    symbol: 'SP500_QDII',
+    strategy: 'buy_hold',
+    startDate: '2023-04-04',
+    holding: '3年以上',
+    frequency: '一次建仓',
+    risk: '溢价、汇率与跟踪误差',
+    tone: 'blue',
+  },
+  {
+    id: 'trend-control',
+    title: '固定趋势规则',
+    subtitle: '20/60日参数预先固定，强制接受样本外与邻域稳定性检查。',
+    symbol: 'CSI300',
+    strategy: 'sma_20_60',
+    startDate: '2016-01-01',
+    holding: '中长期',
+    frequency: '低频择时',
+    risk: '震荡市反复交易',
+    tone: 'green',
+  },
+  {
+    id: 'balanced-control',
+    title: '50/30/20防守组合',
+    subtitle: '沪深300、黄金与现金固定配置，不按结果重新调权重。',
+    symbol: 'CSI300',
+    strategy: 'monthly_50_30_20',
+    startDate: '2016-01-01',
+    holding: '长期',
+    frequency: '月度再平衡',
+    risk: '风险资产同步下跌',
+    tone: 'amber',
+  },
+];
+
+const marketResearchResources = [
+  { name: 'TradingView', label: '跨市场图表', detail: '登录后可保存自选与图表布局', href: 'https://www.tradingview.com/markets/' },
+  { name: 'JoinQuant 聚宽', label: 'A股研究平台', detail: '外部账户独立登录，不与本应用共享密码', href: 'https://www.joinquant.com/' },
+  { name: 'Nasdaq Market Activity', label: '官方市场页', detail: '核对纳指成分与市场活动', href: 'https://www.nasdaq.com/market-activity' },
+  { name: 'S&P Dow Jones Indices', label: '官方指数页', detail: '核对标普500方法与指数资料', href: 'https://www.spglobal.com/spdji/en/indices/equity/sp-500/' },
+  { name: 'FRED', label: '公开宏观数据', detail: '利率、通胀与经济周期研究', href: 'https://fred.stlouisfed.org/' },
+  { name: 'PandaAiquant', label: '开源项目', detail: '借鉴策略入口和运行流程，不采信收益宣传', href: 'https://github.com/PandaAI/PandaAiquant' },
+] as const;
+
 const moduleCards: Array<{
   section: WorkspaceSection;
   title: string;
@@ -147,66 +223,126 @@ function EmptyResearch({ loading, error, onRun }: { loading: boolean; error: str
   );
 }
 
+type EquityChartView = 'wealth' | 'relative' | 'drawdown';
+type EquitySeriesId = 'strategy' | 'asset' | 'gold' | 'cash';
+
+const equitySeriesMeta: Array<{ id: EquitySeriesId; name: string; color: string }> = [
+  { id: 'strategy', name: '策略', color: '#b6f36b' },
+  { id: 'asset', name: '标的持有', color: '#6fc9ff' },
+  { id: 'gold', name: '黄金', color: '#f5c56b' },
+  { id: 'cash', name: '现金', color: '#8a9690' },
+];
+
 function EquityChart({ result, compact = false }: { result: BacktestResult; compact?: boolean }) {
-  const option = useMemo(() => ({
-    animation: false,
-    color: ['#b6f36b', '#6fc9ff', '#f5c56b', '#8a9690'],
-    backgroundColor: 'transparent',
-    grid: { left: compact ? 14 : 20, right: 18, top: 42, bottom: 28, containLabel: true },
-    legend: {
-      top: 4,
-      right: 4,
-      textStyle: { color: '#91a29b', fontSize: 11 },
-      itemWidth: 18,
-      data: ['策略净值', '标的持有', '黄金 ETF', '现金'],
-    },
-    tooltip: {
-      trigger: 'axis',
-      backgroundColor: '#101b18',
-      borderColor: '#31413b',
-      textStyle: { color: '#edf4f0', fontSize: 12 },
-      formatter: (params: Array<{ axisValue: string; marker: string; seriesName: string; value: number }>) => {
-        const point = result.curve.find((item) => item.date === params[0]?.axisValue);
-        const lines = params.map((item) => `${item.marker}${item.seriesName}：${compactCurrency(item.value)}`);
-        if (point) lines.push(`仓位：${point.positionPercent}% · ${point.phase === 'research' ? '研究期' : '样本外'}`);
-        return [`<b>${params[0]?.axisValue ?? ''}</b>`, ...lines].join('<br/>');
+  const [view, setView] = useState<EquityChartView>('wealth');
+  const [visible, setVisible] = useState<Record<EquitySeriesId, boolean>>({ strategy: true, asset: true, gold: true, cash: false });
+  const option = useMemo(() => {
+    const raw: Record<EquitySeriesId, number[]> = {
+      strategy: result.curve.map((point) => point.strategyValue),
+      asset: result.curve.map((point) => point.assetBenchmarkValue),
+      gold: result.curve.map((point) => point.goldBenchmarkValue),
+      cash: result.curve.map((point) => point.cashBenchmarkValue),
+    };
+    const drawdown = (values: number[]) => {
+      let peak = values[0] ?? 1;
+      return values.map((value) => {
+        peak = Math.max(peak, value);
+        return peak === 0 ? 0 : (value / peak - 1) * 100;
+      });
+    };
+    const values: Record<EquitySeriesId, number[]> = view === 'wealth'
+      ? raw
+      : view === 'relative'
+        ? {
+            strategy: raw.strategy.map((value, index) => (value / raw.asset[index] - 1) * 100),
+            asset: raw.asset.map(() => 0),
+            gold: raw.gold.map((value, index) => (value / raw.asset[index] - 1) * 100),
+            cash: raw.cash.map((value, index) => (value / raw.asset[index] - 1) * 100),
+          }
+        : {
+            strategy: drawdown(raw.strategy),
+            asset: drawdown(raw.asset),
+            gold: drawdown(raw.gold),
+            cash: drawdown(raw.cash),
+          };
+    const names = Object.fromEntries(equitySeriesMeta.map((item) => [item.id, item.name])) as Record<EquitySeriesId, string>;
+    const displayValue = (value: number) => view === 'wealth' ? compactCurrency(value) : `${value > 0 ? '+' : ''}${value.toFixed(2)}%`;
+    return {
+      animation: false,
+      color: equitySeriesMeta.map((item) => item.color),
+      backgroundColor: 'transparent',
+      grid: { left: compact ? 14 : 20, right: 18, top: 42, bottom: 28, containLabel: true },
+      legend: {
+        top: 4,
+        right: 4,
+        textStyle: { color: '#91a29b', fontSize: 11 },
+        itemWidth: 18,
+        data: equitySeriesMeta.map((item) => item.name),
+        selected: Object.fromEntries(equitySeriesMeta.map((item) => [item.name, visible[item.id]])),
       },
-    },
-    xAxis: {
-      type: 'category',
-      boundaryGap: false,
-      data: result.curve.map((point) => point.date),
-      axisLine: { lineStyle: { color: '#34443e' } },
-      axisLabel: { color: '#71847c', fontSize: 10, hideOverlap: true },
-    },
-    yAxis: {
-      type: 'value',
-      scale: true,
-      splitLine: { lineStyle: { color: 'rgba(115,138,129,.12)' } },
-      axisLabel: { color: '#71847c', fontSize: 10, formatter: (value: number) => compactCurrency(value) },
-    },
-    series: [
-      {
-        name: '策略净值',
+      tooltip: {
+        trigger: 'axis',
+        backgroundColor: '#101b18',
+        borderColor: '#31413b',
+        textStyle: { color: '#edf4f0', fontSize: 12 },
+        formatter: (params: Array<{ axisValue: string; marker: string; seriesName: string; value: number }>) => {
+          const point = result.curve.find((item) => item.date === params[0]?.axisValue);
+          const lines = params.map((item) => `${item.marker}${item.seriesName}：${displayValue(item.value)}`);
+          if (point) lines.push(`仓位：${point.positionPercent}% · ${point.phase === 'research' ? '研究期' : '样本外'}`);
+          return [`<b>${params[0]?.axisValue ?? ''}</b>`, ...lines].join('<br/>');
+        },
+      },
+      xAxis: {
+        type: 'category',
+        boundaryGap: false,
+        data: result.curve.map((point) => point.date),
+        axisLine: { lineStyle: { color: '#34443e' } },
+        axisLabel: { color: '#71847c', fontSize: 10, hideOverlap: true },
+      },
+      yAxis: {
+        type: 'value',
+        scale: view !== 'drawdown',
+        max: view === 'drawdown' ? 0 : undefined,
+        splitLine: { lineStyle: { color: 'rgba(115,138,129,.12)' } },
+        axisLabel: { color: '#71847c', fontSize: 10, formatter: (value: number) => displayValue(value) },
+      },
+      series: equitySeriesMeta.map((item) => ({
+        name: names[item.id],
         type: 'line',
-        data: result.curve.map((point) => point.strategyValue),
+        data: values[item.id],
         showSymbol: false,
-        lineStyle: { width: 2.6 },
-        areaStyle: { color: 'rgba(182,243,107,.06)' },
-        markLine: {
+        lineStyle: { width: item.id === 'strategy' ? 2.8 : 1.6, type: item.id === 'cash' ? 'dashed' : 'solid' },
+        areaStyle: item.id === 'strategy' && view !== 'relative' ? { color: 'rgba(182,243,107,.05)' } : undefined,
+        markLine: item.id === 'strategy' ? {
           symbol: 'none',
           label: { color: '#f5c56b', formatter: '样本外起点', position: 'insideEndTop' },
           lineStyle: { color: '#f5c56b', type: 'dashed', width: 1 },
           data: [{ xAxis: result.data.splitDate }],
-        },
-      },
-      { name: '标的持有', type: 'line', data: result.curve.map((point) => point.assetBenchmarkValue), showSymbol: false, lineStyle: { width: 1.3 } },
-      { name: '黄金 ETF', type: 'line', data: result.curve.map((point) => point.goldBenchmarkValue), showSymbol: false, lineStyle: { width: 1.3 } },
-      { name: '现金', type: 'line', data: result.curve.map((point) => point.cashBenchmarkValue), showSymbol: false, lineStyle: { width: 1.1, type: 'dashed' } },
-    ],
-  }), [compact, result]);
+        } : undefined,
+      })),
+    };
+  }, [compact, result, view, visible]);
   const height = compact ? 300 : 410;
-  return <Suspense fallback={<div className="rw-chart-loading" style={{ height }}><LoaderCircle className="spin" size={20} />正在加载图表</div>}><LightChart option={option} height={height} /></Suspense>;
+  return (
+    <div className="rw-equity-chart">
+      <div className="rw-chart-controls">
+        <div className="rw-chart-views" role="group" aria-label="图表视图">
+          {([['wealth', '资金曲线'], ['relative', '相对标的'], ['drawdown', '回撤曲线']] as const).map(([id, label]) => (
+            <button key={id} className={view === id ? 'active' : ''} onClick={() => setView(id)}>{label}</button>
+          ))}
+        </div>
+        <div className="rw-chart-series" role="group" aria-label="显示曲线">
+          {equitySeriesMeta.map((item) => (
+            <button key={item.id} className={visible[item.id] ? 'active' : ''} aria-pressed={visible[item.id]} onClick={() => setVisible((current) => ({ ...current, [item.id]: !current[item.id] }))}>
+              <i style={{ backgroundColor: item.color }} />{item.name}
+            </button>
+          ))}
+        </div>
+      </div>
+      {result.strategy.id === 'buy_hold' && <p className="rw-chart-overlap-note"><CheckCircle2 size={13} />当前策略就是买入持有，因此“策略”和“标的持有”会几乎重合；两者差异主要来自手续费与滑点。可切换“相对标的”查看差值。</p>}
+      <Suspense fallback={<div className="rw-chart-loading" style={{ height }}><LoaderCircle className="spin" size={20} />正在加载图表</div>}><LightChart option={option} height={height} /></Suspense>
+    </div>
+  );
 }
 
 function SourceStrip({ result }: { result: BacktestResult }) {
@@ -256,6 +392,60 @@ function MetricsTable({ result }: { result: BacktestResult }) {
   );
 }
 
+function StrategyTemplateRail({
+  request,
+  onRequestChange,
+  onRun,
+  compact = false,
+}: {
+  request: BacktestRequest;
+  onRequestChange: (next: BacktestRequest) => void;
+  onRun: (override?: BacktestRequest) => Promise<void>;
+  compact?: boolean;
+}) {
+  const applyTemplate = (template: ResearchTemplate, run = false) => {
+    const next: BacktestRequest = {
+      ...request,
+      symbol: template.symbol,
+      strategy: template.strategy,
+      startDate: template.startDate,
+      endDate: new Date().toISOString().slice(0, 10),
+      feeBps: template.symbol.endsWith('_QDII') ? 3 : request.feeBps,
+      slippageBps: template.symbol.endsWith('_QDII') ? 10 : request.slippageBps,
+    };
+    onRequestChange(next);
+    if (run) void onRun(next);
+  };
+
+  return (
+    <section className={`rw-template-rail ${compact ? 'compact' : ''}`} data-tour="strategy-templates">
+      <header className="rw-template-head">
+        <div>
+          <span><Target size={14} />PANDAAI-STYLE STRATEGY PICKER</span>
+          <h3>先选研究方案，再决定是否改参数</h3>
+          <p>每个模板都显示适用市场、持有周期、交易频率和主要风险；模板只是研究起点，不是投资推荐。</p>
+        </div>
+        <div className="rw-template-state"><ShieldCheck size={14} /><b>固定参数 · 真实回测</b></div>
+      </header>
+      <div className="rw-template-grid">
+        {researchTemplates.map((template) => {
+          const selected = request.symbol === template.symbol && request.strategy === template.strategy;
+          return (
+            <article key={template.id} className={`rw-template-card ${template.tone} ${selected ? 'selected' : ''}`}>
+              <button className="rw-template-select" onClick={() => applyTemplate(template)} aria-pressed={selected}>
+                <span className="rw-template-card-top"><b>{template.title}</b>{selected && <em>当前</em>}</span>
+                <small>{template.subtitle}</small>
+                <div className="rw-template-meta"><span>{template.holding}</span><span>{template.frequency}</span><span>{template.risk}</span></div>
+              </button>
+              <button className="rw-template-run" onClick={() => applyTemplate(template, true)}><Zap size={14} />载入并运行</button>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 function DashboardSection(props: ResearchWorkspaceProps) {
   const { result, loading, error, overview, onRun, onNavigate } = props;
   if (!result) return <EmptyResearch loading={loading} error={error} onRun={() => void onRun()} />;
@@ -281,12 +471,24 @@ function DashboardSection(props: ResearchWorkspaceProps) {
         </aside>
       </section>
 
+      <section className="rw-command-strip">
+        <div className="rw-command-copy"><span>今天能做什么</span><h3>从一个可验证的问题开始</h3><p>研究数据默认私有；当前只允许虚拟资金和历史回测。</p></div>
+        <div className="rw-command-status"><span><b>仅研究</b>个人数据私有</span><span><b>可模拟</b>含费用与滑点</span><span><b className="blocked">禁止实盘</b>人工总开关关闭</span></div>
+        <div className="rw-command-actions">
+          <button className="rw-primary" onClick={() => onNavigate('cross-border')}><Globe2 size={15} />研究跨境ETF</button>
+          <button className="rw-secondary" onClick={() => onNavigate('research')}><FlaskConical size={15} />运行第一次回测</button>
+          <button className="rw-text-link" onClick={() => onNavigate('risk')}><ShieldAlert size={14} />先看风险门禁 <ArrowRight size={13} /></button>
+        </div>
+      </section>
+
+      <StrategyTemplateRail request={props.request} onRequestChange={props.onRequestChange} onRun={onRun} compact />
+
       <SourceStrip result={result} />
 
       <section className="rw-metric-grid">
         <MetricCard label="样本外年化" value={signedPercent(oos.cagrPercent)} detail={`${result.data.splitDate} 之后独立考试`} tone={metricTone(oos.cagrPercent)} />
         <MetricCard label="黄金样本外年化" value={signedPercent(gold.metrics.outOfSample.cagrPercent)} detail={`策略相差 ${signedPercent(result.comparison.versusGoldOosCagrPercent)}`} tone="gold" />
-        <MetricCard label="样本外最大回撤" value={`-${oos.maxDrawdownPercent.toFixed(2)}%`} detail={`最长水下 ${oos.maxDrawdownDays} 个交易日`} tone="negative" />
+        <MetricCard label="样本外最大回撤" value={`-${oos.maxDrawdownPercent.toFixed(2)}%`} detail={`全区间 -${result.metrics.full.maxDrawdownPercent.toFixed(2)}% · ${oos.maxDrawdownPeakDate ?? '—'} 至 ${oos.maxDrawdownTroughDate ?? '—'}`} tone="negative" />
         <MetricCard label="真实摩擦估算" value={compactCurrency(result.execution.estimatedTotalCost)} detail={`${result.execution.tradeCount} 次交易 · 换手 ${result.execution.totalTurnoverPercent}%`} />
       </section>
 
@@ -326,9 +528,18 @@ function DashboardSection(props: ResearchWorkspaceProps) {
 }
 
 function MarketSection({ overview, overviewLoading, onRefreshOverview }: ResearchWorkspaceProps) {
+  const weekendClosed = [0, 6].includes(new Date().getDay());
+  const latestTradingDate = overview?.snapshots.map((item) => item.date).filter((value): value is string => Boolean(value)).sort().at(-1) ?? '尚未取得';
   return (
     <div className="rw-stack">
       <section className="rw-section-title"><div><span>GLOBAL MARKET INTELLIGENCE</span><h2>全球情报 · 先从可核验的价格事实开始</h2><p>这里不编造新闻摘要。第一阶段展示真实收盘价、区间变化、日期与来源；宏观、财报和事件图谱会在取得合规数据授权后接入。</p></div><button className="rw-secondary" onClick={() => void onRefreshOverview()} disabled={overviewLoading}>{overviewLoading ? <LoaderCircle className="spin" size={15} /> : <RefreshCw size={15} />}刷新行情</button></section>
+      <section className="rw-market-cadence" aria-label="行情数据频率">
+        <div><Landmark size={16} /><span>市场状态<b>{weekendClosed ? '周末休市' : '交易日 · 非实时'}</b></span></div>
+        <div><Clock3 size={16} /><span>数据频率<b>交易日日线</b></span></div>
+        <div><RefreshCw size={16} /><span>刷新策略<b>10分钟缓存</b></span></div>
+        <div><AlertTriangle size={16} /><span>实时状态<b>非盘中实时</b></span></div>
+        <p>当前源最新交易日：{latestTradingDate}。页面刷新时间不等于成交时间，请以卡片日期为准。</p>
+      </section>
       {overview ? <>
         <section className="rw-market-grid">
           {overview.snapshots.map((snapshot) => (
@@ -341,12 +552,18 @@ function MarketSection({ overview, overviewLoading, onRefreshOverview }: Researc
                 <span>20 日<b className={metricTone(snapshot.twentyDayChangePercent ?? 0)}>{snapshot.twentyDayChangePercent === null ? '—' : signedPercent(snapshot.twentyDayChangePercent)}</b></span>
                 <span>约 1 年<b className={metricTone(snapshot.oneYearChangePercent ?? 0)}>{snapshot.oneYearChangePercent === null ? '—' : signedPercent(snapshot.oneYearChangePercent)}</b></span>
               </div>
-              <footer>{snapshot.date ?? snapshot.message ?? '未取得行情'}</footer>
+              <footer>{snapshot.date ?? snapshot.message ?? '未取得行情'}{snapshot.fetchedAt ? ` · 源更新 ${new Date(snapshot.fetchedAt).toLocaleString('zh-CN')}` : ''}</footer>
             </article>
           ))}
         </section>
         <article className="rw-panel rw-disclosure"><ShieldCheck size={19} /><div><h3>数据边界</h3><p>{overview.disclosure}</p><small>本页生成时间：{new Date(overview.generatedAt).toLocaleString('zh-CN')}</small></div></article>
       </> : <EmptyResearch loading={overviewLoading} error={null} onRun={() => void onRefreshOverview()} />}
+      <section className="rw-panel rw-research-links">
+        <header className="rw-panel-head"><div><span>CONNECTED RESEARCH DESK</span><h3>公开与登录研究站点</h3><p>从 QuantPilot 打开外部研究页；外部账户独立登录，本应用不会读取或保存这些站点的密码。</p></div><ExternalLink size={20} /></header>
+        <div>{marketResearchResources.map((resource) => (
+          <a key={resource.name} href={resource.href} target="_blank" rel="noreferrer"><span>{resource.label}</span><b>{resource.name}</b><small>{resource.detail}</small><ExternalLink size={15} /></a>
+        ))}</div>
+      </section>
       <section className="rw-two-col">
         <article className="rw-panel"><header className="rw-panel-head"><div><span>已接入</span><h3>首批公开市场</h3></div><Database size={20} /></header><ul className="rw-checklist"><li><CheckCircle2 />沪深300、中证500、上证50可交易ETF日线</li><li><CheckCircle2 />标普500与纳指100境内QDII日线及失败关闭提示</li><li><CheckCircle2 />华安黄金 ETF 前复权日线</li><li><CheckCircle2 />在线源失败时使用带SHA-256校验的公开行情快照</li><li><CheckCircle2 />每条结果记录抓取时间、来源和快照截止日</li></ul></article>
         <article className="rw-panel"><header className="rw-panel-head"><div><span>尚未伪装完成</span><h3>需要合规授权后再做</h3></div><FileWarning size={20} /></header><ul className="rw-checklist muted"><li><AlertTriangle />实时 Level-2 与逐笔成交</li><li><AlertTriangle />付费研报、电话会议全文与新闻版权</li><li><AlertTriangle />卫星、航运和供应链另类数据</li><li><AlertTriangle />机构订单流与券商专有数据</li></ul></article>
@@ -382,13 +599,17 @@ function ResearchSection(props: ResearchWorkspaceProps) {
   return (
     <div className="rw-stack">
       <section className="rw-section-title"><div><span>STRATEGY LAB</span><h2>策略实验室 · 真实行情与防过拟合审计</h2><p>默认十年区间。系统不会为了跑赢黄金自动移动开始日期、筛选参数或删除难看的阶段。</p></div></section>
+      <StrategyTemplateRail request={props.request} onRequestChange={props.onRequestChange} onRun={props.onRun} />
       <BacktestControls {...props} />
       {!result ? <EmptyResearch loading={loading} error={error} onRun={() => void props.onRun()} /> : <>
         <SourceStrip result={result} />
+        {(props.request.symbol === 'SP500_QDII' || props.request.symbol === 'NASDAQ100_QDII') && (
+          <article className="rw-qdi-scope"><AlertTriangle size={17} /><div><b>回撤口径：人民币 QDII ETF 前复权收盘价</b><p>它同时受到美股指数、人民币汇率、基金跟踪误差与场内溢折价影响，不等于 SPX 或 NDX 指数的美元原币回撤。全区间与样本外结果已分开列示。</p></div></article>
+        )}
         <section className="rw-metric-grid">
           <MetricCard label="全区间年化" value={signedPercent(result.metrics.full.cagrPercent)} detail={`总收益 ${signedPercent(result.metrics.full.totalReturnPercent)}`} tone={metricTone(result.metrics.full.cagrPercent)} />
           <MetricCard label="样本外年化" value={signedPercent(result.metrics.outOfSample.cagrPercent)} detail={`${result.data.outOfSampleDays} 个交易日`} tone={metricTone(result.metrics.outOfSample.cagrPercent)} />
-          <MetricCard label="样本外回撤" value={`-${result.metrics.outOfSample.maxDrawdownPercent}%`} detail={`最差单日 ${signedPercent(result.metrics.outOfSample.worstDayPercent)}`} tone="negative" />
+          <MetricCard label="全区间最大回撤" value={`-${result.metrics.full.maxDrawdownPercent}%`} detail={`${result.metrics.full.maxDrawdownPeakDate ?? '—'} 至 ${result.metrics.full.maxDrawdownTroughDate ?? '—'} · 样本外 -${result.metrics.outOfSample.maxDrawdownPercent}%`} tone="negative" />
           <MetricCard label="样本外 Sharpe" value={result.metrics.outOfSample.sharpe.toFixed(2)} detail={`波动率 ${result.metrics.outOfSample.volatilityPercent}%`} />
         </section>
         <section className="rw-panel rw-chart-panel" data-tour="result-explanation"><header className="rw-panel-head"><div><span>EQUITY CURVE</span><h3>全历史净值与样本外分界</h3></div><LineChart size={20} /></header><EquityChart result={result} /></section>

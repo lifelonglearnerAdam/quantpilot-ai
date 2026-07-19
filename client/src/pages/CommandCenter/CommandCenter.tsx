@@ -349,8 +349,8 @@ export default function CommandCenter() {
         </nav>
         <div className="os-sidebar-foot">
           <div className="os-account"><Users size={16} /><div><span>当前账户</span><b>{maskedUser}</b></div></div>
-          <p><LockKeyhole size={13} />个人研究默认私有</p>
-          <small>同一账号手机与电脑自动同步<br />真实交易保持关闭</small>
+          <p><LockKeyhole size={13} />个人研究空间</p>
+          <small>同一账号手机与电脑自动同步</small>
         </div>
       </aside>
 
@@ -421,7 +421,7 @@ export default function CommandCenter() {
           }}
         />
 
-        <footer className="os-footer"><ShieldCheck size={14} />真实行情 · 可复现回测 · 个人研究默认私有 · 真实资金默认关闭</footer>
+        <footer className="os-footer"><ShieldCheck size={14} />真实日线 · 可复现回测 · 跨端同步</footer>
       </main>
     </div>
   );

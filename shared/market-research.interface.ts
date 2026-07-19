@@ -43,6 +43,7 @@ export interface MarketSnapshot {
   symbol: MarketSymbol;
   name: string;
   date: string | null;
+  fetchedAt: string | null;
   close: number | null;
   dailyChangePercent: number | null;
   twentyDayChangePercent: number | null;
@@ -74,6 +75,8 @@ export interface MetricSet {
   cagrPercent: number;
   maxDrawdownPercent: number;
   maxDrawdownDays: number;
+  maxDrawdownPeakDate: string | null;
+  maxDrawdownTroughDate: string | null;
   volatilityPercent: number;
   sharpe: number;
   calmar: number;

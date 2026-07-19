@@ -146,6 +146,57 @@ describe('market research engine', () => {
     expect(withCost.execution.estimatedTotalCost).toBeGreaterThan(0);
   });
 
+  it('reports the exact peak and trough dates for maximum drawdown', () => {
+    const dates = tradingDates(300);
+    const knownBars = dates.map((date, index): PriceBar => {
+      const close = index <= 99
+        ? 100 + index
+        : index <= 149
+          ? 199 - (index - 99)
+          : 149 + (index - 149);
+      return { date, open: close, high: close, low: close, close, volume: 1_000_000, amount: 100_000_000 };
+    });
+    const result = runBacktestEngine({
+      request: { ...request, symbol: 'SP500_QDII', strategy: 'buy_hold', feeBps: 0, slippageBps: 0 },
+      assetBars: knownBars,
+      goldBars: knownBars,
+      assetSource: source,
+      goldSource: source,
+    });
+    expect(result.metrics.full.maxDrawdownPeakDate).toBe(dates[99]);
+    expect(result.metrics.full.maxDrawdownTroughDate).toBe(dates[149]);
+    expect(result.metrics.full.maxDrawdownPercent).toBeCloseTo((1 - 149 / 199) * 100, 2);
+  });
+
+  it('reconciles the locked QDII drawdowns with their adjusted close series', async () => {
+    const originalFetch = global.fetch;
+    global.fetch = jest.fn().mockRejectedValue(new Error('network blocked'));
+    try {
+      const data = new MarketDataService();
+      const gold = await data.history('GOLD_ETF', '2016-01-01', '2026-07-17');
+      const cases = [
+        { symbol: 'SP500_QDII' as const, start: '2023-04-04', expected: 21.15, peak: '2025-01-24', trough: '2025-04-07' },
+        { symbol: 'NASDAQ100_QDII' as const, start: '2016-01-01', expected: 28.49, peak: '2020-02-13', trough: '2020-03-18' },
+      ];
+      for (const item of cases) {
+        const asset = await data.history(item.symbol, item.start, '2026-07-17');
+        const result = runBacktestEngine({
+          request: { ...request, symbol: item.symbol, strategy: 'buy_hold', startDate: item.start, feeBps: 0, slippageBps: 0 },
+          assetBars: asset.bars,
+          goldBars: gold.bars,
+          assetSource: asset.source,
+          goldSource: gold.source,
+        });
+        expect(result.metrics.full.maxDrawdownPercent).toBe(item.expected);
+        expect(result.metrics.full.maxDrawdownPeakDate).toBe(item.peak);
+        expect(result.metrics.full.maxDrawdownTroughDate).toBe(item.trough);
+        expect(result.metrics.full.maxDrawdownPercent).toBe(result.benchmarks[0].metrics.full.maxDrawdownPercent);
+      }
+    } finally {
+      global.fetch = originalFetch;
+    }
+  });
+
   it('runs a real multi-asset monthly rebalance ledger without non-finite values', () => {
     const result = runBacktestEngine({
       request: { ...request, strategy: 'monthly_50_30_20' },

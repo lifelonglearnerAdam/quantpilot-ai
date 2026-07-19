@@ -149,6 +149,7 @@ export class MarketDataService {
           symbol,
           name: asset.name,
           date: null,
+          fetchedAt: null,
           close: null,
           dailyChangePercent: null,
           twentyDayChangePercent: null,
@@ -164,6 +165,7 @@ export class MarketDataService {
         symbol,
         name: asset.name,
         date: latest.date,
+        fetchedAt: source.fetchedAt,
         close: latest.close,
         dailyChangePercent: percentChange(latest.close, bars.at(-2)?.close),
         twentyDayChangePercent: percentChange(latest.close, bars.at(-21)?.close ?? bars[0]?.close),
@@ -175,7 +177,7 @@ export class MarketDataService {
     return {
       generatedAt: new Date().toISOString(),
       snapshots,
-      disclosure: '本页只复述公开价格事实，不把价格涨跌包装成投资推荐。行情可能延迟，交易前应核对交易所或持牌数据源。',
+      disclosure: '本页是交易日日线快照，不是盘中实时行情。服务端使用10分钟缓存；公开行情源失败时可能回退到更早的校验快照。交易前应核对交易所或持牌数据源。',
     };
   }
 

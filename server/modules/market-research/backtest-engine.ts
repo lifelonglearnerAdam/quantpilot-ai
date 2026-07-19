@@ -240,13 +240,15 @@ function simulateStrategy(
   );
 }
 
-function calculateMetrics(values: number[], cashDaily: number): MetricSet {
+function calculateMetrics(values: number[], cashDaily: number, dates: string[] = []): MetricSet {
   if (values.length < 2) {
     return {
       totalReturnPercent: 0,
       cagrPercent: 0,
       maxDrawdownPercent: 0,
       maxDrawdownDays: 0,
+      maxDrawdownPeakDate: null,
+      maxDrawdownTroughDate: null,
       volatilityPercent: 0,
       sharpe: 0,
       calmar: 0,
@@ -271,12 +273,19 @@ function calculateMetrics(values: number[], cashDaily: number): MetricSet {
   let peakIndex = 0;
   let maxDrawdown = 0;
   let maxDrawdownDays = 0;
+  let maxDrawdownPeakDate: string | null = null;
+  let maxDrawdownTroughDate: string | null = null;
   values.forEach((value, index) => {
     if (value >= peak) {
       peak = value;
       peakIndex = index;
     } else {
-      maxDrawdown = Math.max(maxDrawdown, (peak - value) / peak);
+      const drawdown = (peak - value) / peak;
+      if (drawdown > maxDrawdown) {
+        maxDrawdown = drawdown;
+        maxDrawdownPeakDate = dates[peakIndex] ?? null;
+        maxDrawdownTroughDate = dates[index] ?? null;
+      }
       maxDrawdownDays = Math.max(maxDrawdownDays, index - peakIndex);
     }
   });
@@ -285,6 +294,8 @@ function calculateMetrics(values: number[], cashDaily: number): MetricSet {
     cagrPercent: round(cagr * 100),
     maxDrawdownPercent: round(maxDrawdown * 100),
     maxDrawdownDays,
+    maxDrawdownPeakDate,
+    maxDrawdownTroughDate,
     volatilityPercent: round(volatility * 100),
     sharpe: round(sharpe),
     calmar: maxDrawdown === 0 ? 0 : round(cagr / maxDrawdown),
@@ -295,11 +306,11 @@ function calculateMetrics(values: number[], cashDaily: number): MetricSet {
   };
 }
 
-function phaseMetrics(values: number[], splitIndex: number, cashDaily: number): PhaseMetrics {
+function phaseMetrics(values: number[], splitIndex: number, cashDaily: number, dates: string[] = []): PhaseMetrics {
   return {
-    full: calculateMetrics(values, cashDaily),
-    research: calculateMetrics(values.slice(0, splitIndex + 1), cashDaily),
-    outOfSample: calculateMetrics(values.slice(splitIndex), cashDaily),
+    full: calculateMetrics(values, cashDaily, dates),
+    research: calculateMetrics(values.slice(0, splitIndex + 1), cashDaily, dates.slice(0, splitIndex + 1)),
+    outOfSample: calculateMetrics(values.slice(splitIndex), cashDaily, dates.slice(splitIndex)),
   };
 }
 
@@ -325,7 +336,8 @@ function sensitivityResults(
       : [];
   return variants.map(([shortWindow, longWindow]) => {
     const simulation = simulateStrategy(request.strategy, bars, goldBars, request, { shortWindow, longWindow });
-    const metrics = calculateMetrics(simulation.points.slice(splitIndex).map((point) => point.value), cashDaily);
+    const samplePoints = simulation.points.slice(splitIndex);
+    const metrics = calculateMetrics(samplePoints.map((point) => point.value), cashDaily, samplePoints.map((point) => point.date));
     return {
       label: `${shortWindow} / ${longWindow} 日`,
       shortWindow,
@@ -421,8 +433,9 @@ function phaseBenchmark(
   values: number[],
   splitIndex: number,
   cashDaily: number,
+  dates: string[],
 ): BenchmarkResult {
-  return { id, label, metrics: phaseMetrics(values, splitIndex, cashDaily) };
+  return { id, label, metrics: phaseMetrics(values, splitIndex, cashDaily, dates) };
 }
 
 export function runBacktestEngine(input: EngineInput): BacktestResult {
@@ -432,15 +445,16 @@ export function runBacktestEngine(input: EngineInput): BacktestResult {
   const simulation = simulateStrategy(request.strategy, assetBars, goldBars, request);
   const splitIndex = Math.min(assetBars.length - 126, Math.max(180, Math.floor((assetBars.length - 1) * 0.7)));
   const values = simulation.points.map((point) => point.value);
-  const strategyMetrics = phaseMetrics(values, splitIndex, cashDaily);
+  const dates = assetBars.map((bar) => bar.date);
+  const strategyMetrics = phaseMetrics(values, splitIndex, cashDaily, dates);
   const goldCloses = alignGoldCloses(assetBars, goldBars);
   const assetBenchmarkValues = assetBars.map((bar) => request.initialCapital * (bar.close / assetBars[0].close));
   const goldBenchmarkValues = goldCloses.map((close) => request.initialCapital * (close / goldCloses[0]));
   const cashBenchmarkValues = assetBars.map((_, index) => request.initialCapital * ((1 + cashDaily) ** index));
   const benchmarks = [
-    phaseBenchmark('asset', `${ASSET_CATALOG[request.symbol].name}买入并持有（未扣成本）`, assetBenchmarkValues, splitIndex, cashDaily),
-    phaseBenchmark('gold', '黄金 ETF 买入并持有（未扣成本）', goldBenchmarkValues, splitIndex, cashDaily),
-    phaseBenchmark('cash', `现金基准（年化 ${request.cashYieldPercent}%）`, cashBenchmarkValues, splitIndex, cashDaily),
+    phaseBenchmark('asset', `${ASSET_CATALOG[request.symbol].name}买入并持有（未扣成本）`, assetBenchmarkValues, splitIndex, cashDaily, dates),
+    phaseBenchmark('gold', '黄金 ETF 买入并持有（未扣成本）', goldBenchmarkValues, splitIndex, cashDaily, dates),
+    phaseBenchmark('cash', `现金基准（年化 ${request.cashYieldPercent}%）`, cashBenchmarkValues, splitIndex, cashDaily, dates),
   ];
   const assetBenchmark = benchmarks[0];
   const goldBenchmark = benchmarks[1];

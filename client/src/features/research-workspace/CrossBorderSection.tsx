@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
@@ -45,7 +46,14 @@ const pct = (value: number | null, digits = 1) => value === null ? '—' : `${va
 const ratio = (value: number | boolean | null) => typeof value === 'boolean' ? (value ? '已完成' : '缺失') : value === null ? '—' : value >= 0 && value <= 1 ? `${(value * 100).toFixed(1)}%` : value.toFixed(0);
 const money = (value: number) => `¥${value.toLocaleString('zh-CN', { maximumFractionDigits: 0 })}`;
 
+const strategyLabels = {
+  X1: { name: 'X1 · 标普500单指数', detail: '固定持有标普500境内载体，作为最简单的跨境基准。' },
+  X2: { name: 'X2 · 标普/纳指各50%', detail: '固定权重组合，不根据历史收益改变配置。' },
+  X3: { name: 'X3 · 200日趋势开关', detail: '趋势规则减少部分回撤，但随机检验没有证明它优于噪声。' },
+} as const;
+
 export default function CrossBorderSection({ request, onRequestChange, onRun, onNavigate }: CrossBorderSectionProps) {
+  const [selectedStrategy, setSelectedStrategy] = useState<keyof typeof strategyLabels>('X2');
   const openDiagnostic = async (symbol: MarketSymbol) => {
     const next: BacktestRequest = {
       ...request,
@@ -81,6 +89,25 @@ export default function CrossBorderSection({ request, onRequestChange, onRun, on
           <span>当前策略动作</span>
           <strong><CircleDollarSign size={26} />现金</strong>
           <small>前向观察未授权 · 实盘关闭</small>
+        </div>
+      </section>
+
+      <section className="rw-panel cb-strategy-picker">
+        <header className="rw-panel-head"><div><span>LOCKED STRUCTURES</span><h3>切换 X1 / X2 / X3 冻结结构</h3><p>这里只切换诊断视图，不会偷偷改参数，也不会把历史赢家变成买入信号。</p></div><LockKeyhole size={20} /></header>
+        <div className="cb-strategy-tabs" role="tablist" aria-label="跨境ETF冻结策略">
+          {(Object.keys(strategyLabels) as Array<keyof typeof strategyLabels>).map((key) => (
+            <button key={key} role="tab" aria-selected={selectedStrategy === key} className={selectedStrategy === key ? 'active' : ''} onClick={() => setSelectedStrategy(key)}>
+              <span>{strategyLabels[key].name}</span>
+              <b>{pct(audit.strategies[key].totalReturn)}</b>
+            </button>
+          ))}
+        </div>
+        <div className="cb-strategy-detail">
+          <div><span>历史累计</span><strong>{pct(audit.strategies[selectedStrategy].totalReturn)}</strong></div>
+          <div><span>年化</span><strong>{pct(audit.strategies[selectedStrategy].cagr)}</strong></div>
+          <div><span>最大回撤</span><strong>{pct(audit.strategies[selectedStrategy].maxDrawdown)}</strong></div>
+          <div><span>交易次数</span><strong>{audit.strategies[selectedStrategy].tradeCount}</strong></div>
+          <p><AlertTriangle size={15} />{strategyLabels[selectedStrategy].detail} 当前统一结论仍是“仅研究、现金、禁止实盘”。</p>
         </div>
       </section>
 
