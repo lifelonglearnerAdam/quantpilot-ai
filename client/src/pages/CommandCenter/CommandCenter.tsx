@@ -24,6 +24,7 @@ import {
 import { toast } from 'sonner';
 
 import {
+  getDataCoverage,
   getMarketOverview,
   getResearchCatalog,
   runMarketBacktest,
@@ -51,6 +52,7 @@ import { useCloudSync } from '@client/src/hooks/use-cloud-sync';
 import type {
   BacktestRequest,
   BacktestResult,
+  DataCoverage,
   MarketOverview,
 } from '@shared/market-research.interface';
 import '@client/src/features/starter-lab/starter-lab.css';
@@ -126,6 +128,7 @@ export default function CommandCenter() {
   const [request, setRequest] = useState<BacktestRequest>(defaultBacktestRequest);
   const [result, setResult] = useState<BacktestResult | null>(null);
   const [overview, setOverview] = useState<MarketOverview | null>(null);
+  const [dataCoverage, setDataCoverage] = useState<DataCoverage | null>(null);
   const [catalog, setCatalog] = useState<ResearchCatalog | null>(null);
   const [loading, setLoading] = useState(false);
   const [overviewLoading, setOverviewLoading] = useState(false);
@@ -173,7 +176,14 @@ export default function CommandCenter() {
   const refreshOverview = useCallback(async (forceRefresh = false) => {
     setOverviewLoading(true);
     try {
-      setOverview(await getMarketOverview(forceRefresh));
+      const [overviewResult, coverageResult] = await Promise.allSettled([
+        getMarketOverview(forceRefresh),
+        getDataCoverage(),
+      ]);
+      if (overviewResult.status === 'rejected') throw overviewResult.reason;
+      setOverview(overviewResult.value);
+      if (coverageResult.status === 'fulfilled') setDataCoverage(coverageResult.value);
+      else toast.warning('专业数据接入状态暂时不可用，公开日线行情不受影响');
     } catch (overviewError) {
       toast.error(`行情概览读取失败：${readableError(overviewError)}`);
     } finally {
@@ -381,6 +391,7 @@ export default function CommandCenter() {
           mode={experienceProfile.mode}
           result={result}
           overview={overview}
+          dataCoverage={dataCoverage}
           catalog={catalog}
           request={request}
           loading={loading}

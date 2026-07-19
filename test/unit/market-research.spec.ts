@@ -1,5 +1,6 @@
 import { runBacktestEngine } from '../../server/modules/market-research/backtest-engine';
 import { MARKET_SYMBOLS } from '../../server/modules/market-research/asset-catalog';
+import { buildDataCoverage } from '../../server/modules/market-research/data-coverage';
 import {
   MarketDataService,
   parseEastmoneyKlines,
@@ -67,6 +68,15 @@ describe('market research engine', () => {
 
   it('uses one catalog-derived symbol whitelist for HTTP validation', () => {
     expect(MARKET_SYMBOLS).toEqual(['CSI300', 'GOLD_ETF', 'CSI500', 'SSE50', 'SP500_QDII', 'NASDAQ100_QDII']);
+  });
+
+  it('reports licensed feed readiness without exposing API key values', () => {
+    const coverage = buildDataCoverage({ DATABENTO_API_KEY: 'do-not-leak' });
+    expect(coverage.feeds.find((feed) => feed.id === 'databento-mbo')?.status).toBe('configured');
+    expect(coverage.feeds.find((feed) => feed.id === 'databento-mbo')?.signalReady).toBe(false);
+    expect(coverage.feeds.find((feed) => feed.id === 'finnhub-transcripts')?.status).toBe('license_required');
+    expect(coverage.feeds.find((feed) => feed.id === 'broker-private-order-flow')?.status).toBe('private_unavailable');
+    expect(JSON.stringify(coverage)).not.toContain('do-not-leak');
   });
 
   it('parses Eastmoney daily rows into auditable OHLCV bars', () => {

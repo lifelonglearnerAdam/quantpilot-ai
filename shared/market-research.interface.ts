@@ -66,6 +66,45 @@ export interface MarketOverview {
   };
 }
 
+export type DataFeedCategory =
+  | 'market_microstructure'
+  | 'licensed_research'
+  | 'alternative_data'
+  | 'institutional_flow';
+
+export type DataFeedStatus =
+  | 'configured'
+  | 'public_source'
+  | 'license_required'
+  | 'private_unavailable';
+
+export interface DataFeedConnector {
+  id: string;
+  category: DataFeedCategory;
+  name: string;
+  provider: string;
+  status: DataFeedStatus;
+  access: 'public' | 'licensed' | 'private';
+  frequency: string;
+  coverage: string;
+  sourceUrl: string;
+  integrationNote: string;
+  requiredConfigCount: number;
+  signalReady: boolean;
+}
+
+export interface DataCoverage {
+  generatedAt: string;
+  feeds: DataFeedConnector[];
+  summary: {
+    configured: number;
+    publicSources: number;
+    licenseRequired: number;
+    privateUnavailable: number;
+  };
+  guardrails: string[];
+}
+
 export interface BacktestRequest {
   symbol: MarketSymbol;
   strategy: StrategyId;

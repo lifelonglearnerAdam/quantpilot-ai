@@ -3,6 +3,7 @@ import { BadRequestException, Injectable } from '@nestjs/common';
 import type { BacktestRequest } from '@shared/market-research.interface';
 import { ASSET_CATALOG, STRATEGIES } from './asset-catalog';
 import { runBacktestEngine } from './backtest-engine';
+import { buildDataCoverage } from './data-coverage';
 import { MarketDataService } from './market-data.service';
 
 @Injectable()
@@ -27,6 +28,10 @@ export class MarketResearchService {
 
   overview(forceRefresh = false) {
     return this.marketData.overview(forceRefresh);
+  }
+
+  dataCoverage() {
+    return buildDataCoverage();
   }
 
   history(symbol: string, startDate: string, endDate: string) {

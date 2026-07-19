@@ -4,6 +4,7 @@ import type {
   AssetDefinition,
   BacktestRequest,
   BacktestResult,
+  DataCoverage,
   MarketOverview,
   StrategyId,
 } from '@shared/market-research.interface';
@@ -26,6 +27,11 @@ export async function getResearchCatalog(): Promise<ResearchCatalog> {
 
 export async function getMarketOverview(forceRefresh = false): Promise<MarketOverview> {
   const response = await axiosForBackend({ url: '/api/market-research/overview', method: 'GET', params: forceRefresh ? { force: '1' } : undefined });
+  return response.data;
+}
+
+export async function getDataCoverage(): Promise<DataCoverage> {
+  const response = await axiosForBackend({ url: '/api/market-research/data-coverage', method: 'GET' });
   return response.data;
 }
 

@@ -46,6 +46,9 @@ import type { ExperienceMode, SandboxSettings } from '@client/src/features/start
 import type {
   BacktestRequest,
   BacktestResult,
+  DataCoverage,
+  DataFeedCategory,
+  DataFeedConnector,
   FactorObservation,
   MarketOverview,
   MetricSet,
@@ -72,6 +75,7 @@ interface ResearchWorkspaceProps {
   mode: ExperienceMode;
   result: BacktestResult | null;
   overview: MarketOverview | null;
+  dataCoverage: DataCoverage | null;
   catalog: ResearchCatalog | null;
   request: BacktestRequest;
   loading: boolean;
@@ -628,7 +632,57 @@ function DashboardSection(props: ResearchWorkspaceProps) {
   );
 }
 
-function MarketSection({ overview, overviewLoading, onRefreshOverview }: ResearchWorkspaceProps) {
+const dataCategoryLabels: Record<DataFeedCategory, string> = {
+  market_microstructure: '盘口与逐笔',
+  licensed_research: '研报与事件',
+  alternative_data: '另类数据',
+  institutional_flow: '资金流与订单流',
+};
+
+const dataStatusMeta: Record<DataFeedConnector['status'], { label: string; detail: string }> = {
+  configured: { label: '已配置待验收', detail: '已检测到官方 API 配置，仍需字段与时效验收' },
+  public_source: { label: '公开可核对', detail: '无需绕过登录或付费墙' },
+  license_required: { label: '需订阅', detail: '需要供应商合同与 API 密钥' },
+  private_unavailable: { label: '专有数据', detail: '公开网页无法合法重建' },
+};
+
+function DataCoveragePanel({ coverage }: { coverage: DataCoverage | null }) {
+  if (!coverage) {
+    return <section className="rw-data-center rw-data-center-loading"><LoaderCircle className="spin" size={20} /><div><b>正在检查授权数据连接</b><p>只检查服务端是否已配置，不读取或显示任何 API 密钥。</p></div></section>;
+  }
+  return (
+    <section className="rw-data-center">
+      <header className="rw-data-center-head">
+        <div><span>DATA ENTITLEMENT CENTER</span><h3>专业数据接入中心</h3><p>公开源、商业授权和券商专有数据使用同一套状态口径；只有真正连通且可追溯的数据才会进入模型。</p></div>
+        <small>检查时间 {new Date(coverage.generatedAt).toLocaleString('zh-CN')}</small>
+      </header>
+      <div className="rw-data-summary">
+        <div><span>API 已配置待验收</span><b>{coverage.summary.configured}</b></div>
+        <div><span>公开可核对</span><b>{coverage.summary.publicSources}</b></div>
+        <div><span>等待商业授权</span><b>{coverage.summary.licenseRequired}</b></div>
+        <div><span>无法公开获取</span><b>{coverage.summary.privateUnavailable}</b></div>
+      </div>
+      <div className="rw-feed-grid">
+        {coverage.feeds.map((feed) => {
+          const status = dataStatusMeta[feed.status];
+          return (
+            <article key={feed.id} className={`rw-feed-card ${feed.status}`}>
+              <header><span>{dataCategoryLabels[feed.category]}</span><em title={status.detail}>{status.label}</em></header>
+              <h4>{feed.name}</h4>
+              <b>{feed.provider}</b>
+              <dl><div><dt>频率</dt><dd>{feed.frequency}</dd></div><div><dt>覆盖</dt><dd>{feed.coverage}</dd></div></dl>
+              <p>{feed.integrationNote}</p>
+              <footer><span className={feed.signalReady ? 'ready' : 'blocked'}>{feed.signalReady ? '可进入当前数据管线' : feed.status === 'configured' ? '已配置，等待字段与时效验收' : feed.requiredConfigCount ? `需要 ${feed.requiredConfigCount} 项服务端授权配置` : '不允许进入信号'}</span><a href={feed.sourceUrl} target="_blank" rel="noreferrer">官方来源 <ExternalLink size={12} /></a></footer>
+            </article>
+          );
+        })}
+      </div>
+      <div className="rw-data-guardrails"><ShieldCheck size={18} /><div><b>接入规则</b>{coverage.guardrails.map((rule) => <p key={rule}>{rule}</p>)}</div></div>
+    </section>
+  );
+}
+
+function MarketSection({ overview, dataCoverage, overviewLoading, onRefreshOverview }: ResearchWorkspaceProps) {
   const weekendClosed = [0, 6].includes(new Date().getDay());
   const latestTradingDate = overview?.snapshots.map((item) => item.date).filter((value): value is string => Boolean(value)).sort().at(-1) ?? '尚未取得';
   return (
@@ -665,10 +719,8 @@ function MarketSection({ overview, overviewLoading, onRefreshOverview }: Researc
           <a key={resource.name} href={resource.href} target="_blank" rel="noreferrer"><span>{resource.label}</span><b>{resource.name}</b><small>{resource.detail}</small><ExternalLink size={15} /></a>
         ))}</div>
       </section>
-      <section className="rw-two-col">
-        <article className="rw-panel"><header className="rw-panel-head"><div><span>已接入</span><h3>首批公开市场</h3></div><Database size={20} /></header><ul className="rw-checklist"><li><CheckCircle2 />沪深300、中证500、上证50可交易ETF日线</li><li><CheckCircle2 />标普500与纳指100境内QDII日线及失败关闭提示</li><li><CheckCircle2 />华安黄金 ETF 前复权日线</li><li><CheckCircle2 />在线源失败时使用带SHA-256校验的公开行情快照</li><li><CheckCircle2 />每条结果记录抓取时间、来源和快照截止日</li></ul></article>
-        <article className="rw-panel"><header className="rw-panel-head"><div><span>尚未伪装完成</span><h3>需要合规授权后再做</h3></div><FileWarning size={20} /></header><ul className="rw-checklist muted"><li><AlertTriangle />实时 Level-2 与逐笔成交</li><li><AlertTriangle />付费研报、电话会议全文与新闻版权</li><li><AlertTriangle />卫星、航运和供应链另类数据</li><li><AlertTriangle />机构订单流与券商专有数据</li></ul></article>
-      </section>
+      <article className="rw-panel"><header className="rw-panel-head"><div><span>已接入</span><h3>首批公开市场</h3></div><Database size={20} /></header><ul className="rw-checklist"><li><CheckCircle2 />沪深300、中证500、上证50可交易ETF日线</li><li><CheckCircle2 />标普500与纳指100境内QDII日线及失败关闭提示</li><li><CheckCircle2 />华安黄金 ETF 前复权日线</li><li><CheckCircle2 />在线源失败时使用带SHA-256校验的公开行情快照</li><li><CheckCircle2 />每条结果记录抓取时间、来源和快照截止日</li></ul></article>
+      <DataCoveragePanel coverage={dataCoverage} />
     </div>
   );
 }

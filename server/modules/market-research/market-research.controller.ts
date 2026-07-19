@@ -17,6 +17,11 @@ export class MarketResearchController {
     return this.research.overview(force === '1');
   }
 
+  @Get('data-coverage')
+  dataCoverage() {
+    return this.research.dataCoverage();
+  }
+
   @Get('history')
   history(
     @Query('symbol') symbol = 'CSI300',
