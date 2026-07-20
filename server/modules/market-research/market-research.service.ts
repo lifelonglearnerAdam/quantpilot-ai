@@ -6,12 +6,14 @@ import { runBacktestEngine } from './backtest-engine';
 import { buildDataCoverage } from './data-coverage';
 import { MarketDataService } from './market-data.service';
 import { MarketIntelligenceService } from './market-intelligence.service';
+import { EarningsFeedService } from './earnings-feed.service';
 
 @Injectable()
 export class MarketResearchService {
   constructor(
     private readonly marketData: MarketDataService,
     private readonly marketIntelligence: MarketIntelligenceService,
+    private readonly earningsFeed: EarningsFeedService,
   ) {}
 
   catalog() {
@@ -40,6 +42,10 @@ export class MarketResearchService {
 
   intelligence(forceRefresh = false) {
     return this.marketIntelligence.getFeed(forceRefresh);
+  }
+
+  earnings(symbol: string, forceRefresh = false) {
+    return this.earningsFeed.getFeed(symbol, forceRefresh);
   }
 
   history(symbol: string, startDate: string, endDate: string) {

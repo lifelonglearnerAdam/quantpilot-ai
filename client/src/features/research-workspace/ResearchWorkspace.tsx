@@ -13,6 +13,7 @@ import {
   ClipboardCheck,
   Database,
   ExternalLink,
+  FileText,
   FileWarning,
   FlaskConical,
   Gauge,
@@ -49,6 +50,7 @@ import type {
   DataCoverage,
   DataFeedCategory,
   DataFeedConnector,
+  EarningsFeed,
   FactorObservation,
   IntelligenceCategory,
   MarketIntelligenceFeed,
@@ -80,6 +82,8 @@ interface ResearchWorkspaceProps {
   dataCoverage: DataCoverage | null;
   intelligence: MarketIntelligenceFeed | null;
   intelligenceLoading: boolean;
+  earnings: EarningsFeed | null;
+  earningsLoading: boolean;
   catalog: ResearchCatalog | null;
   request: BacktestRequest;
   loading: boolean;
@@ -89,6 +93,7 @@ interface ResearchWorkspaceProps {
   onRun: (override?: BacktestRequest) => Promise<void>;
   onRefreshOverview: () => Promise<void>;
   onRefreshIntelligence: (forceRefresh?: boolean) => Promise<void>;
+  onRefreshEarnings: (symbol: BacktestRequest['symbol'], forceRefresh?: boolean) => Promise<void>;
   onNavigate: (section: WorkspaceSection) => void;
   sandbox: SandboxSettings;
   sandboxSaving: boolean;
@@ -850,6 +855,31 @@ function BacktestControls({ catalog, request, loading, onRequestChange, onRun }:
   );
 }
 
+function EarningsPanel({ feed, loading, onRefresh }: { feed: EarningsFeed | null; loading: boolean; onRefresh: () => void }) {
+  if (!feed) {
+    return <section className="rw-earnings rw-earnings-loading"><LoaderCircle className={loading ? 'spin' : ''} size={21} /><div><b>{loading ? '正在同步指数核心公司财报' : '财报追踪暂时不可用'}</b><p>回测不依赖财报接口；系统不会用旧数据填充最新财报。</p></div></section>;
+  }
+  return (
+    <section className="rw-earnings">
+      <header className="rw-earnings-head">
+        <div><span><FileText size={13} />INDEX EARNINGS WATCH</span><h3>{feed.indexLabel} · 核心公司财报</h3><p>指数切换后自动换成对应公司；美国申报自动同步，港股与 A 股保留交易所和公司 IR 原文入口。</p></div>
+        <button className="rw-secondary" onClick={onRefresh} disabled={loading}>{loading ? <LoaderCircle className="spin" size={14} /> : <RefreshCw size={14} />}刷新财报</button>
+      </header>
+      <div className="rw-earnings-meta"><span>自动取得<b>{feed.availableCount}</b></span><span>公开入口<b>{feed.publicLinkCount}</b></span><span>跟踪公司<b>{feed.companies.length}</b></span><small>更新于 {new Date(feed.generatedAt).toLocaleString('zh-CN')} · 每 {feed.autoRefresh.intervalMinutes} 分钟检查</small></div>
+      {feed.companies.length ? <div className="rw-earnings-grid">
+        {feed.companies.map((company) => (
+          <article key={company.ticker} className={`rw-earnings-company ${company.status}`}>
+            <header><div><span>{company.ticker}</span><h4>{company.name}</h4></div><em>{company.status === 'available' ? '已同步' : company.status === 'public_link' ? '官方入口' : '暂不可用'}</em></header>
+            {company.latestReport ? <div className="rw-latest-filing"><b>{company.latestReport.form}</b><span>申报 {company.latestReport.filedAt}</span><small>报告期 {company.latestReport.reportPeriod ?? '未标注'}</small><a href={company.latestReport.url} target="_blank" rel="noreferrer">打开 SEC 原文 <ExternalLink size={12} /></a></div> : <p>{company.message}</p>}
+            <footer><a href={company.disclosureUrl} target="_blank" rel="noreferrer">交易所披露 <ExternalLink size={11} /></a><a href={company.officialUrl} target="_blank" rel="noreferrer">公司 IR <ExternalLink size={11} /></a></footer>
+          </article>
+        ))}
+      </div> : <div className="rw-earnings-empty"><FileText size={18} /><p>该标的不对应公司财报，或当前尚未配置经核验的核心公司清单；系统不会用未经确认的成分股填充。</p></div>}
+      <div className="rw-earnings-disclosure"><ShieldCheck size={15} /><p>{feed.disclosure}</p></div>
+    </section>
+  );
+}
+
 function ResearchSection(props: ResearchWorkspaceProps) {
   const { result, loading, error } = props;
   return (
@@ -857,6 +887,7 @@ function ResearchSection(props: ResearchWorkspaceProps) {
       <section className="rw-section-title"><div><span>STRATEGY LAB</span><h2>策略实验室 · 真实行情、因子分析与防过拟合审计</h2><p>默认十年区间。系统不会为了跑赢黄金自动移动开始日期、筛选参数或删除难看的阶段。</p></div></section>
       <StrategyTemplateRail request={props.request} onRequestChange={props.onRequestChange} onRun={props.onRun} />
       <BacktestControls {...props} />
+      <EarningsPanel feed={props.earnings} loading={props.earningsLoading} onRefresh={() => void props.onRefreshEarnings(props.request.symbol, true)} />
       {!result ? <EmptyResearch loading={loading} error={error} onRun={() => void props.onRun()} /> : <>
         <SourceStrip result={result} />
         {props.request.symbol.endsWith('_QDII') && (

@@ -164,6 +164,42 @@ export interface MarketIntelligenceFeed {
   };
 }
 
+export interface EarningsReport {
+  form: '10-K' | '10-Q' | '8-K';
+  filedAt: string;
+  reportPeriod: string | null;
+  title: string;
+  url: string;
+  source: string;
+}
+
+export interface EarningsCompany {
+  ticker: string;
+  name: string;
+  market: string;
+  status: 'available' | 'public_link' | 'unavailable';
+  latestReport: EarningsReport | null;
+  officialUrl: string;
+  disclosureUrl: string;
+  message: string;
+}
+
+export interface EarningsFeed {
+  symbol: MarketSymbol;
+  indexLabel: string;
+  generatedAt: string;
+  companies: EarningsCompany[];
+  availableCount: number;
+  publicLinkCount: number;
+  disclosure: string;
+  autoRefresh: {
+    enabled: boolean;
+    intervalMinutes: number;
+    nextRefreshAt: string;
+    sourceMode: 'public_filings_and_official_links';
+  };
+}
+
 export interface BacktestRequest {
   symbol: MarketSymbol;
   strategy: StrategyId;

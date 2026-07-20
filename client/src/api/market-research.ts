@@ -5,6 +5,7 @@ import type {
   BacktestRequest,
   BacktestResult,
   DataCoverage,
+  EarningsFeed,
   MarketIntelligenceFeed,
   MarketOverview,
   StrategyId,
@@ -38,6 +39,11 @@ export async function getDataCoverage(): Promise<DataCoverage> {
 
 export async function getMarketIntelligence(forceRefresh = false): Promise<MarketIntelligenceFeed> {
   const response = await axiosForBackend({ url: '/api/market-research/intelligence', method: 'GET', params: forceRefresh ? { force: '1' } : undefined });
+  return response.data;
+}
+
+export async function getEarningsFeed(symbol: string, forceRefresh = false): Promise<EarningsFeed> {
+  const response = await axiosForBackend({ url: '/api/market-research/earnings', method: 'GET', params: { symbol, ...(forceRefresh ? { force: '1' } : {}) } });
   return response.data;
 }
 

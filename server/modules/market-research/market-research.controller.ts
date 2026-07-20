@@ -27,6 +27,11 @@ export class MarketResearchController {
     return this.research.intelligence(force === '1');
   }
 
+  @Get('earnings')
+  earnings(@Query('symbol') symbol = 'NASDAQ100_QDII', @Query('force') force = '0') {
+    return this.research.earnings(symbol, force === '1');
+  }
+
   @Get('history')
   history(
     @Query('symbol') symbol = 'CSI300',

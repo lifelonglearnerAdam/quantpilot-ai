@@ -7,6 +7,7 @@ import {
   parseSnapshotCsv,
 } from '../../server/modules/market-research/market-data.service';
 import { MarketIntelligenceService, parseFeedDocument } from '../../server/modules/market-research/market-intelligence.service';
+import { EarningsFeedService } from '../../server/modules/market-research/earnings-feed.service';
 import type {
   BacktestRequest,
   DataSourceInfo,
@@ -121,6 +122,28 @@ describe('market research engine', () => {
       expect(feed.items.some((item) => item.entities.includes('Microsoft'))).toBe(true);
       expect(feed.autoRefresh.clientPollSeconds).toBe(60);
       expect(feed.sources.every((sourceStatus) => sourceStatus.status === 'available')).toBe(true);
+    } finally {
+      global.fetch = originalFetch;
+    }
+  });
+
+  it('maps each index to company filings and keeps Hong Kong disclosures on official links', async () => {
+    const originalFetch = global.fetch;
+    global.fetch = jest.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: async () => ({ filings: { recent: { form: ['10-Q'], filingDate: ['2026-07-18'], reportDate: ['2026-06-30'], accessionNumber: ['0000000000-26-000001'], primaryDocument: ['quarterly.htm'] } } }),
+    } as unknown as Response);
+    try {
+      const service = new EarningsFeedService();
+      const usFeed = await service.getFeed('NASDAQ100_QDII', true);
+      expect(usFeed.companies).toHaveLength(10);
+      expect(usFeed.availableCount).toBe(10);
+      expect(usFeed.companies[0].latestReport?.form).toBe('10-Q');
+      const hkFeed = await service.getFeed('HSTECH_QDII', true);
+      expect(hkFeed.companies).toHaveLength(7);
+      expect(hkFeed.publicLinkCount).toBe(7);
+      expect(hkFeed.companies[0].latestReport).toBeNull();
     } finally {
       global.fetch = originalFetch;
     }

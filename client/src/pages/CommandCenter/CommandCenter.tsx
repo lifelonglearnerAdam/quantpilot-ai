@@ -25,6 +25,7 @@ import { toast } from 'sonner';
 
 import {
   getDataCoverage,
+  getEarningsFeed,
   getMarketIntelligence,
   getMarketOverview,
   getResearchCatalog,
@@ -54,6 +55,7 @@ import type {
   BacktestRequest,
   BacktestResult,
   DataCoverage,
+  EarningsFeed,
   MarketIntelligenceFeed,
   MarketOverview,
 } from '@shared/market-research.interface';
@@ -132,10 +134,12 @@ export default function CommandCenter() {
   const [overview, setOverview] = useState<MarketOverview | null>(null);
   const [dataCoverage, setDataCoverage] = useState<DataCoverage | null>(null);
   const [intelligence, setIntelligence] = useState<MarketIntelligenceFeed | null>(null);
+  const [earnings, setEarnings] = useState<EarningsFeed | null>(null);
   const [catalog, setCatalog] = useState<ResearchCatalog | null>(null);
   const [loading, setLoading] = useState(false);
   const [overviewLoading, setOverviewLoading] = useState(false);
   const [intelligenceLoading, setIntelligenceLoading] = useState(false);
+  const [earningsLoading, setEarningsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [configHydrated, setConfigHydrated] = useState(false);
   const initialRunStarted = useRef(false);
@@ -206,6 +210,17 @@ export default function CommandCenter() {
     }
   }, []);
 
+  const refreshEarnings = useCallback(async (symbol: BacktestRequest['symbol'], forceRefresh = false) => {
+    setEarningsLoading(true);
+    try {
+      setEarnings(await getEarningsFeed(symbol, forceRefresh));
+    } catch (earningsError) {
+      if (forceRefresh) toast.error(`财报同步失败：${readableError(earningsError)}`);
+    } finally {
+      setEarningsLoading(false);
+    }
+  }, []);
+
   useEffect(() => {
     void refreshOverview();
     getResearchCatalog().then(setCatalog).catch(() => {
@@ -220,6 +235,13 @@ export default function CommandCenter() {
     const timer = window.setInterval(() => void refreshIntelligence(), 60 * 1000);
     return () => window.clearInterval(timer);
   }, [refreshIntelligence]);
+
+  useEffect(() => {
+    setEarnings(null);
+    void refreshEarnings(request.symbol);
+    const timer = window.setInterval(() => void refreshEarnings(request.symbol), 10 * 60 * 1000);
+    return () => window.clearInterval(timer);
+  }, [refreshEarnings, request.symbol]);
 
   const runResearch = useCallback(async (override?: BacktestRequest) => {
     const nextRequest = override ?? request;
@@ -415,6 +437,8 @@ export default function CommandCenter() {
           dataCoverage={dataCoverage}
           intelligence={intelligence}
           intelligenceLoading={intelligenceLoading}
+          earnings={earnings}
+          earningsLoading={earningsLoading}
           catalog={catalog}
           request={request}
           loading={loading}
@@ -424,6 +448,7 @@ export default function CommandCenter() {
           onRun={runResearch}
           onRefreshOverview={() => refreshOverview(true)}
           onRefreshIntelligence={refreshIntelligence}
+          onRefreshEarnings={refreshEarnings}
           onNavigate={openSection}
           sandbox={sandbox}
           sandboxSaving={sandboxSaving}
