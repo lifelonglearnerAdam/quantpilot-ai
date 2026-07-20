@@ -103,6 +103,10 @@ const fallbackAssets: ResearchCatalog['assets'] = [
   { symbol: 'SSE50', name: '上证50 ETF（510050）', market: '上海证券交易所', assetType: 'etf', currency: 'CNY', description: '可交易的大盘蓝筹ETF。' },
   { symbol: 'SP500_QDII', name: '标普500 QDII ETF（513650）', market: '上海证券交易所', assetType: 'etf', currency: 'CNY', description: '跨境ETF；严格溢价门禁未通过。' },
   { symbol: 'NASDAQ100_QDII', name: '纳指100 QDII ETF（513100）', market: '上海证券交易所', assetType: 'etf', currency: 'CNY', description: '跨境ETF；严格溢价门禁未通过。' },
+  { symbol: 'HANGSENG_INDEX', name: '恒生指数（HSI）', market: '香港交易所指数', assetType: 'index', currency: 'HKD', description: '港股市场指数诊断，不是可直接买入的产品。' },
+  { symbol: 'HSTECH_QDII', name: '恒生科技 ETF（513180）', market: '上海证券交易所', assetType: 'etf', currency: 'CNY', description: '港股科技 QDII 代理，需考虑汇率与溢价。' },
+  { symbol: 'DOW_JONES', name: '道琼斯工业平均指数（DJIA）', market: '美国市场指数', assetType: 'index', currency: 'USD', description: '美国市场指数诊断，不是可直接买入的产品。' },
+  { symbol: 'DOW30_QDII', name: '道琼斯 ETF（513400）', market: '上海证券交易所', assetType: 'etf', currency: 'CNY', description: '人民币可交易道琼斯 QDII 代理，历史较短。' },
 ];
 
 const fallbackStrategies: ResearchCatalog['strategies'] = [
@@ -173,6 +177,30 @@ const researchTemplates: ResearchTemplate[] = [
     frequency: '月度再平衡',
     risk: '风险资产同步下跌',
     tone: 'amber',
+  },
+  {
+    id: 'hang-seng-tech',
+    title: '恒生科技观察',
+    subtitle: '把港股科技的指数表现和人民币 QDII ETF 代理分开观察。',
+    symbol: 'HSTECH_QDII',
+    strategy: 'buy_hold',
+    startDate: '2021-05-25',
+    holding: '中长期',
+    frequency: '一次建仓',
+    risk: '汇率、溢价与科技波动',
+    tone: 'cyan',
+  },
+  {
+    id: 'dow-jones-baseline',
+    title: '道琼斯长期观察',
+    subtitle: '同时提供 DJIA 指数和 513400 QDII ETF 的价格诊断。',
+    symbol: 'DOW30_QDII',
+    strategy: 'buy_hold',
+    startDate: '2024-02-02',
+    holding: '中长期',
+    frequency: '一次建仓',
+    risk: '历史较短、汇率与溢价',
+    tone: 'blue',
   },
 ];
 
@@ -794,7 +822,7 @@ function MarketSection({ overview, dataCoverage, intelligence, intelligenceLoadi
           <a key={resource.name} href={resource.href} target="_blank" rel="noreferrer"><span>{resource.label}</span><b>{resource.name}</b><small>{resource.detail}</small><ExternalLink size={15} /></a>
         ))}</div>
       </section>
-      <article className="rw-panel"><header className="rw-panel-head"><div><span>已接入</span><h3>首批公开市场</h3></div><Database size={20} /></header><ul className="rw-checklist"><li><CheckCircle2 />沪深300、中证500、上证50可交易ETF日线</li><li><CheckCircle2 />标普500与纳指100境内QDII日线及失败关闭提示</li><li><CheckCircle2 />华安黄金 ETF 前复权日线</li><li><CheckCircle2 />在线源失败时使用带SHA-256校验的公开行情快照</li><li><CheckCircle2 />每条结果记录抓取时间、来源和快照截止日</li></ul></article>
+      <article className="rw-panel"><header className="rw-panel-head"><div><span>已接入</span><h3>统一市场目录</h3></div><Database size={20} /></header><ul className="rw-checklist"><li><CheckCircle2 />沪深300、中证500、上证50与黄金 ETF 日线</li><li><CheckCircle2 />标普500、纳指100、恒生科技与道琼斯 QDII ETF 日线</li><li><CheckCircle2 />恒生指数与道琼斯指数点位诊断</li><li><CheckCircle2 />在线源失败时使用带 SHA-256 校验的公开行情快照</li><li><CheckCircle2 />每条结果记录抓取时间、来源和快照截止日</li></ul></article>
       <DataCoveragePanel coverage={dataCoverage} />
     </div>
   );
@@ -831,8 +859,11 @@ function ResearchSection(props: ResearchWorkspaceProps) {
       <BacktestControls {...props} />
       {!result ? <EmptyResearch loading={loading} error={error} onRun={() => void props.onRun()} /> : <>
         <SourceStrip result={result} />
-        {(props.request.symbol === 'SP500_QDII' || props.request.symbol === 'NASDAQ100_QDII') && (
-          <article className="rw-qdi-scope"><AlertTriangle size={17} /><div><b>回撤口径：人民币 QDII ETF 前复权收盘价</b><p>它同时受到美股指数、人民币汇率、基金跟踪误差与场内溢折价影响，不等于 SPX 或 NDX 指数的美元原币回撤。全区间与样本外结果已分开列示。</p></div></article>
+        {props.request.symbol.endsWith('_QDII') && (
+          <article className="rw-qdi-scope"><AlertTriangle size={17} /><div><b>回撤口径：人民币 QDII ETF 前复权收盘价</b><p>它同时受到境外指数、人民币汇率、基金跟踪误差与场内溢折价影响，不等于底层指数的原币回撤。全区间与样本外结果已分开列示。</p></div></article>
+        )}
+        {result.asset.assetType === 'index' && (
+          <article className="rw-qdi-scope"><AlertTriangle size={17} /><div><b>指数诊断口径：不可直接交易</b><p>当前使用恒生或道琼斯指数点位计算收益和回撤，不代表可以买到该指数，也不含基金费用、汇率、溢价或实际成交。</p></div></article>
         )}
         <section className="rw-metric-grid">
           <MetricCard label="全区间年化" value={signedPercent(result.metrics.full.cagrPercent)} detail={`总收益 ${signedPercent(result.metrics.full.totalReturnPercent)}`} tone={metricTone(result.metrics.full.cagrPercent)} />

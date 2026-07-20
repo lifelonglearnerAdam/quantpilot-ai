@@ -501,7 +501,9 @@ export function runBacktestEngine(input: EngineInput): BacktestResult {
     honestConclusion = `样本外暂时跑赢标的简单持有 ${versusAsset} 个年化百分点、跑赢黄金 ${versusGold} 个百分点；单一历史区间仍不能证明未来可复制。`;
   }
 
-  const isCrossBorderQdii = request.symbol === 'SP500_QDII' || request.symbol === 'NASDAQ100_QDII';
+  const assetDefinition = ASSET_CATALOG[request.symbol];
+  const isCrossBorderQdii = request.symbol.endsWith('_QDII');
+  const isNonTradableIndex = assetDefinition.assetType === 'index';
   const validation: ValidationCheck[] = [
     {
       name: '未来数据隔离',
@@ -547,6 +549,11 @@ export function runBacktestEngine(input: EngineInput): BacktestResult {
       status: 'fail' as const,
       detail: '没有可核验的逐时 IOPV；本次通用日线回测不能证明买入价格低于冻结的2%溢价门槛。',
     }] : []),
+    ...(isNonTradableIndex ? [{
+      name: '指数可交易性',
+      status: 'warning' as const,
+      detail: `${assetDefinition.name}是指数点位，不是可直接买入的证券；本结果只诊断百分比收益和回撤。`,
+    }] : []),
   ];
 
   const isComplex = request.strategy !== 'buy_hold';
@@ -580,7 +587,7 @@ export function runBacktestEngine(input: EngineInput): BacktestResult {
     verdict = {
       level: 'reject',
       title: 'QDII 溢价门禁未通过，只能作为价格诊断',
-      detail: '逐时 IOPV 缺失，不能验证2%买入门槛；请使用跨境ETF审计页查看完整失败原因。',
+      detail: '逐时 IOPV 缺失，不能验证2%买入门槛；请在当前结果的数据边界和验证门禁中查看失败原因。',
       realMoneyAllowed: false,
     };
   }
@@ -637,6 +644,7 @@ export function runBacktestEngine(input: EngineInput): BacktestResult {
       '当前使用指数或 ETF 自身价格，不能据此验证成份股选择中的生存偏差。',
       '日线回测无法还原盘中排队、涨跌停和部分成交。',
       ...(isCrossBorderQdii ? ['跨境QDII缺少逐时IOPV；本结果不含真实溢价门禁，只能作纯价格诊断。'] : []),
+      ...(isNonTradableIndex ? [`${assetDefinition.name}是不可直接交易的指数点位；未换算成港币或美元账户的实际成交结果。`] : []),
     ],
   };
   const comparison: BacktestResult['comparison'] = {
@@ -652,7 +660,7 @@ export function runBacktestEngine(input: EngineInput): BacktestResult {
     runId: randomUUID(),
     generatedAt,
     request,
-    asset: ASSET_CATALOG[request.symbol],
+    asset: assetDefinition,
     strategy: { id: request.strategy, ...STRATEGIES[request.strategy] },
     data,
     metrics: strategyMetrics,
@@ -677,6 +685,7 @@ export function runBacktestEngine(input: EngineInput): BacktestResult {
       '策略净值扣除用户填写的手续费与滑点；基准保留为未扣成本的公开参考，避免把基准做弱。',
       '参数邻域只用于稳定性审计，系统不会从邻域结果中自动挑选收益最高的一组。',
       ...(isCrossBorderQdii ? ['跨境QDII严格买入门禁需要逐时IOPV；缺失时系统 fail-closed，不把收盘价/净值差当作精确溢价。'] : []),
+      ...(isNonTradableIndex ? ['指数回测只计算点位百分比路径；不包含可交易产品的跟踪误差、汇率、管理费、溢价和真实成交。'] : []),
     ],
     disclosures: [
       '历史表现不代表未来收益，本结果不构成投资建议。',

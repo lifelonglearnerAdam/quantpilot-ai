@@ -68,7 +68,26 @@ describe('market research engine', () => {
   const goldBars = makeBars(1_200, 0.0025, 0);
 
   it('uses one catalog-derived symbol whitelist for HTTP validation', () => {
-    expect(MARKET_SYMBOLS).toEqual(['CSI300', 'GOLD_ETF', 'CSI500', 'SSE50', 'SP500_QDII', 'NASDAQ100_QDII']);
+    expect(MARKET_SYMBOLS).toEqual([
+      'CSI300', 'GOLD_ETF', 'CSI500', 'SSE50', 'SP500_QDII', 'NASDAQ100_QDII',
+      'HANGSENG_INDEX', 'HSTECH_QDII', 'DOW_JONES', 'DOW30_QDII',
+    ]);
+  });
+
+  it('loads Hong Kong and Dow Jones audited snapshots without online access', async () => {
+    const originalFetch = global.fetch;
+    global.fetch = jest.fn().mockRejectedValue(new Error('network blocked'));
+    try {
+      const data = new MarketDataService();
+      for (const symbol of ['HANGSENG_INDEX', 'HSTECH_QDII', 'DOW_JONES', 'DOW30_QDII'] as const) {
+        const series = await data.history(symbol, '2020-01-01', '2026-07-20');
+        expect(series.source.provider).toBe('snapshot');
+        expect(series.bars.length).toBeGreaterThan(100);
+        expect(series.bars.at(-1)?.date).toBe(symbol === 'DOW_JONES' ? '2026-07-17' : '2026-07-20');
+      }
+    } finally {
+      global.fetch = originalFetch;
+    }
   });
 
   it('reports licensed feed readiness without exposing API key values', () => {
@@ -244,6 +263,36 @@ describe('market research engine', () => {
     }
   });
 
+  it('reconciles Hong Kong and Dow Jones drawdowns with their audited series', async () => {
+    const originalFetch = global.fetch;
+    global.fetch = jest.fn().mockRejectedValue(new Error('network blocked'));
+    try {
+      const data = new MarketDataService();
+      const gold = await data.history('GOLD_ETF', '2012-01-01', '2026-07-20');
+      const cases = [
+        { symbol: 'HANGSENG_INDEX' as const, start: '2012-01-03', expected: 55.7, peak: '2018-01-26', trough: '2022-10-31' },
+        { symbol: 'HSTECH_QDII' as const, start: '2021-05-25', expected: 61.96, peak: '2021-06-28', trough: '2022-10-28' },
+        { symbol: 'DOW_JONES' as const, start: '2012-01-03', expected: 37.09, peak: '2020-02-12', trough: '2020-03-23' },
+        { symbol: 'DOW30_QDII' as const, start: '2024-02-02', expected: 20.46, peak: '2024-12-18', trough: '2025-04-07' },
+      ];
+      for (const item of cases) {
+        const asset = await data.history(item.symbol, item.start, '2026-07-20');
+        const result = runBacktestEngine({
+          request: { ...request, symbol: item.symbol, strategy: 'buy_hold', startDate: item.start, endDate: '2026-07-20', feeBps: 0, slippageBps: 0 },
+          assetBars: asset.bars,
+          goldBars: gold.bars,
+          assetSource: asset.source,
+          goldSource: gold.source,
+        });
+        expect(result.metrics.full.maxDrawdownPercent).toBe(item.expected);
+        expect(result.metrics.full.maxDrawdownPeakDate).toBe(item.peak);
+        expect(result.metrics.full.maxDrawdownTroughDate).toBe(item.trough);
+      }
+    } finally {
+      global.fetch = originalFetch;
+    }
+  });
+
   it('runs a real multi-asset monthly rebalance ledger without non-finite values', () => {
     const result = runBacktestEngine({
       request: { ...request, strategy: 'monthly_50_30_20' },
@@ -270,5 +319,34 @@ describe('market research engine', () => {
     expect(result.data.qualityWarnings.join('')).toContain('纯价格诊断');
     expect(result.verdict.level).toBe('reject');
     expect(result.verdict.realMoneyAllowed).toBe(false);
+  });
+
+  it('applies the same QDII gate to Hong Kong and Dow Jones ETF proxies', () => {
+    for (const symbol of ['HSTECH_QDII', 'DOW30_QDII'] as const) {
+      const result = runBacktestEngine({
+        request: { ...request, symbol, strategy: 'buy_hold' },
+        assetBars,
+        goldBars,
+        assetSource: source,
+        goldSource: source,
+      });
+      expect(result.validation.find((check) => check.name.includes('IOPV'))?.status).toBe('fail');
+      expect(result.verdict.level).toBe('reject');
+    }
+  });
+
+  it('marks direct Hang Seng and Dow Jones index curves as non-tradable diagnostics', () => {
+    for (const symbol of ['HANGSENG_INDEX', 'DOW_JONES'] as const) {
+      const result = runBacktestEngine({
+        request: { ...request, symbol, strategy: 'buy_hold' },
+        assetBars,
+        goldBars,
+        assetSource: source,
+        goldSource: source,
+      });
+      expect(result.validation.find((check) => check.name === '指数可交易性')?.status).toBe('warning');
+      expect(result.data.qualityWarnings.join('')).toContain('不可直接交易');
+      expect(result.verdict.realMoneyAllowed).toBe(false);
+    }
   });
 });

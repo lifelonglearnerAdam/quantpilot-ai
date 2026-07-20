@@ -48,6 +48,42 @@
       "rows": 3202,
       "sha256": "0d92e5b2b027d8cb3df6a5f7c0e1666ffd5046435bf19ffc6c5d01b1060589b3",
       "sourceUrl": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513100&klt=101&fqt=1&lmt=5000&beg=20120101&end=20260718&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58%2Cf59%2Cf60%2Cf61"
+    },
+    "HANGSENG_INDEX": {
+      "generatedAt": "2026-07-20T03:09:57.425Z",
+      "file": "HANGSENG_INDEX.csv",
+      "firstDate": "2012-01-03",
+      "lastDate": "2026-07-20",
+      "rows": 3575,
+      "sha256": "e6c6fb7426b9ba4a49015de95947360eb2fd371fd9021330f55f3f7a88c656c5",
+      "sourceUrl": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=100.HSI&klt=101&fqt=1&lmt=5000&beg=20120101&end=20260720&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58%2Cf59%2Cf60%2Cf61"
+    },
+    "HSTECH_QDII": {
+      "generatedAt": "2026-07-20T03:09:57.481Z",
+      "file": "HSTECH_QDII.csv",
+      "firstDate": "2021-05-25",
+      "lastDate": "2026-07-20",
+      "rows": 1250,
+      "sha256": "c13eb81e4aecae23ff43e37856678978085938ca7c083aac0f6ef42760c3eb13",
+      "sourceUrl": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513180&klt=101&fqt=1&lmt=5000&beg=20120101&end=20260720&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58%2Cf59%2Cf60%2Cf61"
+    },
+    "DOW_JONES": {
+      "generatedAt": "2026-07-20T03:09:57.559Z",
+      "file": "DOW_JONES.csv",
+      "firstDate": "2012-01-03",
+      "lastDate": "2026-07-17",
+      "rows": 3655,
+      "sha256": "5c84ad6a3ce0c63c37b8d29b52539b86f5bd9ed7a670b3d24e8c2446dd5bbbf0",
+      "sourceUrl": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=100.DJIA&klt=101&fqt=1&lmt=5000&beg=20120101&end=20260720&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58%2Cf59%2Cf60%2Cf61"
+    },
+    "DOW30_QDII": {
+      "generatedAt": "2026-07-20T03:09:57.613Z",
+      "file": "DOW30_QDII.csv",
+      "firstDate": "2024-02-02",
+      "lastDate": "2026-07-20",
+      "rows": 592,
+      "sha256": "89b0d1822edeff6531a832a2f97121bd0bbc230c34bd635edc52f57a9379b767",
+      "sourceUrl": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513400&klt=101&fqt=1&lmt=5000&beg=20120101&end=20260720&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58%2Cf59%2Cf60%2Cf61"
     }
   }
 }

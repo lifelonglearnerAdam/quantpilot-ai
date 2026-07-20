@@ -26,6 +26,7 @@ interface CacheEntry {
 interface SnapshotManifest {
   generatedAt: string;
   symbols: Record<MarketSymbol, {
+    generatedAt?: string;
     file: string;
     firstDate: string;
     lastDate: string;
@@ -323,7 +324,7 @@ export class MarketDataService {
       source: {
         provider: 'snapshot',
         providerLabel: `东方财富公开行情快照（截至${metadata.lastDate}）`,
-        fetchedAt: this.snapshotManifest.generatedAt,
+        fetchedAt: metadata.generatedAt ?? this.snapshotManifest.generatedAt,
         adjusted: true,
         timezone: 'Asia/Shanghai',
         sourceUrl: metadata.sourceUrl,

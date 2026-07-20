@@ -1,4 +1,14 @@
-export type MarketSymbol = 'CSI300' | 'GOLD_ETF' | 'CSI500' | 'SSE50' | 'SP500_QDII' | 'NASDAQ100_QDII';
+export type MarketSymbol =
+  | 'CSI300'
+  | 'GOLD_ETF'
+  | 'CSI500'
+  | 'SSE50'
+  | 'SP500_QDII'
+  | 'NASDAQ100_QDII'
+  | 'HANGSENG_INDEX'
+  | 'HSTECH_QDII'
+  | 'DOW_JONES'
+  | 'DOW30_QDII';
 
 export type StrategyId =
   | 'buy_hold'
@@ -13,7 +23,7 @@ export interface AssetDefinition {
   name: string;
   market: string;
   assetType: 'index' | 'etf';
-  currency: 'CNY';
+  currency: 'CNY' | 'HKD' | 'USD';
   eastmoneySecId: string;
   yahooSymbol: string;
   description: string;
