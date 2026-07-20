@@ -66,10 +66,13 @@
 .rw-chart-series i { width: 13px; height: 3px; border-radius: 99px; }
 .rw-chart-overlap-note { display: flex; align-items: center; gap: 6px; margin: 7px 0 0; color: #8fa49a; font-size: 9px; }
 .rw-chart-overlap-note svg { flex: 0 0 auto; color: #b6f36b; }
-.rw-price-tools { display: flex; align-items: center; gap: 5px; margin-top: 12px; padding: 5px; background: #08130f; border: 1px solid #263a31; border-radius: 9px; }
+.rw-price-tools { display: grid; gap: 7px; margin-top: 12px; padding: 7px; background: #08130f; border: 1px solid #263a31; border-radius: 9px; }
+.rw-price-range-controls, .rw-price-view-controls { display: flex; flex-wrap: wrap; gap: 4px; }
 .rw-price-tools button { min-height: 28px; padding: 0 9px; color: #82968c; background: transparent; border: 1px solid transparent; border-radius: 7px; font-size: 9px; cursor: pointer; }
 .rw-price-tools button.active { color: #0b1512; background: #b6f36b; font-weight: 750; }
-.rw-price-tools span { margin-left: auto; color: #71867d; font-size: 9px; }
+.rw-price-view-controls { padding-top: 5px; border-top: 1px solid #1d3028; }
+.rw-price-view-controls button { color: #9aaba3; }
+.rw-price-tools span { color: #71867d; font-size: 9px; }
 .rw-factor-panel { overflow: hidden; }
 .rw-factor-observations { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
 .rw-factor-observations article { display: grid; gap: 5px; min-height: 95px; padding: 11px; background: #0a1611; border: 1px solid #293d34; border-radius: 10px; }
@@ -697,9 +700,9 @@
   .rw-news-copy > p { white-space: normal; }
   .rw-data-center-head { align-items: flex-start; flex-direction: column; }
   .rw-data-summary { grid-template-columns: 1fr 1fr; }
-  .rw-price-tools { align-items: stretch; flex-wrap: wrap; }
+  .rw-price-tools { align-items: stretch; }
   .rw-price-tools button { flex: 1 1 auto; }
-  .rw-price-tools span { width: 100%; margin-left: 0; padding: 4px 3px 0; }
+  .rw-price-tools span { width: 100%; padding: 4px 3px 0; }
   .rw-factor-observations, .rw-factor-decomposition { grid-template-columns: 1fr; }
   .rw-workflow-track, .rw-debate-grid { grid-template-columns: 1fr; }
   .rw-workflow-stage::after { display: none; }

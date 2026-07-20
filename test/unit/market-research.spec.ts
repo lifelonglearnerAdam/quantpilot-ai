@@ -203,7 +203,7 @@ describe('market research engine', () => {
     expect(result.data.outOfSampleDays / result.data.tradingDays).toBeLessThan(0.31);
     expect(result.validation.find((check) => check.name === '未来数据隔离')?.status).toBe('pass');
     expect(result.sensitivity).toHaveLength(3);
-    expect(result.priceSeries.length).toBeLessThanOrEqual(650);
+    expect(result.priceSeries.length).toBe(assetBars.length);
     expect(result.priceSeries.at(-1)?.date).toBe(assetBars.at(-1)?.date);
     expect(result.factorAnalysis.observations.map((factor) => factor.id)).toEqual(expect.arrayContaining(['momentum20', 'trend200', 'volatility20', 'liquidity20']));
     expect(result.factorAnalysis.tests.every((test) => test.positiveObservations + test.negativeObservations > 0)).toBe(true);

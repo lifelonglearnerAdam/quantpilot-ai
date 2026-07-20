@@ -42,6 +42,7 @@ import {
 import type { ResearchCatalog } from '@client/src/api/market-research';
 import { etfAuditResult } from '@client/src/features/research-workspace/etf-audit-result';
 import CrossBorderSection from '@client/src/features/research-workspace/CrossBorderSection';
+import { filterPriceSeriesByRange, MARKET_PRICE_RANGES, type MarketPriceRange } from '@client/src/features/research-workspace/price-range';
 import { formatCurrency } from '@client/src/features/starter-lab/simulation';
 import type { ExperienceMode, SandboxSettings } from '@client/src/features/starter-lab/types';
 import type {
@@ -394,7 +395,10 @@ type MarketChartView = 'candle' | 'returns' | 'volume';
 
 function MarketPriceChart({ result }: { result: BacktestResult }) {
   const [view, setView] = useState<MarketChartView>('candle');
-  const series = result.priceSeries;
+  const [range, setRange] = useState<MarketPriceRange>('1y');
+  const series = useMemo(() => filterPriceSeriesByRange(result.priceSeries, range), [result.priceSeries, range]);
+  const actualStartDate = series[0]?.date ?? result.data.actualStartDate;
+  const actualEndDate = series.at(-1)?.date ?? result.data.actualEndDate;
   const option = useMemo(() => {
     const categories = series.map((point) => point.date);
     const base = series[0]?.close ?? 1;
@@ -431,9 +435,14 @@ function MarketPriceChart({ result }: { result: BacktestResult }) {
   return (
     <section className="rw-panel rw-price-panel">
       <header className="rw-panel-head"><div><span>MARKET STRUCTURE</span><h3>真实价格、成交量与累计变化</h3><p>使用同一份复权日线；不把指数曲线伪装成逐笔行情。</p></div><BarChart3 size={20} /></header>
-      <div className="rw-price-tools" role="group" aria-label="价格图表视图">
-        {([['candle', 'K线'], ['returns', '累计变化'], ['volume', '成交量']] as const).map(([id, label]) => <button key={id} className={view === id ? 'active' : ''} onClick={() => setView(id)}>{label}</button>)}
-        <span>样本点 {series.length} · 截至 {result.data.actualEndDate}</span>
+      <div className="rw-price-tools" role="group" aria-label="价格图表视图和时间范围">
+        <div className="rw-price-range-controls" role="group" aria-label="价格图表时间范围">
+          {MARKET_PRICE_RANGES.map(({ id, label }) => <button key={id} className={range === id ? 'active' : ''} onClick={() => setRange(id)}>{label}</button>)}
+        </div>
+        <div className="rw-price-view-controls" role="group" aria-label="价格图表视图">
+          {([['candle', 'K线'], ['returns', '累计变化'], ['volume', '成交量']] as const).map(([id, label]) => <button key={id} className={view === id ? 'active' : ''} onClick={() => setView(id)}>{label}</button>)}
+        </div>
+        <span>区间 {actualStartDate} — {actualEndDate} · 样本点 {series.length}</span>
       </div>
       <Suspense fallback={<div className="rw-chart-loading" style={{ height: 300 }}><LoaderCircle className="spin" size={20} />正在加载价格图</div>}><LightChart option={option} height={300} /></Suspense>
     </section>

@@ -607,13 +607,14 @@ export function runBacktestEngine(input: EngineInput): BacktestResult {
       phase: index < splitIndex ? 'research' : 'out_of_sample',
     };
   });
-  const priceSeries = indices.map((index) => ({
-    date: assetBars[index].date,
-    open: round(assetBars[index].open),
-    high: round(assetBars[index].high),
-    low: round(assetBars[index].low),
-    close: round(assetBars[index].close),
-    volume: round(assetBars[index].volume),
+  // Keep complete daily prices so the client can build honest short and long windows.
+  const priceSeries = assetBars.map((bar) => ({
+    date: bar.date,
+    open: round(bar.open),
+    high: round(bar.high),
+    low: round(bar.low),
+    close: round(bar.close),
+    volume: round(bar.volume),
   }));
   const factorAnalysis = analyzeFactors(assetBars, fullCurve, request, execution.estimatedTotalCost);
   const endingValue = simulation.points.at(-1)!.value;
