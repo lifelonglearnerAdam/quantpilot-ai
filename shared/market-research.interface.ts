@@ -14,7 +14,8 @@ export type StrategyId =
   | 'buy_hold'
   | 'sma_20_60'
   | 'sma_50_200'
-  | 'monthly_50_30_20';
+  | 'monthly_50_30_20'
+  | 'industry_top2_6m_sma120';
 
 export type ValidationStatus = 'pass' | 'warning' | 'fail';
 
@@ -234,9 +235,56 @@ export interface PhaseMetrics {
 }
 
 export interface BenchmarkResult {
-  id: 'asset' | 'gold' | 'cash';
+  id: 'asset' | 'gold' | 'cash' | 'sector_equal_weight';
   label: string;
   metrics: PhaseMetrics;
+}
+
+export interface RotationPoolMember {
+  code: string;
+  name: string;
+  sector: string;
+  firstDate: string;
+  lastDate: string;
+  observations: number;
+  sourceUrl: string;
+}
+
+export interface RotationRankingItem {
+  rank: number;
+  code: string;
+  name: string;
+  sector: string;
+  momentumPercent: number;
+  selected: boolean;
+}
+
+export interface RotationRebalanceSnapshot {
+  signalDate: string;
+  executionDate: string;
+  riskOn: boolean;
+  marketClose: number;
+  marketSma: number;
+  selectedCodes: string[];
+}
+
+export interface RotationAnalysis {
+  model: 'industry_top2_6m_sma120';
+  poolSelectionRule: string;
+  momentumLookbackDays: number;
+  marketSmaDays: number;
+  selectedCount: number;
+  latestSignalDate: string | null;
+  latestExecutionDate: string | null;
+  latestRiskOn: boolean | null;
+  latestMarketClose: number | null;
+  latestMarketSma: number | null;
+  latestRanking: RotationRankingItem[];
+  pool: RotationPoolMember[];
+  recentRebalances: RotationRebalanceSnapshot[];
+  rebalanceCount: number;
+  cashRebalanceCount: number;
+  warnings: string[];
 }
 
 export interface EquityPoint {
@@ -245,6 +293,7 @@ export interface EquityPoint {
   assetBenchmarkValue: number;
   goldBenchmarkValue: number;
   cashBenchmarkValue: number;
+  sectorEqualWeightValue?: number;
   positionPercent: number;
   drawdownPercent: number;
   phase: 'research' | 'out_of_sample';
@@ -412,6 +461,7 @@ export interface BacktestResult {
   };
   curve: EquityPoint[];
   priceSeries: MarketChartPoint[];
+  rotationAnalysis?: RotationAnalysis;
   factorAnalysis: FactorAnalysis;
   researchWorkflow: ResearchWorkflow;
   trades: TradeRecord[];

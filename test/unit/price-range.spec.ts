@@ -1,5 +1,5 @@
 import type { MarketChartPoint } from '../../shared/market-research.interface';
-import { filterPriceSeriesByRange } from '../../client/src/features/research-workspace/price-range';
+import { calculateMarketReferenceLevels, filterPriceSeriesByRange } from '../../client/src/features/research-workspace/price-range';
 
 function dailySeries(startDate: string, count: number): MarketChartPoint[] {
   const start = new Date(`${startDate}T00:00:00Z`);
@@ -40,5 +40,20 @@ describe('market price chart ranges', () => {
     const shortSeries = dailySeries('2025-01-01', 20);
     expect(filterPriceSeriesByRange(shortSeries, '10y')).toEqual(shortSeries);
     expect(filterPriceSeriesByRange(shortSeries, 'all')).toEqual(shortSeries);
+  });
+
+  it('calculates prior-session levels and ATR scenario bands', () => {
+    const shortSeries = [
+      { date: '2025-01-01', open: 10, high: 11, low: 9, close: 10, volume: 1 },
+      { date: '2025-01-02', open: 10, high: 12, low: 9, close: 11, volume: 1 },
+    ];
+    expect(calculateMarketReferenceLevels(shortSeries)).toEqual({
+      previousHigh: 11,
+      previousLow: 9,
+      currentClose: 11,
+      target: 14,
+      risk: 8,
+      atr: 3,
+    });
   });
 });

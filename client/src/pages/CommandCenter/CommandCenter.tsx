@@ -61,6 +61,7 @@ import type {
 } from '@shared/market-research.interface';
 import '@client/src/features/starter-lab/starter-lab.css';
 import './command-center.css';
+import './terminal-theme.css';
 
 const navigation: Array<{
   section: WorkspaceSection;

@@ -10,13 +10,16 @@ import type {
   MetricSet,
   PhaseMetrics,
   PriceBar,
+  RotationAnalysis,
+  RotationRankingItem,
+  RotationRebalanceSnapshot,
   SensitivityResult,
   StrategyId,
   StressTestResult,
   TradeRecord,
   ValidationCheck,
 } from '@shared/market-research.interface';
-import { ASSET_CATALOG, STRATEGIES } from './asset-catalog';
+import { ASSET_CATALOG, STRATEGIES, type IndustryEtfDefinition } from './asset-catalog';
 import { analyzeFactors } from './factor-analysis';
 import { buildResearchWorkflow } from './research-workflow';
 
@@ -31,6 +34,13 @@ interface SimulationOutput {
   trades: TradeRecord[];
   totalCost: number;
   totalTurnoverPercent: number;
+  rotationAnalysis?: RotationAnalysis;
+}
+
+interface RotationSeriesInput {
+  definition: IndustryEtfDefinition;
+  bars: PriceBar[];
+  source: DataSourceInfo;
 }
 
 interface EngineInput {
@@ -39,6 +49,7 @@ interface EngineInput {
   goldBars: PriceBar[];
   assetSource: DataSourceInfo;
   goldSource: DataSourceInfo;
+  rotationSeries?: RotationSeriesInput[];
 }
 
 const round = (value: number, digits = 2) => Number(value.toFixed(digits));
@@ -224,15 +235,273 @@ function simulateMonthlyAllocation(
   return { points, trades, totalCost, totalTurnoverPercent };
 }
 
+function alignSeriesCloses(timeline: PriceBar[], bars: PriceBar[]) {
+  const closes: Array<number | null> = [];
+  let barIndex = 0;
+  let latest: number | null = null;
+  for (const bar of timeline) {
+    while (barIndex < bars.length && bars[barIndex].date <= bar.date) {
+      const close = bars[barIndex].close;
+      if (Number.isFinite(close) && close > 0) latest = close;
+      barIndex += 1;
+    }
+    closes.push(latest);
+  }
+  return closes;
+}
+
+function topMomentum(
+  series: Array<{ definition: IndustryEtfDefinition; closes: Array<number | null> }>,
+  signalIndex: number,
+  lookback: number,
+  selectedCount: number,
+) {
+  const ranking = series.flatMap(({ definition, closes }) => {
+    const current = closes[signalIndex];
+    const previous = closes[signalIndex - lookback];
+    if (typeof current !== 'number' || typeof previous !== 'number' || previous <= 0) return [];
+    return [{
+      rank: 0,
+      code: definition.code,
+      name: definition.name,
+      sector: definition.sector,
+      momentumPercent: ((current / previous) - 1) * 100,
+      selected: false,
+    } satisfies RotationRankingItem];
+  }).sort((left, right) => {
+    if (right.momentumPercent !== left.momentumPercent) return right.momentumPercent - left.momentumPercent;
+    return left.code.localeCompare(right.code);
+  }).map((item, index) => ({ ...item, rank: index + 1 }));
+  const selectedCodes = new Set(ranking.slice(0, selectedCount).map((item) => item.code));
+  return {
+    ranking: ranking.map((item) => ({ ...item, selected: selectedCodes.has(item.code) })),
+    selectedCodes: [...selectedCodes],
+  };
+}
+
+function rotationEligibilityStart(
+  timeline: PriceBar[],
+  requestedStartDate: string,
+  rotationSeries: RotationSeriesInput[],
+) {
+  const lookback = Number(STRATEGIES.industry_top2_6m_sma120.parameters.momentumLookbackDays);
+  const aligned = rotationSeries.map((series) => alignSeriesCloses(timeline, series.bars));
+  for (let index = lookback; index < timeline.length; index += 1) {
+    if (timeline[index].date < requestedStartDate) continue;
+    const complete = aligned.every((closes) => (
+      typeof closes[index] === 'number'
+      && typeof closes[index - lookback] === 'number'
+      && closes[index - lookback]! > 0
+    ));
+    if (complete) return timeline[index].date;
+  }
+  return null;
+}
+
+function simulateIndustryRotation(
+  allBars: PriceBar[],
+  reportStartIndex: number,
+  reportEndIndex: number,
+  request: BacktestRequest,
+  rotationSeries: RotationSeriesInput[],
+): SimulationOutput {
+  const lookback = Number(STRATEGIES.industry_top2_6m_sma120.parameters.momentumLookbackDays);
+  const marketSmaDays = Number(STRATEGIES.industry_top2_6m_sma120.parameters.marketSmaDays);
+  const selectedCount = Number(STRATEGIES.industry_top2_6m_sma120.parameters.selectedCount);
+  const marketPrefix = buildPrefix(allBars.map((bar) => bar.close));
+  const alignedSeries = rotationSeries.map((series) => ({
+    definition: series.definition,
+    closes: alignSeriesCloses(allBars, series.bars),
+  }));
+  const cashDaily = ((1 + request.cashYieldPercent / 100) ** (1 / 252)) - 1;
+  const costRate = (request.feeBps + request.slippageBps) / 10_000;
+  const points: SimulationPoint[] = [];
+  const trades: TradeRecord[] = [];
+  const rebalanceSnapshots: RotationRebalanceSnapshot[] = [];
+  let value = request.initialCapital;
+  let cashValue = request.initialCapital;
+  const holdings = new Map<string, number>();
+  let totalCost = 0;
+  let totalTurnoverPercent = 0;
+  let latestSignal: {
+    signalDate: string;
+    executionDate: string | null;
+    riskOn: boolean;
+    marketClose: number;
+    marketSma: number | null;
+    ranking: RotationRankingItem[];
+    selectedCodes: string[];
+  } | null = null;
+
+  // Build the portfolio only from the requested start date. Earlier bars are used solely as signal warm-up.
+  for (let index = reportStartIndex; index <= reportEndIndex; index += 1) {
+    const isFirstPoint = index === reportStartIndex;
+    if (index > reportStartIndex) {
+      for (const series of alignedSeries) {
+        const previousClose = series.closes[index - 1];
+        const currentClose = series.closes[index];
+        const heldValue = holdings.get(series.definition.code) ?? 0;
+        if (heldValue > 0 && previousClose !== null && currentClose !== null && previousClose > 0) {
+          holdings.set(series.definition.code, heldValue * currentClose / previousClose);
+        }
+      }
+      cashValue *= 1 + cashDaily;
+      value = cashValue + [...holdings.values()].reduce((sum, item) => sum + item, 0);
+    }
+
+    if (index > 0) {
+      const previousBar = allBars[index - 1];
+      const currentBar = allBars[index];
+      if (currentBar.date.slice(0, 7) !== previousBar.date.slice(0, 7)) {
+        const signalIndex = index - 1;
+        const marketSma = movingAverage(marketPrefix, signalIndex, marketSmaDays);
+        const marketClose = allBars[signalIndex].close;
+        const signal = topMomentum(alignedSeries, signalIndex, lookback, selectedCount);
+        const riskOn = marketSma !== null && marketClose >= marketSma && signal.ranking.length === alignedSeries.length;
+        const selectedCodes = riskOn ? signal.selectedCodes : [];
+        latestSignal = {
+          signalDate: allBars[signalIndex].date,
+          executionDate: currentBar.date,
+          riskOn,
+          marketClose,
+          marketSma,
+          ranking: signal.ranking,
+          selectedCodes,
+        };
+        const targetValue = value;
+        const investedBefore = [...holdings.values()].reduce((sum, item) => sum + item, 0);
+        const targetPerEtf = selectedCodes.length ? targetValue / selectedCodes.length : 0;
+        const targetByCode = new Map(alignedSeries.map((series) => [
+          series.definition.code,
+          selectedCodes.includes(series.definition.code) ? targetPerEtf : 0,
+        ]));
+        const tradedAmount = alignedSeries.reduce((sum, series) => (
+          sum + Math.abs((holdings.get(series.definition.code) ?? 0) - (targetByCode.get(series.definition.code) ?? 0))
+        ), 0);
+        const turnoverPercent = targetValue > 0 ? (tradedAmount / targetValue) * 100 : 0;
+        const cost = tradedAmount * costRate;
+        value = Math.max(0, value - cost);
+        totalCost += cost;
+        totalTurnoverPercent += turnoverPercent;
+        holdings.clear();
+        for (const [code, target] of targetByCode) {
+          if (target > 0) holdings.set(code, target * (value / targetValue));
+        }
+        cashValue = selectedCodes.length ? 0 : value;
+        const positionAfter = value > 0 ? (value - cashValue) / value : 0;
+        if (tradedAmount > 0.01) {
+          trades.push({
+            date: currentBar.date,
+            signalDate: allBars[signalIndex].date,
+            action: 'rebalance',
+            price: currentBar.close,
+            positionBeforePercent: targetValue > 0 ? (investedBefore / targetValue) * 100 : 0,
+            positionAfterPercent: positionAfter * 100,
+            turnoverPercent,
+            estimatedCost: round(cost),
+            reason: riskOn
+              ? `月末信号 ${allBars[signalIndex].date}：沪深300收盘 ${round(marketClose)}${marketSma === null ? '' : `，120日均线 ${round(marketSma)}`}；动量前${selectedCount} ${selectedCodes.join('、') || '无'}，次日收盘执行。`
+              : marketSma === null || signal.ranking.length !== alignedSeries.length
+                ? `月末信号 ${allBars[signalIndex].date}：预热或ETF历史覆盖不足，次日收盘保持现金。`
+                : `月末信号 ${allBars[signalIndex].date}：沪深300收盘 ${round(marketClose)} 低于120日均线 ${round(marketSma)}，次日收盘转现金。`,
+          });
+        }
+        rebalanceSnapshots.push({
+          signalDate: allBars[signalIndex].date,
+          executionDate: currentBar.date,
+          riskOn,
+          marketClose: round(marketClose),
+          marketSma: round(marketSma ?? 0),
+          selectedCodes,
+        });
+      }
+    }
+    value = cashValue + [...holdings.values()].reduce((sum, item) => sum + item, 0);
+    points.push({
+      date: allBars[index].date,
+      value: isFirstPoint ? request.initialCapital : value,
+      position: value > 0 ? (value - cashValue) / value : 0,
+    });
+  }
+
+  const pool = rotationSeries.map((series) => ({
+    code: series.definition.code,
+    name: series.definition.name,
+    sector: series.definition.sector,
+    firstDate: series.bars[0]?.date ?? '',
+    lastDate: series.bars.at(-1)?.date ?? '',
+    observations: series.bars.length,
+    sourceUrl: series.source.sourceUrl,
+  }));
+  const ranking = latestSignal?.ranking ?? [];
+  const rotationAnalysis: RotationAnalysis = {
+    model: 'industry_top2_6m_sma120',
+    poolSelectionRule: '固定十行业 ETF；全部品种具备至少126个交易日历史后才开始回测；任一行情不足时保持现金。',
+    momentumLookbackDays: lookback,
+    marketSmaDays,
+    selectedCount,
+    latestSignalDate: latestSignal?.signalDate ?? null,
+    latestExecutionDate: latestSignal?.executionDate ?? null,
+    latestRiskOn: latestSignal?.riskOn ?? null,
+    latestMarketClose: latestSignal?.marketClose ?? null,
+    latestMarketSma: latestSignal?.marketSma ?? null,
+    latestRanking: ranking,
+    pool,
+    recentRebalances: rebalanceSnapshots.slice(-12),
+    rebalanceCount: rebalanceSnapshots.length,
+    cashRebalanceCount: rebalanceSnapshots.filter((item) => !item.riskOn).length,
+    warnings: [
+      '沪深300 ETF（510300）作为“A股价格”代理；它不是十行业 ETF 池成员。',
+      '有效区间从十只ETF全部具备126个交易日历史后开始，不使用不完整的早期行业池。',
+      '月末收盘生成信号，下一交易日收盘执行；回测不模拟盘中成交、涨跌停或停牌排队。',
+    ],
+  };
+  return { points, trades, totalCost, totalTurnoverPercent, rotationAnalysis };
+}
+
+function simulateSectorEqualWeight(
+  bars: PriceBar[],
+  rotationSeries: RotationSeriesInput[],
+  initialCapital: number,
+) {
+  const aligned = rotationSeries.map((series) => alignSeriesCloses(bars, series.bars));
+  const count = Math.max(1, rotationSeries.length);
+  let assetValues = new Array(rotationSeries.length).fill(initialCapital / count);
+  const values = [initialCapital];
+  for (let index = 1; index < bars.length; index += 1) {
+    assetValues = assetValues.map((assetValue, assetIndex) => {
+      const closes = aligned[assetIndex];
+      const previous = closes[index - 1];
+      const current = closes[index];
+      return assetValue * (previous !== null && current !== null && previous > 0 ? current / previous : 1);
+    });
+    const value = assetValues.reduce((sum, item) => sum + item, 0);
+    if (bars[index].date.slice(0, 7) !== bars[index - 1].date.slice(0, 7)) {
+      assetValues = new Array(rotationSeries.length).fill(value / count);
+    }
+    values.push(value);
+  }
+  return values;
+}
+
 function simulateStrategy(
   strategy: StrategyId,
   bars: PriceBar[],
   goldBars: PriceBar[],
   request: BacktestRequest,
   override?: { shortWindow: number; longWindow: number },
+  rotationSeries?: RotationSeriesInput[],
 ) {
   if (strategy === 'buy_hold') return simulateBuyAndHold(bars, request);
   if (strategy === 'monthly_50_30_20') return simulateMonthlyAllocation(bars, goldBars, request);
+  if (strategy === 'industry_top2_6m_sma120') {
+    if (!rotationSeries?.length) throw new Error('十行业 ETF 行情未加载，轮动策略失败关闭');
+    const reportStartIndex = bars.findIndex((bar) => bar.date >= request.startDate);
+    let reportEndIndex = bars.length - 1;
+    while (reportEndIndex >= 0 && bars[reportEndIndex].date > request.endDate) reportEndIndex -= 1;
+    if (reportStartIndex < 0 || reportEndIndex <= reportStartIndex) throw new Error('轮动策略请求区间没有有效行情');
+    return simulateIndustryRotation(bars, reportStartIndex, reportEndIndex, request, rotationSeries);
+  }
   const defaults = STRATEGIES[strategy].parameters;
   return simulateSma(
     bars,
@@ -441,23 +710,50 @@ function phaseBenchmark(
 }
 
 export function runBacktestEngine(input: EngineInput): BacktestResult {
-  const { request, assetBars, goldBars, assetSource, goldSource } = input;
-  if (assetBars.length < 260 || goldBars.length < 2) throw new Error('至少需要约一年的有效交易数据');
+  const { request, assetBars, goldBars, assetSource, goldSource, rotationSeries } = input;
+  const isRotation = request.strategy === 'industry_top2_6m_sma120';
+  if (isRotation && rotationSeries?.length !== 10) throw new Error('十行业 ETF 行情没有完整加载，轮动策略失败关闭');
+  const eligibleStartDate = isRotation && rotationSeries
+    ? rotationEligibilityStart(assetBars, request.startDate, rotationSeries)
+    : request.startDate;
+  if (!eligibleStartDate) throw new Error('请求区间内十行业 ETF 没有同时满足126个交易日历史，无法进行完整行业池回测');
+  const reportBars = assetBars.filter((bar) => bar.date >= eligibleStartDate && bar.date <= request.endDate);
+  if (reportBars.length < 260 || goldBars.length < 2) throw new Error('有效回测区间至少需要约一年的交易数据');
+  const simulationRequest = isRotation ? { ...request, startDate: eligibleStartDate } : request;
   const cashDaily = ((1 + request.cashYieldPercent / 100) ** (1 / 252)) - 1;
-  const simulation = simulateStrategy(request.strategy, assetBars, goldBars, request);
-  const splitIndex = Math.min(assetBars.length - 126, Math.max(180, Math.floor((assetBars.length - 1) * 0.7)));
+  const simulation = simulateStrategy(
+    request.strategy,
+    isRotation ? assetBars : reportBars,
+    goldBars,
+    simulationRequest,
+    undefined,
+    rotationSeries,
+  );
+  const splitIndex = Math.min(reportBars.length - 126, Math.max(180, Math.floor((reportBars.length - 1) * 0.7)));
   const values = simulation.points.map((point) => point.value);
-  const dates = assetBars.map((bar) => bar.date);
+  const dates = reportBars.map((bar) => bar.date);
   const strategyMetrics = phaseMetrics(values, splitIndex, cashDaily, dates);
-  const goldCloses = alignGoldCloses(assetBars, goldBars);
-  const assetBenchmarkValues = assetBars.map((bar) => request.initialCapital * (bar.close / assetBars[0].close));
+  const goldCloses = alignGoldCloses(reportBars, goldBars);
+  const assetBenchmarkValues = reportBars.map((bar) => request.initialCapital * (bar.close / reportBars[0].close));
   const goldBenchmarkValues = goldCloses.map((close) => request.initialCapital * (close / goldCloses[0]));
-  const cashBenchmarkValues = assetBars.map((_, index) => request.initialCapital * ((1 + cashDaily) ** index));
-  const benchmarks = [
+  const cashBenchmarkValues = reportBars.map((_, index) => request.initialCapital * ((1 + cashDaily) ** index));
+  const benchmarks: BenchmarkResult[] = [
     phaseBenchmark('asset', `${ASSET_CATALOG[request.symbol].name}买入并持有（未扣成本）`, assetBenchmarkValues, splitIndex, cashDaily, dates),
     phaseBenchmark('gold', '黄金 ETF 买入并持有（未扣成本）', goldBenchmarkValues, splitIndex, cashDaily, dates),
     phaseBenchmark('cash', `现金基准（年化 ${request.cashYieldPercent}%）`, cashBenchmarkValues, splitIndex, cashDaily, dates),
   ];
+  let sectorEqualWeightValues: number[] | undefined;
+  if (isRotation && rotationSeries) {
+    sectorEqualWeightValues = simulateSectorEqualWeight(reportBars, rotationSeries, request.initialCapital);
+    benchmarks.push(phaseBenchmark(
+      'sector_equal_weight',
+      '十行业 ETF 等权月度再平衡（未扣成本）',
+      sectorEqualWeightValues,
+      splitIndex,
+      cashDaily,
+      dates,
+    ));
+  }
   const assetBenchmark = benchmarks[0];
   const goldBenchmark = benchmarks[1];
   const cashBenchmark = benchmarks[2];
@@ -466,7 +762,7 @@ export function runBacktestEngine(input: EngineInput): BacktestResult {
   const versusGold = round(oos.cagrPercent - goldBenchmark.metrics.outOfSample.cagrPercent);
   const versusCash = round(oos.cagrPercent - cashBenchmark.metrics.outOfSample.cagrPercent);
   const bestSimple = [...benchmarks].sort((a, b) => b.metrics.outOfSample.cagrPercent - a.metrics.outOfSample.cagrPercent)[0];
-  const sensitivity = sensitivityResults(request, assetBars, goldBars, splitIndex, cashDaily);
+  const sensitivity = sensitivityResults(request, reportBars, goldBars, splitIndex, cashDaily);
   const sensitivityDispersion = sensitivity.length
     ? Math.max(...sensitivity.map((item) => item.outOfSampleCagrPercent)) - Math.min(...sensitivity.map((item) => item.outOfSampleCagrPercent))
     : 0;
@@ -475,11 +771,15 @@ export function runBacktestEngine(input: EngineInput): BacktestResult {
   const execution: BacktestResult['execution'] = {
     signalRule: request.strategy.startsWith('sma')
       ? '只使用信号日前已经收盘的数据计算均线。'
+      : isRotation
+        ? '每月最后一个交易日收盘后，用过去126个交易日收益排名；沪深300收盘低于120日均线时目标仓位为零。'
       : request.strategy === 'monthly_50_30_20'
         ? '使用预先固定的月度日历与目标权重，不按未来收益改变权重。'
         : '期初一次性买入，不使用择时信号。',
     executionRule: request.strategy.startsWith('sma')
       ? 'T-1 收盘生成信号，T 日收盘执行，仓位从下一交易日开始承担收益。'
+      : isRotation
+        ? '月末收盘生成信号，下月首个交易日收盘等权换入前2名；当日扣除双边换手摩擦。'
       : request.strategy === 'monthly_50_30_20'
         ? '每月首个交易日收盘再平衡，并在当日扣除交易摩擦。'
         : '期初收盘建仓并扣除交易摩擦。',
@@ -500,6 +800,13 @@ export function runBacktestEngine(input: EngineInput): BacktestResult {
   } else {
     honestConclusion = `样本外暂时跑赢标的简单持有 ${versusAsset} 个年化百分点、跑赢黄金 ${versusGold} 个百分点；单一历史区间仍不能证明未来可复制。`;
   }
+  const sectorEqualWeight = benchmarks.find((benchmark) => benchmark.id === 'sector_equal_weight');
+  if (sectorEqualWeight) {
+    const gap = round(oos.cagrPercent - sectorEqualWeight.metrics.outOfSample.cagrPercent);
+    honestConclusion = gap > 0
+      ? `样本外年化暂时跑赢十行业等权基准 ${gap} 个百分点；月末轮动仍需滚动窗口、成本和ETF池选择偏差复核。`
+      : `样本外年化跑输十行业等权基准 ${Math.abs(gap)} 个百分点；这套月末轮动没有证明复杂度带来增量价值。`;
+  }
 
   const assetDefinition = ASSET_CATALOG[request.symbol];
   const isCrossBorderQdii = request.symbol.endsWith('_QDII');
@@ -513,7 +820,7 @@ export function runBacktestEngine(input: EngineInput): BacktestResult {
     {
       name: '样本外考试',
       status: 'pass',
-      detail: `前 ${splitIndex + 1} 个交易日为研究期，最后 ${assetBars.length - splitIndex} 个交易日单独作为样本外期。`,
+      detail: `前 ${splitIndex + 1} 个交易日为研究期，最后 ${reportBars.length - splitIndex} 个交易日单独作为样本外期。`,
     },
     {
       name: '自动调参',
@@ -541,9 +848,20 @@ export function runBacktestEngine(input: EngineInput): BacktestResult {
     },
     {
       name: '数据来源',
-      status: assetSource.provider === 'eastmoney' && goldSource.provider === 'eastmoney' ? 'pass' : 'warning',
-      detail: `目标资产来自${assetSource.providerLabel}，黄金来自${goldSource.providerLabel}；结果记录了抓取时点。`,
+      status: assetSource.provider === 'eastmoney'
+        && goldSource.provider === 'eastmoney'
+        && (!isRotation || rotationSeries?.every((series) => series.source.provider === 'eastmoney'))
+        ? 'pass'
+        : 'warning',
+      detail: isRotation
+        ? `市场风控来自${assetSource.providerLabel}，十行业 ETF 行情逐只记录来源与抓取时点。`
+        : `目标资产来自${assetSource.providerLabel}，黄金来自${goldSource.providerLabel}；结果记录了抓取时点。`,
     },
+    ...(isRotation ? [{
+      name: '轮动池完整性',
+      status: rotationSeries?.length === 10 ? 'pass' as const : 'fail' as const,
+      detail: `固定十行业池已加载 ${rotationSeries?.length ?? 0}/10 只；任一行情缺失时整次回测失败关闭。`,
+    }] : []),
     ...(isCrossBorderQdii ? [{
       name: 'QDII 逐时 IOPV / 溢价门禁',
       status: 'fail' as const,
@@ -592,7 +910,7 @@ export function runBacktestEngine(input: EngineInput): BacktestResult {
     };
   }
 
-  const indices = sampleIndices(assetBars.length, splitIndex);
+  const indices = sampleIndices(reportBars.length, splitIndex);
   let runningPeak = simulation.points[0].value;
   const fullCurve: EquityPoint[] = simulation.points.map((point, index) => {
     runningPeak = Math.max(runningPeak, point.value);
@@ -602,13 +920,14 @@ export function runBacktestEngine(input: EngineInput): BacktestResult {
       assetBenchmarkValue: round(assetBenchmarkValues[index]),
       goldBenchmarkValue: round(goldBenchmarkValues[index]),
       cashBenchmarkValue: round(cashBenchmarkValues[index]),
+      ...(sectorEqualWeightValues ? { sectorEqualWeightValue: round(sectorEqualWeightValues[index]) } : {}),
       positionPercent: round(point.position * 100, 1),
       drawdownPercent: round(((point.value / runningPeak) - 1) * 100),
       phase: index < splitIndex ? 'research' : 'out_of_sample',
     };
   });
   // Keep complete daily prices so the client can build honest short and long windows.
-  const priceSeries = assetBars.map((bar) => ({
+  const priceSeries = reportBars.map((bar) => ({
     date: bar.date,
     open: round(bar.open),
     high: round(bar.high),
@@ -616,7 +935,7 @@ export function runBacktestEngine(input: EngineInput): BacktestResult {
     close: round(bar.close),
     volume: round(bar.volume),
   }));
-  const factorAnalysis = analyzeFactors(assetBars, fullCurve, request, execution.estimatedTotalCost);
+  const factorAnalysis = analyzeFactors(reportBars, fullCurve, request, execution.estimatedTotalCost);
   const endingValue = simulation.points.at(-1)!.value;
   const committee = buildCommittee(strategyMetrics, assetBenchmark, goldBenchmark, execution, sensitivity, request.initialCapital);
   committee.push({
@@ -629,12 +948,12 @@ export function runBacktestEngine(input: EngineInput): BacktestResult {
   const data: BacktestResult['data'] = {
     requestedStartDate: request.startDate,
     requestedEndDate: request.endDate,
-    actualStartDate: assetBars[0].date,
-    actualEndDate: assetBars.at(-1)!.date,
-    tradingDays: assetBars.length,
-    splitDate: assetBars[splitIndex].date,
+    actualStartDate: reportBars[0].date,
+    actualEndDate: reportBars.at(-1)!.date,
+    tradingDays: reportBars.length,
+    splitDate: reportBars[splitIndex].date,
     researchDays: splitIndex + 1,
-    outOfSampleDays: assetBars.length - splitIndex,
+    outOfSampleDays: reportBars.length - splitIndex,
     primary: assetSource,
     goldBenchmark: goldSource,
     qualityWarnings: [
@@ -644,6 +963,11 @@ export function runBacktestEngine(input: EngineInput): BacktestResult {
       ...(goldSource.provider === 'snapshot' ? ['黄金基准使用带校验的历史快照，最新日期可能早于今天。'] : []),
       '当前使用指数或 ETF 自身价格，不能据此验证成份股选择中的生存偏差。',
       '日线回测无法还原盘中排队、涨跌停和部分成交。',
+      ...(isRotation ? [
+        `十行业池完整历史从 ${eligibleStartDate} 开始，早于该日的不完整池未计入回测。`,
+        '行业 ETF 池按今天仍可识别的代表产品固定，存在基金载体选择与存续偏差。',
+        '十行业只是可交易行业代理，不等同于对全部A股公司做无遗漏的行业划分。',
+      ] : []),
       ...(isCrossBorderQdii ? ['跨境QDII缺少逐时IOPV；本结果不含真实溢价门禁，只能作纯价格诊断。'] : []),
       ...(isNonTradableIndex ? [`${assetDefinition.name}是不可直接交易的指数点位；未换算成港币或美元账户的实际成交结果。`] : []),
     ],
@@ -670,6 +994,7 @@ export function runBacktestEngine(input: EngineInput): BacktestResult {
     execution,
     curve: indices.map((index) => fullCurve[index]),
     priceSeries,
+    rotationAnalysis: simulation.rotationAnalysis,
     factorAnalysis,
     researchWorkflow,
     trades: simulation.trades.slice(-300),
@@ -685,6 +1010,11 @@ export function runBacktestEngine(input: EngineInput): BacktestResult {
       execution.executionRule,
       '策略净值扣除用户填写的手续费与滑点；基准保留为未扣成本的公开参考，避免把基准做弱。',
       '参数邻域只用于稳定性审计，系统不会从邻域结果中自动挑选收益最高的一组。',
+      ...(isRotation ? [
+        '六个月动量固定为126个交易日；每月只在月末计算一次，前两名按50%/50%目标权重持有。',
+        '沪深300 ETF 收盘低于120日简单移动平均线时，下月首个交易日收盘转为现金。',
+        '请求开始日前的行情仅用于126日动量和120日均线预热，不计入策略收益。',
+      ] : []),
       ...(isCrossBorderQdii ? ['跨境QDII严格买入门禁需要逐时IOPV；缺失时系统 fail-closed，不把收盘价/净值差当作精确溢价。'] : []),
       ...(isNonTradableIndex ? ['指数回测只计算点位百分比路径；不包含可交易产品的跟踪误差、汇率、管理费、溢价和真实成交。'] : []),
     ],

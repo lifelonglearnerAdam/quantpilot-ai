@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react';
-import { LineChart } from 'echarts/charts';
+import { BarChart, CandlestickChart, LineChart } from 'echarts/charts';
 import {
   GridComponent,
   LegendComponent,
+  MarkAreaComponent,
   MarkLineComponent,
   TooltipComponent,
 } from 'echarts/components';
@@ -11,8 +12,11 @@ import { CanvasRenderer } from 'echarts/renderers';
 
 registerComponents([
   LineChart,
+  BarChart,
+  CandlestickChart,
   GridComponent,
   LegendComponent,
+  MarkAreaComponent,
   MarkLineComponent,
   TooltipComponent,
   CanvasRenderer,

@@ -1,5 +1,26 @@
 import type { AssetDefinition, MarketSymbol, StrategyId } from '@shared/market-research.interface';
 
+export interface IndustryEtfDefinition {
+  code: string;
+  name: string;
+  sector: string;
+  eastmoneySecId: string;
+  yahooSymbol: string;
+}
+
+export const INDUSTRY_ETF_POOL: IndustryEtfDefinition[] = [
+  { code: '159930', name: '能源ETF汇添富', sector: '能源', eastmoneySecId: '0.159930', yahooSymbol: '159930.SZ' },
+  { code: '512400', name: '有色金属ETF南方', sector: '有色金属', eastmoneySecId: '1.512400', yahooSymbol: '512400.SS' },
+  { code: '512660', name: '军工ETF国泰', sector: '国防军工', eastmoneySecId: '1.512660', yahooSymbol: '512660.SS' },
+  { code: '159939', name: '信息技术ETF广发', sector: '信息技术', eastmoneySecId: '0.159939', yahooSymbol: '159939.SZ' },
+  { code: '159928', name: '消费ETF汇添富', sector: '主要消费', eastmoneySecId: '0.159928', yahooSymbol: '159928.SZ' },
+  { code: '159936', name: '可选消费ETF广发', sector: '可选消费', eastmoneySecId: '0.159936', yahooSymbol: '159936.SZ' },
+  { code: '512010', name: '医药ETF易方达', sector: '医药卫生', eastmoneySecId: '1.512010', yahooSymbol: '512010.SS' },
+  { code: '512800', name: '银行ETF华宝', sector: '银行', eastmoneySecId: '1.512800', yahooSymbol: '512800.SS' },
+  { code: '512880', name: '证券ETF国泰', sector: '证券', eastmoneySecId: '1.512880', yahooSymbol: '512880.SS' },
+  { code: '512200', name: '房地产ETF南方', sector: '房地产', eastmoneySecId: '1.512200', yahooSymbol: '512200.SS' },
+];
+
 export const ASSET_CATALOG: Record<MarketSymbol, AssetDefinition> = {
   CSI300: {
     symbol: 'CSI300',
@@ -129,6 +150,11 @@ export const STRATEGIES: Record<StrategyId, {
     name: '月度再平衡 50 / 30 / 20',
     description: '目标资产、黄金 ETF 与现金按 50% / 30% / 20% 配置，每月首个交易日再平衡。',
     parameters: { targetAssetPercent: 50, goldPercent: 30, cashPercent: 20, rebalance: 'monthly' },
+  },
+  industry_top2_6m_sma120: {
+    name: '十行业 ETF · 6个月动量前2 + 120日风控',
+    description: '每月按过去126个交易日收益选择十行业ETF前2名等权持有；沪深300低于120日均线时转为现金。',
+    parameters: { momentumLookbackDays: 126, selectedCount: 2, marketSmaDays: 120, rebalance: 'monthly' },
   },
 };
 

@@ -1,5 +1,5 @@
 import { runBacktestEngine } from '../../server/modules/market-research/backtest-engine';
-import { MARKET_SYMBOLS } from '../../server/modules/market-research/asset-catalog';
+import { INDUSTRY_ETF_POOL, MARKET_SYMBOLS } from '../../server/modules/market-research/asset-catalog';
 import { buildDataCoverage } from '../../server/modules/market-research/data-coverage';
 import {
   MarketDataService,
@@ -328,6 +328,29 @@ describe('market research engine', () => {
     expect(result.trades.every((trade) => trade.action === 'rebalance')).toBe(true);
     expect(JSON.stringify(result)).not.toMatch(/NaN|Infinity/);
     expect(result.curve.at(-1)?.strategyValue).toBeGreaterThan(0);
+  });
+
+  it('backtests the ten-industry top-two rotation with month-end signals and a sector control', () => {
+    const rotationSeries = INDUSTRY_ETF_POOL.map((definition, index) => ({
+      definition,
+      bars: makeBars(1_200, 0.00005 + index * 0.00003, 0),
+      source,
+    }));
+    const result = runBacktestEngine({
+      request: { ...request, strategy: 'industry_top2_6m_sma120' },
+      assetBars,
+      goldBars,
+      assetSource: source,
+      goldSource: source,
+      rotationSeries,
+    });
+    expect(result.rotationAnalysis?.latestRanking).toHaveLength(10);
+    expect(result.rotationAnalysis?.selectedCount).toBe(2);
+    expect(result.rotationAnalysis?.rebalanceCount).toBeGreaterThan(20);
+    expect(result.rotationAnalysis?.recentRebalances.every((rebalance) => rebalance.signalDate < rebalance.executionDate)).toBe(true);
+    expect(result.trades.filter((trade) => trade.action === 'rebalance').every((trade) => trade.signalDate < trade.date)).toBe(true);
+    expect(result.benchmarks.find((benchmark) => benchmark.id === 'sector_equal_weight')).toBeDefined();
+    expect(result.curve.every((point) => Number.isFinite(point.strategyValue))).toBe(true);
   });
 
   it('forces cross-border QDII diagnostics to fail closed without time-aligned IOPV', () => {

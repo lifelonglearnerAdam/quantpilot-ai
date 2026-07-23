@@ -4,16 +4,17 @@ import { readFileSync } from 'fs';
 import { join } from 'path';
 
 import type {
+  AssetDefinition,
   DataSourceInfo,
   MarketOverview,
   MarketSnapshot,
   MarketSymbol,
   PriceBar,
 } from '@shared/market-research.interface';
-import { ASSET_CATALOG, isMarketSymbol } from './asset-catalog';
+import { ASSET_CATALOG, isMarketSymbol, type IndustryEtfDefinition } from './asset-catalog';
 
 interface HistoricalSeries {
-  symbol: MarketSymbol;
+  symbol: string;
   bars: PriceBar[];
   source: DataSourceInfo;
 }
@@ -50,7 +51,7 @@ function normalizeDate(value: string) {
   return value.replaceAll('-', '');
 }
 
-function validateDateRange(startDate: string, endDate: string) {
+function validateDateRange(startDate: string, endDate: string, maxYears = 15) {
   if (!DATE_PATTERN.test(startDate) || !DATE_PATTERN.test(endDate)) {
     throw new BadRequestException('日期必须使用 YYYY-MM-DD 格式');
   }
@@ -60,7 +61,7 @@ function validateDateRange(startDate: string, endDate: string) {
     throw new BadRequestException('开始日期必须早于结束日期');
   }
   const days = (end - start) / 86_400_000;
-  if (days > 365.25 * 15) {
+  if (days > 365.25 * maxYears) {
     throw new BadRequestException('单次查询最长支持 15 年');
   }
 }
@@ -111,9 +112,9 @@ export class MarketDataService {
     return Object.values(ASSET_CATALOG).map(({ eastmoneySecId: _eastmoney, yahooSymbol: _yahoo, ...asset }) => asset);
   }
 
-  async history(symbolValue: string, startDate: string, endDate: string): Promise<HistoricalSeries> {
+  async history(symbolValue: string, startDate: string, endDate: string, maxYears = 15): Promise<HistoricalSeries> {
     if (!isMarketSymbol(symbolValue)) throw new BadRequestException('不支持该标的');
-    validateDateRange(startDate, endDate);
+    validateDateRange(startDate, endDate, maxYears);
     const cacheKey = `${symbolValue}:${startDate}:${endDate}`;
     const cached = this.cache.get(cacheKey);
     if (cached && cached.expiresAt > Date.now()) return cached.value;
@@ -144,6 +145,27 @@ export class MarketDataService {
     }
     this.cache.set(cacheKey, { expiresAt: Date.now() + CACHE_TTL_MS, value });
     return value;
+  }
+
+  async industryEtfHistory(
+    asset: IndustryEtfDefinition,
+    startDate: string,
+    endDate: string,
+    maxYears = 15,
+  ): Promise<HistoricalSeries> {
+    validateDateRange(startDate, endDate, maxYears);
+    const cacheKey = `industry:${asset.code}:${startDate}:${endDate}`;
+    const cached = this.cache.get(cacheKey);
+    if (cached && cached.expiresAt > Date.now()) return cached.value;
+    try {
+      const value = await this.fetchEastmoneyAsset(asset.code, asset, startDate, endDate);
+      this.cache.set(cacheKey, { expiresAt: Date.now() + CACHE_TTL_MS, value });
+      return value;
+    } catch (error) {
+      throw new BadGatewayException(
+        `${asset.name}（${asset.code}）公开前复权行情不可用，十行业池失败关闭：${(error as Error).message}`,
+      );
+    }
   }
 
   async overview(forceRefresh = false): Promise<MarketOverview> {
@@ -203,6 +225,15 @@ export class MarketDataService {
 
   private async fetchEastmoney(symbol: MarketSymbol, startDate: string, endDate: string): Promise<HistoricalSeries> {
     const asset = ASSET_CATALOG[symbol];
+    return this.fetchEastmoneyAsset(symbol, asset, startDate, endDate);
+  }
+
+  private async fetchEastmoneyAsset(
+    symbol: string,
+    asset: Pick<AssetDefinition, 'eastmoneySecId' | 'assetType'> | IndustryEtfDefinition,
+    startDate: string,
+    endDate: string,
+  ): Promise<HistoricalSeries> {
     const params = new URLSearchParams({
       secid: asset.eastmoneySecId,
       klt: '101',
@@ -232,7 +263,7 @@ export class MarketDataService {
         provider: 'eastmoney',
         providerLabel: '东方财富公开行情',
         fetchedAt: new Date().toISOString(),
-        adjusted: asset.assetType === 'etf',
+        adjusted: 'assetType' in asset ? asset.assetType === 'etf' : true,
         timezone: 'Asia/Shanghai',
         sourceUrl,
         usageNote: '公开接口仅用于个人研究原型；稳定性和授权范围需在商业化前与数据提供方确认。',

@@ -10,7 +10,7 @@ export class BacktestBody implements BacktestRequest {
   symbol!: MarketSymbol;
 
   @Type(() => String)
-  @IsIn(['buy_hold', 'sma_20_60', 'sma_50_200', 'monthly_50_30_20'])
+  @IsIn(['buy_hold', 'sma_20_60', 'sma_50_200', 'monthly_50_30_20', 'industry_top2_6m_sma120'])
   strategy!: StrategyId;
 
   @IsString()

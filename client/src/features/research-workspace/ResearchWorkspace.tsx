@@ -42,7 +42,7 @@ import {
 import type { ResearchCatalog } from '@client/src/api/market-research';
 import { etfAuditResult } from '@client/src/features/research-workspace/etf-audit-result';
 import CrossBorderSection from '@client/src/features/research-workspace/CrossBorderSection';
-import { filterPriceSeriesByRange, MARKET_PRICE_RANGES, type MarketPriceRange } from '@client/src/features/research-workspace/price-range';
+import { calculateMarketReferenceLevels, filterPriceSeriesByRange, MARKET_PRICE_RANGES, type MarketPriceRange } from '@client/src/features/research-workspace/price-range';
 import { formatCurrency } from '@client/src/features/starter-lab/simulation';
 import type { ExperienceMode, SandboxSettings } from '@client/src/features/starter-lab/types';
 import type {
@@ -120,6 +120,7 @@ const fallbackStrategies: ResearchCatalog['strategies'] = [
   { id: 'sma_20_60', name: '20 / 60 日双均线', description: '固定参数趋势规则。', parameters: { shortWindow: 20, longWindow: 60 } },
   { id: 'sma_50_200', name: '50 / 200 日长期趋势', description: '固定参数长期趋势规则。', parameters: { shortWindow: 50, longWindow: 200 } },
   { id: 'monthly_50_30_20', name: '月度再平衡 50 / 30 / 20', description: '目标资产、黄金与现金的固定配置。', parameters: { asset: 50, gold: 30, cash: 20 } },
+  { id: 'industry_top2_6m_sma120', name: '十行业ETF · 6个月动量前2 + 120日风控', description: '月末选择过去126日表现最好的2只；沪深300低于120日均线时空仓。', parameters: { momentumLookbackDays: 126, selectedCount: 2, marketSmaDays: 120 } },
 ];
 
 type ResearchTemplate = {
@@ -183,6 +184,18 @@ const researchTemplates: ResearchTemplate[] = [
     frequency: '月度再平衡',
     risk: '风险资产同步下跌',
     tone: 'amber',
+  },
+  {
+    id: 'industry-rotation',
+    title: '十行业ETF月末轮动',
+    subtitle: '过去6个月动量前2等权；沪深300跌破120日均线后转现金。',
+    symbol: 'CSI300',
+    strategy: 'industry_top2_6m_sma120',
+    startDate: '2016-01-01',
+    holding: '月度持有',
+    frequency: '月末信号',
+    risk: '行业集中与滞后',
+    tone: 'green',
   },
   {
     id: 'hang-seng-tech',
@@ -270,24 +283,29 @@ function EmptyResearch({ loading, error, onRun }: { loading: boolean; error: str
 }
 
 type EquityChartView = 'wealth' | 'relative' | 'drawdown';
-type EquitySeriesId = 'strategy' | 'asset' | 'gold' | 'cash';
+type EquitySeriesId = 'strategy' | 'asset' | 'gold' | 'cash' | 'sector';
 
 const equitySeriesMeta: Array<{ id: EquitySeriesId; name: string; color: string }> = [
-  { id: 'strategy', name: '策略', color: '#b6f36b' },
-  { id: 'asset', name: '标的持有', color: '#6fc9ff' },
-  { id: 'gold', name: '黄金', color: '#f5c56b' },
-  { id: 'cash', name: '现金', color: '#8a9690' },
+  { id: 'strategy', name: '策略', color: '#14785d' },
+  { id: 'asset', name: '标的持有', color: '#2f6fb4' },
+  { id: 'gold', name: '黄金', color: '#a46c12' },
+  { id: 'cash', name: '现金', color: '#879492' },
+  { id: 'sector', name: '十行业等权', color: '#76519b' },
 ];
 
 function EquityChart({ result, compact = false }: { result: BacktestResult; compact?: boolean }) {
   const [view, setView] = useState<EquityChartView>('wealth');
-  const [visible, setVisible] = useState<Record<EquitySeriesId, boolean>>({ strategy: true, asset: true, gold: true, cash: false });
+  const [visible, setVisible] = useState<Record<EquitySeriesId, boolean>>({ strategy: true, asset: true, gold: true, cash: false, sector: true });
+  const seriesMeta = result.benchmarks.some((benchmark) => benchmark.id === 'sector_equal_weight')
+    ? equitySeriesMeta
+    : equitySeriesMeta.filter((item) => item.id !== 'sector');
   const option = useMemo(() => {
     const raw: Record<EquitySeriesId, number[]> = {
       strategy: result.curve.map((point) => point.strategyValue),
       asset: result.curve.map((point) => point.assetBenchmarkValue),
       gold: result.curve.map((point) => point.goldBenchmarkValue),
       cash: result.curve.map((point) => point.cashBenchmarkValue),
+      sector: result.curve.map((point) => point.sectorEqualWeightValue ?? point.assetBenchmarkValue),
     };
     const drawdown = (values: number[]) => {
       let peak = values[0] ?? 1;
@@ -304,33 +322,36 @@ function EquityChart({ result, compact = false }: { result: BacktestResult; comp
             asset: raw.asset.map(() => 0),
             gold: raw.gold.map((value, index) => (value / raw.asset[index] - 1) * 100),
             cash: raw.cash.map((value, index) => (value / raw.asset[index] - 1) * 100),
+            sector: raw.sector.map((value, index) => (value / raw.asset[index] - 1) * 100),
           }
         : {
             strategy: drawdown(raw.strategy),
             asset: drawdown(raw.asset),
             gold: drawdown(raw.gold),
             cash: drawdown(raw.cash),
+            sector: drawdown(raw.sector),
           };
-    const names = Object.fromEntries(equitySeriesMeta.map((item) => [item.id, item.name])) as Record<EquitySeriesId, string>;
+    const names = Object.fromEntries(seriesMeta.map((item) => [item.id, item.name])) as Record<EquitySeriesId, string>;
     const displayValue = (value: number) => view === 'wealth' ? compactCurrency(value) : `${value > 0 ? '+' : ''}${value.toFixed(2)}%`;
     return {
       animation: false,
-      color: equitySeriesMeta.map((item) => item.color),
+      color: seriesMeta.map((item) => item.color),
       backgroundColor: 'transparent',
       grid: { left: compact ? 14 : 20, right: 18, top: 42, bottom: 28, containLabel: true },
       legend: {
         top: 4,
         right: 4,
-        textStyle: { color: '#91a29b', fontSize: 11 },
+        textStyle: { color: '#667877', fontSize: 11 },
         itemWidth: 18,
-        data: equitySeriesMeta.map((item) => item.name),
-        selected: Object.fromEntries(equitySeriesMeta.map((item) => [item.name, visible[item.id]])),
+        data: seriesMeta.map((item) => item.name),
+        selected: Object.fromEntries(seriesMeta.map((item) => [item.name, visible[item.id]])),
       },
       tooltip: {
         trigger: 'axis',
-        backgroundColor: '#101b18',
-        borderColor: '#31413b',
-        textStyle: { color: '#edf4f0', fontSize: 12 },
+        confine: true,
+        backgroundColor: '#ffffff',
+        borderColor: '#cfdad7',
+        textStyle: { color: '#172426', fontSize: 12 },
         formatter: (params: Array<{ axisValue: string; marker: string; seriesName: string; value: number }>) => {
           const point = result.curve.find((item) => item.date === params[0]?.axisValue);
           const lines = params.map((item) => `${item.marker}${item.seriesName}：${displayValue(item.value)}`);
@@ -342,32 +363,33 @@ function EquityChart({ result, compact = false }: { result: BacktestResult; comp
         type: 'category',
         boundaryGap: false,
         data: result.curve.map((point) => point.date),
-        axisLine: { lineStyle: { color: '#34443e' } },
-        axisLabel: { color: '#71847c', fontSize: 10, hideOverlap: true },
+        axisLine: { lineStyle: { color: '#cfdad7' } },
+        axisTick: { show: false },
+        axisLabel: { color: '#6b7b7a', fontSize: 10, hideOverlap: true, interval: 'auto', margin: 12 },
       },
       yAxis: {
         type: 'value',
         scale: view !== 'drawdown',
         max: view === 'drawdown' ? 0 : undefined,
-        splitLine: { lineStyle: { color: 'rgba(115,138,129,.12)' } },
-        axisLabel: { color: '#71847c', fontSize: 10, formatter: (value: number) => displayValue(value) },
+        splitLine: { lineStyle: { color: '#e6ecea' } },
+        axisLabel: { color: '#6b7b7a', fontSize: 10, formatter: (value: number) => displayValue(value) },
       },
-      series: equitySeriesMeta.map((item) => ({
+      series: seriesMeta.map((item) => ({
         name: names[item.id],
         type: 'line',
         data: values[item.id],
         showSymbol: false,
         lineStyle: { width: item.id === 'strategy' ? 2.8 : 1.6, type: item.id === 'cash' ? 'dashed' : 'solid' },
-        areaStyle: item.id === 'strategy' && view !== 'relative' ? { color: 'rgba(182,243,107,.05)' } : undefined,
+        areaStyle: item.id === 'strategy' && view !== 'relative' ? { color: 'rgba(20,120,93,.06)' } : undefined,
         markLine: item.id === 'strategy' ? {
           symbol: 'none',
-          label: { color: '#f5c56b', formatter: '样本外起点', position: 'insideEndTop' },
-          lineStyle: { color: '#f5c56b', type: 'dashed', width: 1 },
+          label: { color: '#946515', formatter: '样本外起点', position: 'insideEndTop' },
+          lineStyle: { color: '#b1832d', type: 'dashed', width: 1 },
           data: [{ xAxis: result.data.splitDate }],
         } : undefined,
       })),
     };
-  }, [compact, result, view, visible]);
+  }, [compact, result, seriesMeta, view, visible]);
   const height = compact ? 300 : 410;
   return (
     <div className="rw-equity-chart">
@@ -378,7 +400,7 @@ function EquityChart({ result, compact = false }: { result: BacktestResult; comp
           ))}
         </div>
         <div className="rw-chart-series" role="group" aria-label="显示曲线">
-          {equitySeriesMeta.map((item) => (
+          {seriesMeta.map((item) => (
             <button key={item.id} className={visible[item.id] ? 'active' : ''} aria-pressed={visible[item.id]} onClick={() => setVisible((current) => ({ ...current, [item.id]: !current[item.id] }))}>
               <i style={{ backgroundColor: item.color }} />{item.name}
             </button>
@@ -395,22 +417,31 @@ type MarketChartView = 'candle' | 'returns' | 'volume';
 
 function MarketPriceChart({ result }: { result: BacktestResult }) {
   const [view, setView] = useState<MarketChartView>('candle');
-  const [range, setRange] = useState<MarketPriceRange>('1y');
+  const [range, setRange] = useState<MarketPriceRange>('1m');
+  const [showReferences, setShowReferences] = useState(true);
   const series = useMemo(() => filterPriceSeriesByRange(result.priceSeries, range), [result.priceSeries, range]);
+  const referenceLevels = useMemo(() => calculateMarketReferenceLevels(result.priceSeries), [result.priceSeries]);
   const actualStartDate = series[0]?.date ?? result.data.actualStartDate;
   const actualEndDate = series.at(-1)?.date ?? result.data.actualEndDate;
   const option = useMemo(() => {
     const categories = series.map((point) => point.date);
     const base = series[0]?.close ?? 1;
-    const commonAxis = { type: 'category' as const, data: categories, axisLabel: { color: '#71847c', fontSize: 10, hideOverlap: true }, axisLine: { lineStyle: { color: '#34443e' } } };
+    const formatDate = (value: string) => range === 'all' || range === '10y' || range === '5y' ? value.slice(0, 7) : value.slice(5).replace('-', '/');
+    const commonAxis = {
+      type: 'category' as const,
+      data: categories,
+      axisTick: { show: false },
+      axisLabel: { color: '#6b7b7a', fontSize: 10, hideOverlap: true, interval: 'auto', margin: 12, formatter: formatDate },
+      axisLine: { lineStyle: { color: '#cfdad7' } },
+    };
     if (view === 'returns') {
       return {
         animation: false,
         grid: { left: 18, right: 18, top: 25, bottom: 28, containLabel: true },
         xAxis: commonAxis,
-        yAxis: { type: 'value', axisLabel: { color: '#71847c', formatter: '{value}%' }, splitLine: { lineStyle: { color: 'rgba(115,138,129,.12)' } } },
-        tooltip: { trigger: 'axis', formatter: (params: Array<{ axisValue: string; value: number }>) => `${params[0]?.axisValue ?? ''}<br/>累计价格变化：${(params[0]?.value ?? 0).toFixed(2)}%` },
-        series: [{ type: 'line', data: series.map((point) => (point.close / base - 1) * 100), showSymbol: false, lineStyle: { color: '#6fc9ff', width: 2 }, areaStyle: { color: 'rgba(111,201,255,.08)' } }],
+        yAxis: { type: 'value', axisLabel: { color: '#6b7b7a', formatter: '{value}%' }, splitLine: { lineStyle: { color: '#e6ecea' } } },
+        tooltip: { trigger: 'axis', confine: true, backgroundColor: '#fff', borderColor: '#cfdad7', textStyle: { color: '#172426' }, formatter: (params: Array<{ axisValue: string; value: number }>) => `${params[0]?.axisValue ?? ''}<br/>累计价格变化：${(params[0]?.value ?? 0).toFixed(2)}%` },
+        series: [{ type: 'line', data: series.map((point) => (point.close / base - 1) * 100), showSymbol: false, lineStyle: { color: '#2f6fb4', width: 2 }, areaStyle: { color: 'rgba(47,111,180,.08)' } }],
       };
     }
     if (view === 'volume') {
@@ -418,20 +449,67 @@ function MarketPriceChart({ result }: { result: BacktestResult }) {
         animation: false,
         grid: { left: 18, right: 18, top: 25, bottom: 28, containLabel: true },
         xAxis: commonAxis,
-        yAxis: { type: 'value', axisLabel: { color: '#71847c', formatter: (value: number) => value >= 1e8 ? `${(value / 1e8).toFixed(1)}亿` : `${(value / 1e4).toFixed(0)}万` }, splitLine: { lineStyle: { color: 'rgba(115,138,129,.12)' } } },
-        tooltip: { trigger: 'axis' },
-        series: [{ type: 'bar', data: series.map((point) => point.volume), itemStyle: { color: '#6fc9ff', opacity: .62 } }],
+        yAxis: { type: 'value', axisLabel: { color: '#6b7b7a', formatter: (value: number) => value >= 1e8 ? `${(value / 1e8).toFixed(1)}亿` : `${(value / 1e4).toFixed(0)}万` }, splitLine: { lineStyle: { color: '#e6ecea' } } },
+        tooltip: { trigger: 'axis', confine: true, backgroundColor: '#fff', borderColor: '#cfdad7', textStyle: { color: '#172426' } },
+        series: [{ type: 'bar', data: series.map((point) => point.volume), itemStyle: { color: '#2f6fb4', opacity: .7 } }],
       };
     }
+    const marketLevels = showReferences && referenceLevels && view === 'candle' ? referenceLevels : null;
+    const lowBound = marketLevels ? Math.min(...series.map((point) => point.low), marketLevels.risk) : undefined;
+    const highBound = marketLevels ? Math.max(...series.map((point) => point.high), marketLevels.target) : undefined;
+    const yPadding = lowBound !== undefined && highBound !== undefined ? Math.max((highBound - lowBound) * 0.05, 0.01) : 0;
     return {
       animation: false,
-      grid: { left: 18, right: 18, top: 25, bottom: 28, containLabel: true },
+      grid: { left: 18, right: 18, top: 30, bottom: 34, containLabel: true },
       xAxis: commonAxis,
-      yAxis: { type: 'value', scale: true, axisLabel: { color: '#71847c' }, splitLine: { lineStyle: { color: 'rgba(115,138,129,.12)' } } },
-      tooltip: { trigger: 'axis' },
-      series: [{ type: 'candlestick', data: series.map((point) => [point.open, point.close, point.low, point.high]), itemStyle: { color: '#b6f36b', color0: '#ff8979', borderColor: '#b6f36b', borderColor0: '#ff8979' } }],
+      yAxis: { type: 'value', scale: true, min: lowBound === undefined ? undefined : lowBound - yPadding, max: highBound === undefined ? undefined : highBound + yPadding, axisLabel: { color: '#6b7b7a' }, splitLine: { lineStyle: { color: '#e6ecea' } } },
+      tooltip: {
+        trigger: 'axis',
+        confine: true,
+        backgroundColor: '#fff',
+        borderColor: '#cfdad7',
+        textStyle: { color: '#172426' },
+        formatter: (params: Array<{ axisValue: string; data: number[] }>) => {
+          const [open = 0, close = 0, low = 0, high = 0] = params[0]?.data ?? [];
+          const change = open === 0 ? 0 : (close / open - 1) * 100;
+          const tone = change >= 0 ? '#c64f43' : '#14785d';
+          return [
+            `<b>${params[0]?.axisValue ?? ''}</b>`,
+            `开盘 ${open.toFixed(3)}　最高 ${high.toFixed(3)}`,
+            `收盘 ${close.toFixed(3)}　最低 ${low.toFixed(3)}`,
+            `<span style="color:${tone};font-weight:700">日内 ${change >= 0 ? '+' : ''}${change.toFixed(2)}%</span>`,
+          ].join('<br/>');
+        },
+      },
+      series: [{
+        type: 'candlestick',
+        name: '日K',
+        data: series.map((point) => [point.open, point.close, point.low, point.high]),
+        barMinWidth: 4,
+        barMaxWidth: 18,
+        itemStyle: { color: '#c64f43', color0: '#14785d', borderColor: '#c64f43', borderColor0: '#14785d', borderWidth: 1.2 },
+        markArea: marketLevels ? {
+          silent: true,
+          label: { show: false },
+          data: [
+            [{ yAxis: marketLevels.currentClose, itemStyle: { color: 'rgba(198,79,67,.08)' } }, { yAxis: marketLevels.target }],
+            [{ yAxis: marketLevels.risk, itemStyle: { color: 'rgba(20,120,93,.08)' } }, { yAxis: marketLevels.currentClose }],
+          ],
+        } : undefined,
+        markLine: marketLevels ? {
+          symbol: 'none',
+          precision: 3,
+          data: [
+            { yAxis: marketLevels.previousHigh, name: '前日高点', lineStyle: { color: '#a46c12', type: 'dashed', width: 1 }, label: { formatter: `前日高 ${marketLevels.previousHigh.toFixed(3)}`, color: '#8b6117', position: 'insideEndTop' } },
+            { yAxis: marketLevels.previousLow, name: '前日低点', lineStyle: { color: '#a46c12', type: 'dashed', width: 1 }, label: { formatter: `前日低 ${marketLevels.previousLow.toFixed(3)}`, color: '#8b6117', position: 'insideEndBottom' } },
+            { yAxis: marketLevels.target, name: 'ATR目标', lineStyle: { color: '#c64f43', type: 'solid', width: 1.3 }, label: { formatter: `目标 ${marketLevels.target.toFixed(3)}`, color: '#b3483e', position: 'insideStartTop' } },
+            { yAxis: marketLevels.risk, name: 'ATR风险', lineStyle: { color: '#14785d', type: 'solid', width: 1.3 }, label: { formatter: `风险 ${marketLevels.risk.toFixed(3)}`, color: '#14785d', position: 'insideStartBottom' } },
+            { yAxis: marketLevels.currentClose, name: '最新收盘', lineStyle: { color: '#526b67', type: 'dotted', width: 1 }, label: { formatter: `收盘 ${marketLevels.currentClose.toFixed(3)}`, color: '#526b67', position: 'insideStart' } },
+          ],
+        } : undefined,
+      }],
     };
-  }, [series, view]);
+  }, [range, referenceLevels, series, showReferences, view]);
   return (
     <section className="rw-panel rw-price-panel">
       <header className="rw-panel-head"><div><span>MARKET STRUCTURE</span><h3>真实价格、成交量与累计变化</h3><p>使用同一份复权日线；不把指数曲线伪装成逐笔行情。</p></div><BarChart3 size={20} /></header>
@@ -441,10 +519,17 @@ function MarketPriceChart({ result }: { result: BacktestResult }) {
         </div>
         <div className="rw-price-view-controls" role="group" aria-label="价格图表视图">
           {([['candle', 'K线'], ['returns', '累计变化'], ['volume', '成交量']] as const).map(([id, label]) => <button key={id} className={view === id ? 'active' : ''} onClick={() => setView(id)}>{label}</button>)}
+          <button className={showReferences ? 'active' : ''} aria-pressed={showReferences} onClick={() => setShowReferences((current) => !current)}><Target size={12} />参考线</button>
         </div>
         <span>区间 {actualStartDate} — {actualEndDate} · 样本点 {series.length}</span>
       </div>
-      <Suspense fallback={<div className="rw-chart-loading" style={{ height: 300 }}><LoaderCircle className="spin" size={20} />正在加载价格图</div>}><LightChart option={option} height={300} /></Suspense>
+      {view === 'candle' && referenceLevels && <div className="rw-kline-reference-strip" aria-label="K线参考位">
+        <span className="previous"><i />前日高 {referenceLevels.previousHigh.toFixed(3)} · 前日低 {referenceLevels.previousLow.toFixed(3)}</span>
+        <span className="target"><i />目标 {referenceLevels.target.toFixed(3)}</span>
+        <span className="risk"><i />风险 {referenceLevels.risk.toFixed(3)}</span>
+        <small>ATR14 {referenceLevels.atr.toFixed(3)} · 情景参考，不是交易信号</small>
+      </div>}
+      <Suspense fallback={<div className="rw-chart-loading" style={{ height: 340 }}><LoaderCircle className="spin" size={20} />正在加载价格图</div>}><LightChart option={option} height={340} /></Suspense>
     </section>
   );
 }
@@ -541,6 +626,45 @@ function MetricsTable({ result }: { result: BacktestResult }) {
         <tbody>{rows.map((row) => <tr key={row.label}><td>{row.label}</td><td className={metricTone(row.metrics.totalReturnPercent)}>{signedPercent(row.metrics.totalReturnPercent)}</td><td className={metricTone(row.metrics.cagrPercent)}>{signedPercent(row.metrics.cagrPercent)}</td><td className="negative">-{row.metrics.maxDrawdownPercent.toFixed(2)}%</td><td>{row.metrics.volatilityPercent.toFixed(2)}%</td><td>{row.metrics.sharpe.toFixed(2)}</td></tr>)}</tbody>
       </table>
     </div>
+  );
+}
+
+function RotationAnalysisPanel({ result }: { result: BacktestResult }) {
+  const analysis = result.rotationAnalysis;
+  if (!analysis) return null;
+  const selected = analysis.latestRanking.filter((item) => item.selected);
+  return (
+    <section className="rw-panel rw-rotation-panel">
+      <header className="rw-panel-head">
+        <div><span>MONTH-END ROTATION LEDGER</span><h3>十行业 ETF 月末轮动明细</h3><p>排名只使用信号日及以前的前复权收盘价；下一个交易日收盘执行。</p></div>
+        <RefreshCw size={20} />
+      </header>
+      <div className="rw-rotation-summary">
+        <div><span>最新月末信号</span><strong>{analysis.latestSignalDate ?? '—'}</strong><small>执行 {analysis.latestExecutionDate ?? '尚未执行'}</small></div>
+        <div className={analysis.latestRiskOn ? 'risk-on' : 'risk-off'}><span>120日风控</span><strong>{analysis.latestRiskOn ? '持仓' : '空仓'}</strong><small>沪深300 {analysis.latestMarketClose?.toFixed(2) ?? '—'} / 均线 {analysis.latestMarketSma?.toFixed(2) ?? '—'}</small></div>
+        <div><span>当前入选</span><strong>{selected.map((item) => item.code).join(' · ') || '现金'}</strong><small>{selected.map((item) => item.sector).join(' / ') || '风险闸门关闭'}</small></div>
+        <div><span>月度检查</span><strong>{analysis.rebalanceCount} 次</strong><small>{analysis.cashRebalanceCount} 次空仓</small></div>
+      </div>
+      <div className="rw-rotation-grid">
+        <div>
+          <h4>最新六个月动量排名</h4>
+          <div className="rw-table-wrap"><table className="rw-table rw-rotation-ranking"><thead><tr><th>排名</th><th>行业</th><th>ETF</th><th>126日收益</th><th>目标</th></tr></thead><tbody>
+            {analysis.latestRanking.map((item) => <tr key={item.code} className={item.selected ? 'selected' : ''}><td>#{item.rank}</td><td>{item.sector}</td><td>{item.name}<small>{item.code}</small></td><td className={metricTone(item.momentumPercent)}>{signedPercent(item.momentumPercent)}</td><td>{item.selected ? '50%' : '0%'}</td></tr>)}
+          </tbody></table></div>
+        </div>
+        <div>
+          <h4>最近 12 次月度执行</h4>
+          <div className="rw-table-wrap"><table className="rw-table"><thead><tr><th>信号 / 执行</th><th>风控</th><th>持仓</th></tr></thead><tbody>
+            {analysis.recentRebalances.map((item) => <tr key={item.executionDate}><td>{item.signalDate}<small>{item.executionDate}</small></td><td className={item.riskOn ? 'positive' : 'negative'}>{item.riskOn ? '持仓' : '空仓'}</td><td>{item.selectedCodes.join(' · ') || '现金'}</td></tr>)}
+          </tbody></table></div>
+        </div>
+      </div>
+      <div className="rw-rotation-pool">
+        <h4>固定十行业 ETF 池</h4>
+        <div>{analysis.pool.map((item) => <a key={item.code} href={item.sourceUrl} target="_blank" rel="noreferrer"><b>{item.sector}</b><span>{item.code} · {item.name}</span><small>{item.firstDate} 至 {item.lastDate} · {item.observations} 条</small><ExternalLink size={11} /></a>)}</div>
+      </div>
+      <div className="rw-factor-warnings"><AlertTriangle size={15} /><div>{analysis.warnings.map((warning) => <p key={warning}>{warning}</p>)}</div></div>
+    </section>
   );
 }
 
@@ -845,12 +969,17 @@ function MarketSection({ overview, dataCoverage, intelligence, intelligenceLoadi
 function BacktestControls({ catalog, request, loading, onRequestChange, onRun }: ResearchWorkspaceProps) {
   const assets = catalog?.assets ?? fallbackAssets;
   const strategies = catalog?.strategies ?? fallbackStrategies;
-  const update = <K extends keyof BacktestRequest>(key: K, value: BacktestRequest[K]) => onRequestChange({ ...request, [key]: value });
+  const update = <K extends keyof BacktestRequest>(key: K, value: BacktestRequest[K]) => {
+    const next = { ...request, [key]: value };
+    if (key === 'strategy' && value === 'industry_top2_6m_sma120') next.symbol = 'CSI300';
+    onRequestChange(next);
+  };
+  const rotationSelected = request.strategy === 'industry_top2_6m_sma120';
   return (
     <article className="rw-panel rw-controls" data-tour="first-backtest">
       <header className="rw-panel-head"><div><span>REPRODUCIBLE BACKTEST</span><h3>回测设定</h3><p>参数不会被系统偷偷优化；你看到什么，服务器就按什么运行。</p></div><FlaskConical size={20} /></header>
       <div className="rw-form-grid">
-        <label><span>研究标的</span><select value={request.symbol} onChange={(event) => update('symbol', event.target.value as BacktestRequest['symbol'])}>{assets.map((asset) => <option key={asset.symbol} value={asset.symbol}>{asset.name}</option>)}</select></label>
+        <label><span>{rotationSelected ? '市场风控代理' : '研究标的'}</span><select value={request.symbol} disabled={rotationSelected} onChange={(event) => update('symbol', event.target.value as BacktestRequest['symbol'])}>{assets.map((asset) => <option key={asset.symbol} value={asset.symbol}>{asset.name}</option>)}</select></label>
         <label><span>策略规则</span><select value={request.strategy} onChange={(event) => update('strategy', event.target.value as BacktestRequest['strategy'])}>{strategies.map((strategy) => <option key={strategy.id} value={strategy.id}>{strategy.name}</option>)}</select></label>
         <label><span>开始日期</span><input type="date" value={request.startDate} onChange={(event) => update('startDate', event.target.value)} /></label>
         <label><span>结束日期</span><input type="date" value={request.endDate} onChange={(event) => update('endDate', event.target.value)} /></label>
@@ -859,7 +988,7 @@ function BacktestControls({ catalog, request, loading, onRequestChange, onRun }:
         <label><span>手续费（bp/次）</span><input type="number" min="0" max="100" value={request.feeBps} onChange={(event) => update('feeBps', Number(event.target.value))} /></label>
         <label><span>滑点（bp/次）</span><input type="number" min="0" max="200" value={request.slippageBps} onChange={(event) => update('slippageBps', Number(event.target.value))} /></label>
       </div>
-      <div className="rw-control-foot"><p><ShieldCheck size={14} />信号延迟、70/30 样本外拆分和基准对照不能关闭。</p><button className="rw-primary" onClick={() => void onRun()} disabled={loading}>{loading ? <LoaderCircle className="spin" size={16} /> : <PlayCircle size={16} />}{loading ? '正在计算' : '运行真实回测'}</button></div>
+      <div className="rw-control-foot"><p><ShieldCheck size={14} />{rotationSelected ? '沪深300固定为120日风控代理；十行业池、126日动量、前2名和月末频率不可事后改动。' : '信号延迟、70/30 样本外拆分和基准对照不能关闭。'}</p><button className="rw-primary" onClick={() => void onRun()} disabled={loading}>{loading ? <LoaderCircle className="spin" size={16} /> : <PlayCircle size={16} />}{loading ? '正在计算' : '运行真实回测'}</button></div>
     </article>
   );
 }
@@ -911,6 +1040,7 @@ function ResearchSection(props: ResearchWorkspaceProps) {
           <MetricCard label="全区间最大回撤" value={`-${result.metrics.full.maxDrawdownPercent}%`} detail={`${result.metrics.full.maxDrawdownPeakDate ?? '—'} 至 ${result.metrics.full.maxDrawdownTroughDate ?? '—'} · 样本外 -${result.metrics.outOfSample.maxDrawdownPercent}%`} tone="negative" />
           <MetricCard label="样本外 Sharpe" value={result.metrics.outOfSample.sharpe.toFixed(2)} detail={`波动率 ${result.metrics.outOfSample.volatilityPercent}%`} />
         </section>
+        <RotationAnalysisPanel result={result} />
         <section className="rw-panel rw-chart-panel" data-tour="result-explanation"><header className="rw-panel-head"><div><span>EQUITY CURVE</span><h3>全历史净值与样本外分界</h3></div><LineChart size={20} /></header><EquityChart result={result} /></section>
         <MarketPriceChart result={result} />
         <FactorAnalysisPanel result={result} />
