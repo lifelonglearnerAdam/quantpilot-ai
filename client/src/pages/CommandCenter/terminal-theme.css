@@ -96,10 +96,10 @@ button, input, select, textarea { font-family: inherit; }
 .rw-kline-reference-strip { display: flex; align-items: center; flex-wrap: wrap; gap: 7px 14px; margin-top: 8px; padding: 8px 10px; color: #657673; background: #f7faf9; border: 1px solid #dfe8e5; border-radius: 6px; font-size: 10px; }
 .rw-kline-reference-strip span { display: inline-flex; align-items: center; gap: 5px; }
 .rw-kline-reference-strip i { width: 16px; height: 2px; display: inline-block; background: #a46c12; }
-.rw-kline-reference-strip .target { color: #b3483e; }
-.rw-kline-reference-strip .target i { background: #c64f43; }
-.rw-kline-reference-strip .risk { color: #14785d; }
-.rw-kline-reference-strip .risk i { background: #14785d; }
+.rw-kline-reference-strip .target { color: #008544; }
+.rw-kline-reference-strip .target i { background: #00a854; }
+.rw-kline-reference-strip .risk { color: #d43030; }
+.rw-kline-reference-strip .risk i { background: #ef4444; }
 .rw-kline-reference-strip small { margin-left: auto; color: #849290; font-size: 9px; }
 
 .rw-table-wrap { border-color: var(--os-line); border-radius: 6px; }
