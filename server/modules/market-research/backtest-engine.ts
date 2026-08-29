@@ -19,6 +19,17 @@ import type {
   TradeRecord,
   ValidationCheck,
 } from '@shared/market-research.interface';
+import {
+  analyzeRisk,
+  buildDrawdownContribution,
+  buildNestedValidationScorecard,
+  buildPerformanceAttribution,
+  buildPurgedValidationReport,
+  buildRegimeConditionalReport,
+  buildResearchReadinessGate,
+  buildWalkForwardReport,
+  classifyMarketRegime,
+} from './advanced-analytics';
 import { ASSET_CATALOG, STRATEGIES, type IndustryEtfDefinition } from './asset-catalog';
 import { analyzeFactors } from './factor-analysis';
 import { buildResearchWorkflow } from './research-workflow';
@@ -621,11 +632,66 @@ function sensitivityResults(
   });
 }
 
+function windowMaxDrawdown(points: Array<{ date: string; value: number }>, start: string, end: string) {
+  const slice = points.filter((point) => point.date >= start && point.date <= end);
+  if (slice.length < 2) return null;
+  let peak = slice[0].value;
+  let maxDrawdown = 0;
+  slice.forEach((point) => {
+    peak = Math.max(peak, point.value);
+    maxDrawdown = Math.max(maxDrawdown, peak > 0 ? (peak - point.value) / peak : 0);
+  });
+  return {
+    maxDrawdownPercent: round(maxDrawdown * 100),
+    start: slice[0].date,
+    end: slice.at(-1)!.date,
+    sampleDays: slice.length,
+  };
+}
+
+function makeHistoricalCrisisTests(
+  points: Array<{ date: string; value: number }>,
+  endingValue: number,
+): StressTestResult[] {
+  const crises = [
+    { name: '2015 股灾窗口', start: '2015-06-01', end: '2015-09-30' },
+    { name: '2018 去杠杆窗口', start: '2018-01-01', end: '2018-12-31' },
+    { name: '2020 流动性冲击', start: '2020-01-01', end: '2020-04-30' },
+    { name: '2022 全球再定价', start: '2022-01-01', end: '2022-10-31' },
+  ];
+  return crises.map((crisis) => {
+    const stats = windowMaxDrawdown(points, crisis.start, crisis.end);
+    if (!stats) {
+      return {
+        name: crisis.name,
+        kind: 'historical' as const,
+        estimatedLossPercent: 0,
+        estimatedLossAmount: 0,
+        assumptions: `样本未覆盖 ${crisis.start} 至 ${crisis.end}，历史危机窗口不可计算。`,
+        windowStart: crisis.start,
+        windowEnd: crisis.end,
+        covered: false,
+      };
+    }
+    return {
+      name: crisis.name,
+      kind: 'historical' as const,
+      estimatedLossPercent: stats.maxDrawdownPercent,
+      estimatedLossAmount: round(endingValue * (stats.maxDrawdownPercent / 100)),
+      assumptions: `策略净值在 ${stats.start} 至 ${stats.end}（${stats.sampleDays} 点）的最大回撤；按当前期末权益换算金额。`,
+      windowStart: stats.start,
+      windowEnd: stats.end,
+      covered: true,
+    };
+  });
+}
+
 function makeStressTests(
   request: BacktestRequest,
   strategy: StrategyId,
   endingValue: number,
   lastPosition: number,
+  points: Array<{ date: string; value: number }>,
 ): StressTestResult[] {
   const weights = strategy === 'monthly_50_30_20'
     ? { asset: 0.5, gold: 0.3 }
@@ -635,17 +701,19 @@ function makeStressTests(
     { name: '相关资产共同下跌', asset: -0.2, gold: -0.1, assumptions: '假设目标资产下跌 20%，黄金也下跌 10%，相关性在压力期上升。' },
     { name: '利率与流动性冲击', asset: -0.12, gold: -0.08, assumptions: `假设目标资产下跌 12%、黄金下跌 8%，另计 ${request.slippageBps * 3} bp 压力滑点。` },
   ];
-  return scenarios.map((scenario, index) => {
+  const hypothetical = scenarios.map((scenario, index) => {
     const friction = index === 2 ? (request.slippageBps * 3) / 10_000 : 0;
     const impact = (weights.asset * scenario.asset) + (weights.gold * scenario.gold) - friction;
     return {
       name: scenario.name,
-      kind: 'hypothetical',
+      kind: 'hypothetical' as const,
       estimatedLossPercent: round(Math.max(0, -impact * 100)),
       estimatedLossAmount: round(Math.max(0, -impact * endingValue)),
       assumptions: scenario.assumptions,
+      covered: true,
     };
   });
+  return [...hypothetical, ...makeHistoricalCrisisTests(points, endingValue)];
 }
 
 function buildCommittee(
@@ -874,9 +942,72 @@ export function runBacktestEngine(input: EngineInput): BacktestResult {
     }] : []),
   ];
 
+  const oosValuesForRisk = values.slice(splitIndex);
+  const oosDatesForRisk = dates.slice(splitIndex);
+  const oosAssetValuesForRisk = assetBenchmarkValues.slice(splitIndex);
+  const riskAnalytics = analyzeRisk({
+    values: oosValuesForRisk.length >= 30 ? oosValuesForRisk : values,
+    dates: oosValuesForRisk.length >= 30 ? oosDatesForRisk : dates,
+    cashDaily,
+    assetValues: oosValuesForRisk.length >= 30 ? oosAssetValuesForRisk : assetBenchmarkValues,
+    scope: oosValuesForRisk.length >= 30 ? 'out_of_sample' : 'full',
+  });
+  const walkForward = buildWalkForwardReport({
+    dates,
+    strategyValues: values,
+    assetValues: assetBenchmarkValues,
+    cashDaily,
+  });
+  const purgedValidation = buildPurgedValidationReport({
+    dates,
+    strategyValues: values,
+    cashDaily,
+  });
+  const marketRegime = classifyMarketRegime(reportBars);
+  const regimeConditional = buildRegimeConditionalReport({
+    bars: reportBars,
+    strategyValues: values,
+    cashDaily,
+  });
+  if (walkForward.foldCount > 0) {
+    validation.push({
+      name: 'Walk-forward 滚动考试',
+      status: walkForward.passRatePercent >= 50 ? 'pass' : walkForward.passRatePercent > 0 ? 'warning' : 'fail',
+      detail: walkForward.summary,
+    });
+  } else {
+    validation.push({
+      name: 'Walk-forward 滚动考试',
+      status: 'warning',
+      detail: walkForward.summary,
+    });
+  }
+  validation.push({
+    name: '机构风险指标',
+    status: riskAnalytics.historicalCvar95Percent <= -4 ? 'warning' : 'pass',
+    detail: riskAnalytics.summary,
+  });
+  validation.push({
+    name: '市场状态识别',
+    status: marketRegime.label === 'risk_off' || marketRegime.label === 'high_vol_chop' ? 'warning' : 'pass',
+    detail: `${marketRegime.title}（置信 ${marketRegime.confidencePercent}%）：${marketRegime.detail}`,
+  });
+  validation.push({
+    name: '净化交叉验证（purge/embargo）',
+    status: purgedValidation.foldCount === 0
+      ? 'warning'
+      : purgedValidation.passRatePercent >= 50
+        ? 'pass'
+        : purgedValidation.passRatePercent > 0
+          ? 'warning'
+          : 'fail',
+    detail: purgedValidation.summary,
+  });
+
   const isComplex = request.strategy !== 'buy_hold';
   const failsComplexityTest = isComplex && versusAsset <= 0;
   const failsCash = versusCash <= 0;
+  const failsWalkForward = walkForward.foldCount >= 2 && walkForward.passRatePercent < 34;
   let verdict = failsComplexityTest || failsCash
     ? {
         level: 'reject' as const,
@@ -886,11 +1017,13 @@ export function runBacktestEngine(input: EngineInput): BacktestResult {
           : '样本外没有跑赢现金基准，当前风险承担没有获得足够补偿。',
         realMoneyAllowed: false as const,
       }
-    : versusGold <= 0 || !stableNeighborhood
+    : versusGold <= 0 || !stableNeighborhood || failsWalkForward
       ? {
           level: 'insufficient' as const,
           title: '仅适合继续模拟观察',
-          detail: versusGold <= 0
+          detail: failsWalkForward
+            ? `Walk-forward 通过率仅 ${walkForward.passRatePercent}%；单一尾部样本外窗口不足以支撑部署。`
+            : versusGold <= 0
             ? '样本外仍落后黄金基准；需要滚动窗口、跨市场和更长时间验证。'
             : '参数邻域不稳定，结果可能依赖偶然的参数选择。',
           realMoneyAllowed: false as const,
@@ -936,6 +1069,73 @@ export function runBacktestEngine(input: EngineInput): BacktestResult {
     volume: round(bar.volume),
   }));
   const factorAnalysis = analyzeFactors(reportBars, fullCurve, request, execution.estimatedTotalCost);
+  const performanceAttribution = buildPerformanceAttribution({
+    strategyValues: oosValuesForRisk.length >= 30 ? oosValuesForRisk : values,
+    assetValues: oosValuesForRisk.length >= 30 ? oosAssetValuesForRisk : assetBenchmarkValues,
+    averageInvestedPercent: factorAnalysis.decomposition.averageInvestedPercent,
+    costPercent: factorAnalysis.decomposition.estimatedCostPercent,
+    scope: oosValuesForRisk.length >= 30 ? 'out_of_sample' : 'full',
+  });
+  const nestedValidation = buildNestedValidationScorecard({
+    walkForwardPassRatePercent: walkForward.passRatePercent,
+    purgedPassRatePercent: purgedValidation.passRatePercent,
+    sensitivityStable: stableNeighborhood,
+    validation,
+  });
+  const drawdownContribution = buildDrawdownContribution({
+    strategyValues: oosValuesForRisk.length >= 30 ? oosValuesForRisk : values,
+    assetValues: oosValuesForRisk.length >= 30 ? oosAssetValuesForRisk : assetBenchmarkValues,
+    dates: oosValuesForRisk.length >= 30 ? oosDatesForRisk : dates,
+    averageInvestedPercent: factorAnalysis.decomposition.averageInvestedPercent,
+  });
+  // Lightweight capacity proxy: last 60 bars close*volume vs initial capital.
+  const recentBars = reportBars.slice(-60);
+  const avgAmount = recentBars.length
+    ? recentBars.reduce((sum, bar) => sum + (bar.amount ?? bar.close * bar.volume), 0) / recentBars.length
+    : 0;
+  const capacityShare = avgAmount > 0 ? (request.initialCapital / avgAmount) * 100 : null;
+  const crisisCoverageCount = makeHistoricalCrisisTests(simulation.points, simulation.points.at(-1)!.value)
+    .filter((item) => item.covered).length;
+  // Signal score approximation from nested/WF/purged for readiness gate.
+  const signalScoreApprox = Math.round(
+    nestedValidation.overallScore * 0.6
+    + walkForward.passRatePercent * 0.25
+    + purgedValidation.passRatePercent * 0.15,
+  );
+  const researchReadiness = buildResearchReadinessGate({
+    nestedScore: nestedValidation.overallScore,
+    signalScore: signalScoreApprox,
+    capacitySharePercent: capacityShare,
+    crisisCoverageCount,
+    crisisTotal: 4,
+    verdictLevel: verdict.level,
+    realMoneyAllowed: false,
+  });
+  validation.push({
+    name: '嵌套验证评分',
+    status: nestedValidation.overallScore >= 70 ? 'pass' : nestedValidation.overallScore >= 45 ? 'warning' : 'fail',
+    detail: nestedValidation.summary,
+  });
+  validation.push({
+    name: '收益归因分解',
+    status: 'pass',
+    detail: performanceAttribution.summary,
+  });
+  validation.push({
+    name: '体制条件绩效',
+    status: regimeConditional.buckets.length ? 'pass' : 'warning',
+    detail: regimeConditional.summary,
+  });
+  validation.push({
+    name: '回撤贡献分解',
+    status: 'pass',
+    detail: drawdownContribution.summary,
+  });
+  validation.push({
+    name: '研究就绪门禁',
+    status: researchReadiness.readyForSimulationOnly ? 'pass' : researchReadiness.score >= 40 ? 'warning' : 'fail',
+    detail: researchReadiness.summary,
+  });
   const endingValue = simulation.points.at(-1)!.value;
   const committee = buildCommittee(strategyMetrics, assetBenchmark, goldBenchmark, execution, sensitivity, request.initialCapital);
   committee.push({
@@ -997,11 +1197,26 @@ export function runBacktestEngine(input: EngineInput): BacktestResult {
     rotationAnalysis: simulation.rotationAnalysis,
     factorAnalysis,
     researchWorkflow,
+    riskAnalytics,
+    walkForward,
+    purgedValidation,
+    performanceAttribution,
+    nestedValidation,
+    regimeConditional,
+    drawdownContribution,
+    researchReadiness,
+    marketRegime,
     trades: simulation.trades.slice(-300),
     sensitivity,
     validation,
     committee,
-    stressTests: makeStressTests(request, request.strategy, endingValue, simulation.points.at(-1)!.position),
+    stressTests: makeStressTests(
+      request,
+      request.strategy,
+      endingValue,
+      simulation.points.at(-1)!.position,
+      simulation.points,
+    ),
     verdict,
     methodology: [
       '所有收益使用复权日线收盘价计算；ETF 使用前复权，指数使用指数点位。',
@@ -1010,6 +1225,15 @@ export function runBacktestEngine(input: EngineInput): BacktestResult {
       execution.executionRule,
       '策略净值扣除用户填写的手续费与滑点；基准保留为未扣成本的公开参考，避免把基准做弱。',
       '参数邻域只用于稳定性审计，系统不会从邻域结果中自动挑选收益最高的一组。',
+      'Walk-forward 使用扩展训练窗 + 固定测试窗；不在测试窗内重选参数。',
+      '净化交叉验证在训练结束与测试开始之间加入 purge/embargo，降低标签重叠泄漏。',
+      '嵌套验证评分综合 walk-forward、净化验证、门禁通过率与参数邻域稳定性。',
+      '收益归因分解市场暴露、择时/主动与成本拖累，属于解释层而非因果证明。',
+      '机构风险指标基于样本外净值路径：历史 VaR/CVaR、Sortino、β、滚动 Sharpe、水下时间、蒙特卡洛 bootstrap。',
+      '历史危机窗口使用策略净值路径在固定日历区间内的最大回撤；样本未覆盖时标记为未覆盖。',
+      '回撤贡献把最大回撤分解为市场暴露贡献与主动残差，属于解释层。',
+      '研究就绪门禁综合嵌套验证、信号质量、容量与危机覆盖，只决定能否继续模拟。',
+      '市场状态由价格相对均线与波动结构规则识别，不构成买卖信号。',
       ...(isRotation ? [
         '六个月动量固定为126个交易日；每月只在月末计算一次，前两名按50%/50%目标权重持有。',
         '沪深300 ETF 收盘低于120日简单移动平均线时，下月首个交易日收盘转为现金。',

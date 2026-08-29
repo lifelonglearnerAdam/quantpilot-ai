@@ -8,6 +8,7 @@ import type {
   EarningsFeed,
   MarketIntelligenceFeed,
   MarketOverview,
+  StrategyComparisonReport,
   StrategyId,
 } from '@shared/market-research.interface';
 
@@ -54,4 +55,28 @@ export async function runMarketBacktest(request: BacktestRequest): Promise<Backt
     data: request,
   });
   return response.data;
+}
+
+export async function compareMarketStrategies(
+  request: Omit<BacktestRequest, 'strategy'> & { strategies?: StrategyId[] },
+): Promise<StrategyComparisonReport> {
+  const response = await axiosForBackend({
+    url: '/api/market-research/compare-strategies',
+    method: 'POST',
+    data: request,
+  });
+  return response.data;
+}
+
+export async function getMarketHistory(symbol: string, startDate: string, endDate: string) {
+  const response = await axiosForBackend({
+    url: '/api/market-research/history',
+    method: 'GET',
+    params: { symbol, startDate, endDate },
+  });
+  return response.data as {
+    symbol: string;
+    bars: Array<{ date: string; open: number; high: number; low: number; close: number; volume: number; amount: number | null }>;
+    source: { providerLabel: string; fetchedAt: string };
+  };
 }

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { BarChart, CandlestickChart, LineChart } from 'echarts/charts';
 import {
+  DataZoomComponent,
   GridComponent,
   LegendComponent,
   MarkAreaComponent,
@@ -19,15 +20,17 @@ registerComponents([
   MarkAreaComponent,
   MarkLineComponent,
   TooltipComponent,
+  DataZoomComponent,
   CanvasRenderer,
 ]);
 
 interface LightChartProps {
   option: Record<string, unknown>;
   height: number;
+  className?: string;
 }
 
-export default function LightChart({ option, height }: LightChartProps) {
+export default function LightChart({ option, height, className }: LightChartProps) {
   const elementRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -42,5 +45,13 @@ export default function LightChart({ option, height }: LightChartProps) {
     };
   }, [option]);
 
-  return <div ref={elementRef} style={{ width: '100%', height }} role="img" aria-label="量化研究图表" />;
+  return (
+    <div
+      ref={elementRef}
+      className={className}
+      style={{ width: '100%', height }}
+      role="img"
+      aria-label="量化研究图表"
+    />
+  );
 }

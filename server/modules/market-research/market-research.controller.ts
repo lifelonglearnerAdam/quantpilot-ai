@@ -1,6 +1,7 @@
 import { Body, Controller, Get, Post, Query } from '@nestjs/common';
 
 import { BacktestBody } from './dto/backtest.dto';
+import { CompareStrategiesBody } from './dto/compare-strategies.dto';
 import { MarketResearchService } from './market-research.service';
 
 @Controller('api/market-research')
@@ -44,5 +45,10 @@ export class MarketResearchController {
   @Post('backtest')
   backtest(@Body() body: BacktestBody) {
     return this.research.backtest(body);
+  }
+
+  @Post('compare-strategies')
+  compareStrategies(@Body() body: CompareStrategiesBody) {
+    return this.research.compareStrategies(body);
   }
 }

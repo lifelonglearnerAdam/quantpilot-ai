@@ -1,6 +1,11 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 
-import type { BacktestRequest } from '@shared/market-research.interface';
+import type {
+  BacktestRequest,
+  StrategyComparisonReport,
+  StrategyComparisonRow,
+  StrategyId,
+} from '@shared/market-research.interface';
 import { ASSET_CATALOG, INDUSTRY_ETF_POOL, STRATEGIES } from './asset-catalog';
 import { runBacktestEngine } from './backtest-engine';
 import { buildDataCoverage } from './data-coverage';
@@ -85,5 +90,68 @@ export class MarketResearchService {
       goldSource: goldSeries.source,
       rotationSeries,
     });
+  }
+
+  async compareStrategies(input: {
+    symbol: BacktestRequest['symbol'];
+    startDate: string;
+    endDate: string;
+    initialCapital?: number;
+    feeBps?: number;
+    slippageBps?: number;
+    cashYieldPercent?: number;
+    strategies?: StrategyId[];
+  }): Promise<StrategyComparisonReport> {
+    const strategies = (input.strategies?.length
+      ? input.strategies
+      : (Object.keys(STRATEGIES) as StrategyId[])
+    ).filter((strategy) => {
+      if (strategy === 'industry_top2_6m_sma120') return input.symbol === 'CSI300';
+      return Boolean(STRATEGIES[strategy]);
+    });
+    if (!strategies.length) throw new BadRequestException('没有可比较的策略');
+
+    const rows: StrategyComparisonRow[] = [];
+    for (const strategy of strategies) {
+      const result = await this.backtest({
+        symbol: input.symbol,
+        strategy,
+        startDate: input.startDate,
+        endDate: input.endDate,
+        initialCapital: input.initialCapital ?? 100_000,
+        feeBps: input.feeBps ?? 10,
+        slippageBps: input.slippageBps ?? 5,
+        cashYieldPercent: input.cashYieldPercent ?? 2,
+      });
+      rows.push({
+        strategyId: strategy,
+        strategyName: result.strategy.name,
+        outOfSampleCagrPercent: result.metrics.outOfSample.cagrPercent,
+        outOfSampleMaxDrawdownPercent: result.metrics.outOfSample.maxDrawdownPercent,
+        outOfSampleSharpe: result.metrics.outOfSample.sharpe,
+        versusAssetOosCagrPercent: result.comparison.versusAssetOosCagrPercent,
+        versusGoldOosCagrPercent: result.comparison.versusGoldOosCagrPercent,
+        walkForwardPassRatePercent: result.walkForward.passRatePercent,
+        historicalVar95Percent: result.riskAnalytics.historicalVar95Percent,
+        verdictLevel: result.verdict.level,
+        verdictTitle: result.verdict.title,
+      });
+    }
+
+    const bestByOosCagr = [...rows].sort((a, b) => b.outOfSampleCagrPercent - a.outOfSampleCagrPercent)[0]?.strategyName ?? '—';
+    const bestByRiskAdjusted = [...rows]
+      .sort((a, b) => (b.outOfSampleSharpe - a.outOfSampleSharpe) || (b.outOfSampleCagrPercent - a.outOfSampleCagrPercent))[0]
+      ?.strategyName ?? '—';
+
+    return {
+      generatedAt: new Date().toISOString(),
+      symbol: input.symbol,
+      startDate: input.startDate,
+      endDate: input.endDate,
+      rows,
+      bestByOosCagr,
+      bestByRiskAdjusted,
+      disclosure: '同一标的、同一区间、同一成本参数下的固定策略对照；不会自动挑选收益最高参数，也不构成投资建议。',
+    };
   }
 }

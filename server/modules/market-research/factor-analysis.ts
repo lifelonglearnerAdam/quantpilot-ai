@@ -1,4 +1,12 @@
-import type { BacktestRequest, EquityPoint, FactorAnalysis, FactorObservation, FactorTest, PriceBar } from '@shared/market-research.interface';
+import type {
+  BacktestRequest,
+  EquityPoint,
+  FactorAnalysis,
+  FactorIcMetric,
+  FactorObservation,
+  FactorTest,
+  PriceBar,
+} from '@shared/market-research.interface';
 
 const round = (value: number, digits = 2) => Number(value.toFixed(digits));
 
@@ -64,6 +72,142 @@ function riskObservation(
     unit: '%',
     status,
     interpretation: status === 'support' ? supportText : status === 'challenge' ? challengeText : '处于中等风险区间。',
+  };
+}
+
+function pearson(xs: number[], ys: number[]) {
+  const n = Math.min(xs.length, ys.length);
+  if (n < 8) return null;
+  const a = xs.slice(0, n);
+  const b = ys.slice(0, n);
+  const meanA = mean(a);
+  const meanB = mean(b);
+  let cov = 0;
+  let varA = 0;
+  let varB = 0;
+  for (let index = 0; index < n; index += 1) {
+    const da = a[index] - meanA;
+    const db = b[index] - meanB;
+    cov += da * db;
+    varA += da * da;
+    varB += db * db;
+  }
+  if (varA <= 0 || varB <= 0) return null;
+  return cov / Math.sqrt(varA * varB);
+}
+
+function factorIcMetric(
+  id: string,
+  label: string,
+  bars: PriceBar[],
+  lookback: number,
+  forwardDays: number,
+): FactorIcMetric {
+  const factors: number[] = [];
+  const forwards: number[] = [];
+  for (let index = lookback; index + forwardDays < bars.length; index += 1) {
+    const factor = returnOver(bars, index, lookback);
+    const base = bars[index].close;
+    const forward = base > 0 ? (bars[index + forwardDays].close / base - 1) * 100 : null;
+    if (factor === null || forward === null || !Number.isFinite(forward)) continue;
+    factors.push(factor);
+    forwards.push(forward);
+  }
+  if (factors.length < 40) {
+    return {
+      id,
+      label,
+      lookbackDays: lookback,
+      forwardDays,
+      sampleCount: factors.length,
+      icMean: 0,
+      icStd: 0,
+      ir: 0,
+      hitRatePercent: 0,
+      halfLifeDays: null,
+      decayCurve: [],
+      warning: 'IC 样本不足，不报告夸大的预测力。',
+    };
+  }
+
+  // Rolling IC over non-overlapping forward blocks approximates rank association stability.
+  const window = Math.max(40, forwardDays * 2);
+  const ics: number[] = [];
+  for (let start = 0; start + window <= factors.length; start += Math.max(5, Math.floor(forwardDays / 2))) {
+    const ic = pearson(factors.slice(start, start + window), forwards.slice(start, start + window));
+    if (ic !== null) ics.push(ic);
+  }
+  const icMean = mean(ics.length ? ics : [pearson(factors, forwards) ?? 0]);
+  const icStd = standardDeviation(ics.length > 1 ? ics : [icMean]);
+  const ir = icStd === 0 ? 0 : icMean / icStd;
+  const hitRatePercent = (factors.filter((factor, index) => (factor >= 0 && forwards[index] >= 0) || (factor < 0 && forwards[index] < 0)).length / factors.length) * 100;
+
+  // Multi-horizon IC decay curve for the same lookback factor.
+  const horizons = Array.from(new Set([
+    Math.max(1, Math.floor(forwardDays / 4)),
+    Math.max(2, Math.floor(forwardDays / 2)),
+    forwardDays,
+    forwardDays * 2,
+    forwardDays * 3,
+  ])).filter((horizon) => horizon >= 1 && horizon <= 180).sort((a, b) => a - b);
+  const decayCurve = horizons.map((horizon) => {
+    const horizonFactors: number[] = [];
+    const horizonForwards: number[] = [];
+    for (let index = lookback; index + horizon < bars.length; index += 1) {
+      const factor = returnOver(bars, index, lookback);
+      const base = bars[index].close;
+      const forward = base > 0 ? (bars[index + horizon].close / base - 1) * 100 : null;
+      if (factor === null || forward === null || !Number.isFinite(forward)) continue;
+      horizonFactors.push(factor);
+      horizonForwards.push(forward);
+    }
+    const ic = pearson(horizonFactors, horizonForwards);
+    return {
+      horizonDays: horizon,
+      icMean: round(ic ?? 0, 3),
+      sampleCount: horizonFactors.length,
+    };
+  }).filter((point) => point.sampleCount >= 20);
+
+  // Half-life from decay curve when IC falls below half of first positive horizon.
+  let halfLifeDays: number | null = null;
+  if (decayCurve.length >= 2) {
+    const baseIc = decayCurve[0]?.icMean ?? 0;
+    if (Math.abs(baseIc) > 1e-6) {
+      const target = Math.abs(baseIc) / 2;
+      const crossed = decayCurve.find((point, index) => index > 0 && Math.abs(point.icMean) <= target);
+      halfLifeDays = crossed ? crossed.horizonDays : null;
+    }
+  } else if (ics.length >= 6) {
+    const first = mean(ics.slice(0, Math.floor(ics.length / 2)));
+    const second = mean(ics.slice(Math.floor(ics.length / 2)));
+    if (Math.abs(first) > 1e-6) {
+      const ratio = Math.abs(second / first);
+      const stepDays = Math.max(5, Math.floor(forwardDays / 2));
+      if (ratio > 0 && ratio < 1) {
+        const steps = -Math.log(ratio) / Math.log(2);
+        halfLifeDays = round(steps * stepDays, 1);
+      }
+    }
+  }
+
+  return {
+    id,
+    label,
+    lookbackDays: lookback,
+    forwardDays,
+    sampleCount: factors.length,
+    icMean: round(icMean, 3),
+    icStd: round(icStd, 3),
+    ir: round(ir, 3),
+    hitRatePercent: round(hitRatePercent),
+    halfLifeDays,
+    decayCurve,
+    warning: Math.abs(icMean) < 0.02
+      ? '平均 IC 接近 0，因子方向不稳定。'
+      : halfLifeDays === null
+        ? 'IC/IR 为重叠窗口探索性统计；未观测到清晰衰减半衰期。'
+        : `IC/IR 为探索性统计；估计半衰期约 ${halfLifeDays} 日。`,
   };
 }
 
@@ -136,19 +280,25 @@ export function analyzeFactors(
     forwardTest('momentum60_forward60', '60日动量 → 60日未来收益', bars, 60, 60),
     forwardTest('trend200_forward60', '200日趋势 → 60日未来收益', bars, 200, 60),
   ];
+  const icMetrics = [
+    factorIcMetric('ic_momentum20_forward20', '20日动量 IC/IR', bars, 20, 20),
+    factorIcMetric('ic_momentum60_forward60', '60日动量 IC/IR', bars, 60, 60),
+    factorIcMetric('ic_trend200_forward60', '200日趋势 IC/IR', bars, 200, 60),
+  ];
   const averagePosition = mean(curve.map((point) => point.positionPercent));
   const warnings = [
     '因子使用价格与成交量的可审计历史数据；没有接入财报、估值或另类数据因子。',
     '分组检验采用历史信号之后的固定未来窗口，不用于挑选本次策略参数。',
-    '未来收益窗口存在重叠，分组结果属于探索性描述，不报告夸大的显著性结论。',
+    '未来收益窗口存在重叠，分组结果与 IC/IR 属于探索性描述，不报告夸大的显著性结论。',
     ...(bars.length < 756 ? ['当前标的不足约三年交易日，因子结论稳定性有限。'] : []),
     ...(averageAmount20 === 0 ? ['成交额缺失，流动性因子不可用。'] : []),
   ];
   return {
     asOf: latest?.date ?? request.endDate,
-    method: '滚动窗口的价格动量、趋势、波动率、回撤和成交额描述；固定未来窗口分组检验。',
+    method: '滚动窗口的价格动量、趋势、波动率、回撤和成交额描述；固定未来窗口分组检验；滚动 Pearson IC/IR。',
     observations,
     tests,
+    icMetrics,
     decomposition: {
       averageInvestedPercent: round(averagePosition),
       averageCashPercent: round(100 - averagePosition),

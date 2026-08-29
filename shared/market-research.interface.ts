@@ -336,10 +336,13 @@ export interface CommitteeView {
 
 export interface StressTestResult {
   name: string;
-  kind: 'hypothetical';
+  kind: 'hypothetical' | 'historical';
   estimatedLossPercent: number;
   estimatedLossAmount: number;
   assumptions: string;
+  windowStart?: string;
+  windowEnd?: string;
+  covered: boolean;
 }
 
 export interface FactorObservation {
@@ -364,17 +367,82 @@ export interface FactorTest {
   warning: string;
 }
 
+export interface FactorIcMetric {
+  id: string;
+  label: string;
+  lookbackDays: number;
+  forwardDays: number;
+  sampleCount: number;
+  icMean: number;
+  icStd: number;
+  ir: number;
+  hitRatePercent: number;
+  halfLifeDays: number | null;
+  decayCurve: Array<{ horizonDays: number; icMean: number; sampleCount: number }>;
+  warning: string;
+}
+
 export interface FactorAnalysis {
   asOf: string;
   method: string;
   observations: FactorObservation[];
   tests: FactorTest[];
+  icMetrics: FactorIcMetric[];
   decomposition: {
     averageInvestedPercent: number;
     averageCashPercent: number;
     estimatedCostPercent: number;
   };
   warnings: string[];
+}
+
+export interface PurgedValidationReport {
+  method: 'expanding_purged_embargo';
+  foldCount: number;
+  purgeDays: number;
+  embargoDays: number;
+  passRatePercent: number;
+  averageTestCagrPercent: number;
+  worstFoldCagrPercent: number;
+  summary: string;
+}
+
+export interface PerformanceAttribution {
+  scope: 'out_of_sample' | 'full';
+  totalReturnPercent: number;
+  marketContributionPercent: number;
+  timingContributionPercent: number;
+  costDragPercent: number;
+  residualPercent: number;
+  averageInvestedPercent: number;
+  summary: string;
+}
+
+export interface NestedValidationScorecard {
+  walkForwardPassRatePercent: number;
+  purgedPassRatePercent: number;
+  sensitivityStable: boolean;
+  antiOverfitPassCount: number;
+  antiOverfitTotal: number;
+  overallScore: number;
+  grade: 'A' | 'B' | 'C' | 'D' | 'F';
+  summary: string;
+}
+
+export interface RegimeConditionalBucket {
+  label: MarketRegimeLabel | 'unknown';
+  title: string;
+  tradingDays: number;
+  cagrPercent: number;
+  maxDrawdownPercent: number;
+  sharpe: number;
+  totalReturnPercent: number;
+}
+
+export interface RegimeConditionalReport {
+  buckets: RegimeConditionalBucket[];
+  dominantLabel: MarketRegimeLabel | 'unknown';
+  summary: string;
 }
 
 export interface ResearchWorkflowStage {
@@ -415,6 +483,157 @@ export interface MarketChartPoint {
   low: number;
   close: number;
   volume: number;
+}
+
+export interface MonteCarloStress {
+  paths: number;
+  horizonDays: number;
+  seed: number;
+  medianEndingMultiple: number;
+  p5EndingMultiple: number;
+  p95EndingMultiple: number;
+  probabilityOfLossPercent: number;
+  probabilityMaxDrawdownOver20Percent: number;
+  expectedMaxDrawdownPercent: number;
+  summary: string;
+}
+
+export interface ConfidenceInterval {
+  metric: 'cagr' | 'sharpe';
+  pointEstimate: number;
+  lower95: number;
+  upper95: number;
+  samples: number;
+  method: 'block_bootstrap';
+}
+
+export interface RiskAnalytics {
+  scope: 'out_of_sample' | 'full';
+  historicalVar95Percent: number;
+  historicalCvar95Percent: number;
+  sortino: number;
+  betaToAsset: number | null;
+  correlationToAsset: number | null;
+  rollingSharpe63: number | null;
+  rollingSharpe252: number | null;
+  timeUnderWaterPercent: number;
+  averageUnderWaterDays: number;
+  ulcerIndex: number;
+  skewness: number;
+  excessKurtosis: number;
+  monteCarlo: MonteCarloStress;
+  confidence: ConfidenceInterval[];
+  summary: string;
+}
+
+export interface StrategyEnsembleMember {
+  strategyId: StrategyId;
+  strategyName: string;
+  weightPercent: number;
+  score: number;
+  vetoed: boolean;
+  vetoReason?: string;
+}
+
+export interface StrategyEnsembleReport {
+  generatedAt: string;
+  symbol: MarketSymbol;
+  members: StrategyEnsembleMember[];
+  activeCount: number;
+  summary: string;
+  disclosure: string;
+}
+
+export interface DrawdownContribution {
+  peakDate: string | null;
+  troughDate: string | null;
+  strategyDrawdownPercent: number;
+  marketDrawdownPercent: number;
+  activeResidualPercent: number;
+  summary: string;
+}
+
+export interface ResearchReadinessGate {
+  score: number;
+  grade: 'A' | 'B' | 'C' | 'D' | 'F';
+  readyForSimulationOnly: boolean;
+  blockers: string[];
+  checklist: Array<{ name: string; passed: boolean; detail: string }>;
+  summary: string;
+}
+
+export interface StrategyComparisonRow {
+  strategyId: StrategyId;
+  strategyName: string;
+  outOfSampleCagrPercent: number;
+  outOfSampleMaxDrawdownPercent: number;
+  outOfSampleSharpe: number;
+  versusAssetOosCagrPercent: number;
+  versusGoldOosCagrPercent: number;
+  walkForwardPassRatePercent: number;
+  historicalVar95Percent: number;
+  verdictLevel: 'observe' | 'insufficient' | 'reject';
+  verdictTitle: string;
+}
+
+export interface StrategyComparisonReport {
+  generatedAt: string;
+  symbol: MarketSymbol;
+  startDate: string;
+  endDate: string;
+  rows: StrategyComparisonRow[];
+  bestByOosCagr: string;
+  bestByRiskAdjusted: string;
+  disclosure: string;
+}
+
+export interface WalkForwardFold {
+  fold: number;
+  trainStart: string;
+  trainEnd: string;
+  testStart: string;
+  testEnd: string;
+  testTradingDays: number;
+  testCagrPercent: number;
+  testMaxDrawdownPercent: number;
+  testSharpe: number;
+  versusAssetCagrPercent: number;
+  versusCashCagrPercent: number;
+  passed: boolean;
+  note: string;
+}
+
+export interface WalkForwardReport {
+  method: 'expanding_train_fixed_test';
+  trainMinDays: number;
+  testDays: number;
+  foldCount: number;
+  folds: WalkForwardFold[];
+  averageTestCagrPercent: number;
+  averageTestSharpe: number;
+  passRatePercent: number;
+  worstFoldCagrPercent: number;
+  summary: string;
+}
+
+export type MarketRegimeLabel =
+  | 'risk_on_trend'
+  | 'risk_off'
+  | 'high_vol_chop'
+  | 'recovery'
+  | 'neutral';
+
+export interface MarketRegimeSnapshot {
+  asOf: string;
+  label: MarketRegimeLabel;
+  title: string;
+  confidencePercent: number;
+  signals: Array<{
+    name: string;
+    value: string;
+    tone: 'support' | 'challenge' | 'neutral';
+  }>;
+  detail: string;
 }
 
 export interface BacktestResult {
@@ -464,6 +683,15 @@ export interface BacktestResult {
   rotationAnalysis?: RotationAnalysis;
   factorAnalysis: FactorAnalysis;
   researchWorkflow: ResearchWorkflow;
+  riskAnalytics: RiskAnalytics;
+  walkForward: WalkForwardReport;
+  purgedValidation: PurgedValidationReport;
+  performanceAttribution: PerformanceAttribution;
+  nestedValidation: NestedValidationScorecard;
+  regimeConditional: RegimeConditionalReport;
+  drawdownContribution: DrawdownContribution;
+  researchReadiness: ResearchReadinessGate;
+  marketRegime: MarketRegimeSnapshot;
   trades: TradeRecord[];
   sensitivity: SensitivityResult[];
   validation: ValidationCheck[];
