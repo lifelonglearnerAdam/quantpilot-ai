@@ -116,13 +116,21 @@ describe('market research engine', () => {
         : '<?xml version="1.0"?><rss><channel><item><title>Microsoft earnings guidance update</title><link>https://example.test/company</link><description>Official public summary</description><pubDate>Sun, 19 Jul 2026 12:00:00 GMT</pubDate></item></channel></rss>';
       return { ok: true, status: 200, text: async () => text } as unknown as Response;
     });
+    jest.useFakeTimers({ now: Date.parse('2026-07-19T12:30:00Z') });
+    const service = new MarketIntelligenceService();
     try {
-      const feed = await new MarketIntelligenceService().getFeed(true);
+      const feed = await service.getFeed(true);
       expect(feed.items.some((item) => item.impact === 'critical')).toBe(true);
       expect(feed.items.some((item) => item.entities.includes('Microsoft'))).toBe(true);
       expect(feed.autoRefresh.clientPollSeconds).toBe(60);
       expect(feed.sources.every((sourceStatus) => sourceStatus.status === 'available')).toBe(true);
+      expect(feed.items).toHaveLength(2);
+      expect(await service.getFeed(true)).toBe(feed);
+      jest.setSystemTime(Date.parse('2026-08-19T12:30:00Z'));
+      expect((await service.getFeed(true)).items).toHaveLength(0);
     } finally {
+      service.onModuleDestroy();
+      jest.useRealTimers();
       global.fetch = originalFetch;
     }
   });

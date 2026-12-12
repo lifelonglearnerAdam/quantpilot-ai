@@ -60,6 +60,8 @@ import type {
   ValidationStatus,
 } from '@shared/market-research.interface';
 import './research-workspace.css';
+import './event-search.css';
+import { searchEvents } from './event-search';
 
 const LightChart = lazy(() => import('./LightChart'));
 
@@ -855,6 +857,15 @@ function relativeNewsTime(value: string) {
 
 function IntelligenceWire({ feed, loading }: { feed: MarketIntelligenceFeed | null; loading: boolean }) {
   const [filter, setFilter] = useState<IntelligenceFilter>('all');
+  const [query, setQuery] = useState('');
+  const [days, setDays] = useState(30);
+  const [priority, setPriority] = useState(false);
+  const [primary, setPrimary] = useState(false);
+  const [limit, setLimit] = useState(24);
+  function resetSearch() {
+    setFilter('all'); setQuery(''); setDays(30);
+    setPriority(false); setPrimary(false); setLimit(24);
+  }
   const filters: Array<{ id: IntelligenceFilter; label: string }> = [
     { id: 'all', label: '全部' },
     { id: 'geopolitical', label: '战争与地缘' },
@@ -862,11 +873,14 @@ function IntelligenceWire({ feed, loading }: { feed: MarketIntelligenceFeed | nu
     { id: 'regulation', label: '监管' },
     { id: 'supply_chain', label: '供应链' },
     { id: 'company', label: '核心公司' },
+    { id: 'market', label: '市场事件' },
   ];
   if (!feed) {
     return <section className="rw-intelligence-wire rw-intelligence-loading"><LoaderCircle className={loading ? 'spin' : ''} size={22} /><div><b>{loading ? '正在聚合全球事件与公司披露' : '情报流暂时不可用'}</b><p>行情和回测仍可独立使用；系统不会用旧标题伪装成最新新闻。</p></div></section>;
   }
-  const visibleItems = feed.items.filter((item) => filter === 'all' || item.category === filter).slice(0, 36);
+  const matches = searchEvents(feed, { query, days, priority, primary });
+  const results = matches.filter((item) => filter === 'all' || item.category === filter);
+  const visibleItems = results.slice(0, limit);
   const availableSources = feed.sources.filter((source) => source.status === 'available').length;
   const criticalCount = feed.items.filter((item) => item.impact === 'critical').length;
   return (
@@ -881,8 +895,22 @@ function IntelligenceWire({ feed, loading }: { feed: MarketIntelligenceFeed | nu
         <span><Globe2 size={12} />{feed.trackedEntities.length} 家核心公司监控</span>
         <small>更新于 {new Date(feed.generatedAt).toLocaleString('zh-CN')}</small>
       </div>
-      <div className="rw-intelligence-filters" role="tablist" aria-label="情报分类">
-        {filters.map((item) => <button key={item.id} className={filter === item.id ? 'active' : ''} onClick={() => setFilter(item.id)} role="tab" aria-selected={filter === item.id}>{item.label}<b>{item.id === 'all' ? feed.items.length : feed.items.filter((news) => news.category === item.id).length}</b></button>)}
+      <details className="event-sources">
+        <summary>核对数据来源 · {feed.sources.length - availableSources} 个暂不可用</summary>
+        {feed.sources.map((source) => <div key={source.id}>{source.name} · {source.status === 'available' ? `${source.itemCount} 条` : '本轮刷新失败，列表可能含缓存'}</div>)}
+      </details>
+      <div className="event-search">
+        <input type="search" aria-label="检索情报" placeholder="公司、来源或关键词，可用空格组合" value={query}
+          onChange={(e) => { setQuery(e.target.value); setLimit(24); }} />
+        <select aria-label="时间范围" value={days} onChange={(e) => { setDays(Number(e.target.value)); setLimit(24); }}>
+          <option value={1}>24 小时</option><option value={7}>7 天</option><option value={30}>30 天</option>
+        </select>
+        <button aria-pressed={priority} onClick={() => { setPriority(!priority); setLimit(24); }}>重大及高影响</button>
+        <button aria-pressed={primary} onClick={() => { setPrimary(!primary); setLimit(24); }}>官方及监管</button>
+        <button onClick={resetSearch}>重置</button>
+      </div>
+      <div className="rw-intelligence-filters" role="group" aria-label="情报分类">
+        {filters.map((item) => <button key={item.id} className={filter === item.id ? 'active' : ''} onClick={() => { setFilter(item.id); setLimit(24); }} aria-pressed={filter === item.id}>{item.label}<b>{item.id === 'all' ? matches.length : matches.filter((news) => news.category === item.id).length}</b></button>)}
       </div>
       <div className="rw-news-list">
         {visibleItems.length ? visibleItems.map((item) => (
@@ -891,6 +919,11 @@ function IntelligenceWire({ feed, loading }: { feed: MarketIntelligenceFeed | nu
             <div className="rw-news-copy"><div><em>{intelligenceImpactLabels[item.impact]}</em><span>{intelligenceCategoryLabels[item.category]}</span><small>{item.source}</small></div><a href={item.url} target="_blank" rel="noreferrer">{item.title}<ExternalLink size={13} /></a><p>{item.summary}</p>{item.entities.length > 0 && <footer>{item.entities.map((entity) => <span key={entity}>{entity}</span>)}</footer>}</div>
           </article>
         )) : <div className="rw-news-empty"><CheckCircle2 size={18} /><p>当前分类暂无新事件。系统不会为了填满列表重复旧新闻。</p></div>}
+      </div>
+      <div className="event-search">
+        <span role="status">已显示 {visibleItems.length} / {results.length} 条</span>
+        {limit < results.length && <button onClick={() => setLimit(limit + 24)}>加载更多</button>}
+        {!results.length && <button onClick={resetSearch}>清除筛选</button>}
       </div>
       <footer className="rw-intelligence-disclosure"><AlertTriangle size={14} /><p>{feed.disclosure}</p></footer>
     </section>

@@ -1,0 +1,15 @@
+.event-search { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 12px; }
+.event-search :is(input, select, button) {
+  border-radius: 7px;
+  border: 1px solid #66807866;
+  color: inherit;
+  background: transparent;
+  min-height: 38px;
+  padding: 7px 10px;
+}
+.event-search input { flex: 1 1 230px; min-width: 0; }
+.event-search button, .event-sources summary { cursor: pointer; }
+.event-search button[aria-pressed='true'] { color: #052b21; background: #7ae0bc; }
+.event-search option { color: CanvasText; background: Canvas; }
+.event-sources { font-size: 12px; line-height: 1.8; overflow-wrap: anywhere; }
+.event-sources div { border-bottom: 1px solid #66807840; padding: 4px 0; }

@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, type OnModuleDestroy } from '@nestjs/common';
 import { createHash } from 'crypto';
 import { XMLParser } from 'fast-xml-parser';
 
@@ -211,14 +211,19 @@ async function fetchSource(source: FeedSource, fetchedAt: string): Promise<{ ite
 }
 
 @Injectable()
-export class MarketIntelligenceService {
+export class MarketIntelligenceService implements OnModuleDestroy {
+  private readonly timer: NodeJS.Timeout;
   private cache: CacheEntry | null = null;
   private inFlight: Promise<MarketIntelligenceFeed> | null = null;
   private lastFetchAt = 0;
 
   constructor() {
-    const timer = setInterval(() => void this.getFeed().catch(() => undefined), SERVER_CACHE_MS);
-    timer.unref();
+    this.timer = setInterval(() => void this.getFeed().catch(() => undefined), SERVER_CACHE_MS);
+    this.timer.unref();
+  }
+
+  onModuleDestroy() {
+    clearInterval(this.timer);
   }
 
   async getFeed(forceRefresh = false): Promise<MarketIntelligenceFeed> {
